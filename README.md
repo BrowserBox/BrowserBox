@@ -11,10 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://browserbox.io/evaluate"><strong>Start a 7-Day Paid Evaluation</strong></a> ·
-  <a href="https://browserbox.io/go/gh-readme-org-nov18?to=evaluate#free"><strong>Request a Free Organization Evaluation</strong></a> ·
-  <a href="https://dosaygo.com/commerce"><strong>Buy a Commercial License</strong></a> ·
-  <a href="mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Demo">Talk to Sales</a>
+  BrowserBox is a remote browser isolation platform for security teams and organizations that need controlled web access. A 7-day evaluation costs $20 per seat with ID verification; validated organizations can apply for a free 14-day evaluation.
+  <a href="https://browserbox.io/go/gh-bbx-readme?to=evaluate"><strong>Choose an evaluation</strong></a>
 </p>
 
 <p align="center">
