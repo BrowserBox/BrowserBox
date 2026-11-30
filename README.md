@@ -28,6 +28,8 @@
 
 BrowserBox is commercial software. A valid license is required for all use, including development and evaluation. [Compare licensing options](#20-licensing) or [try the hosted demo](https://win9-5.com/demo) before planning a deployment.
 
+From the DOSAYGO blog: [Three releases in nine hours](https://dosaygo.com/blog/three-releases-in-nine-hours.html), on what broke in 21.0.0 and what `bbx start` does now, and [Open untrusted links without running the page on the analyst's laptop](https://dosaygo.com/blog/open-untrusted-links-away-from-the-analyst-laptop.html), a remote browser setup for phishing triage.
+
 ## Table of Contents
 
 1. [Why BrowserBox?](#1-why-browserbox)
