@@ -421,7 +421,7 @@ For standard web access, users open a login link in a modern browser. Optional w
 
 **Can I evaluate it before purchasing an annual license?**
 
-Yes. The [7-day paid evaluation](https://browserbox.io/evaluate) supports up to 10 seats, with a one-time fee of $20 per seat using a work email or $40 per seat using a free or anonymous email provider. ID verification is through Stripe, and the evaluation fee is credited toward a full license on upgrade. All sales are final. You can also explore the [hosted demo](https://win9-5.com/demo).
+Yes. The [7-day paid evaluation](https://browserbox.io/go/gh-bbx-readme?to=evaluate) costs $20 per seat with any email address, supports up to 10 seats, and requires ID verification. The fee is refunded after a commercial license payment succeeds; otherwise all sales are final. Companies and universities can also apply for a free 14-day evaluation with a work email. You can also explore the [hosted demo](https://win9-5.com/demo).
 
 **What do I receive when I purchase?**
 
@@ -441,7 +441,7 @@ Choose an evaluation for a deployment test, a commercial license for production,
 
 | Option | Best for | Next step |
 | :--- | :--- | :--- |
-| **7-day paid evaluation** | Testing your applications and infrastructure with up to 10 seats. Evaluation fee credited toward a full license on upgrade. | [Start an evaluation](https://browserbox.io/evaluate) |
+| **7-day paid evaluation** | Testing your applications and infrastructure with up to 10 seats. Evaluation fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/evaluate) |
 | **Commercial license** | Production deployments with updates and support. Annual licensing and volume options are available. | [View current pricing and buy](https://dosaygo.com/commerce) |
 | **Non-commercial license** | Eligible non-commercial deployments. | [View eligibility and pricing](https://dosaygo.com/noncommercial) |
 | **Enterprise** | Larger seat pools, tailored terms, and qualifying source-access requests. | [Talk to sales](mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Licensing) |
