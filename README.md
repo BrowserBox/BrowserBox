@@ -12,7 +12,7 @@
 
 <p align="center">
   BrowserBox is a remote browser isolation platform for security teams and organizations that need controlled web access. A 7-day evaluation costs $20 per seat with ID verification; validated organizations can apply for a free 14-day evaluation.
-  <a href="https://browserbox.io/go/gh-bbx-readme?to=evaluate"><strong>Choose an evaluation</strong></a>
+  <a href="https://browserbox.io/go/gh-browserbox-readme?to=evaluate"><strong>Choose an evaluation</strong></a>
 </p>
 
 <p align="center">
@@ -122,7 +122,7 @@ Run BrowserBox on a supported home server or virtual machine to reach router con
 
 Freelang is designed around explicit state, bounded resources, and clear ownership. Timeouts, disconnected peers, and unavailable resources are outcomes the program handles directly. BrowserBox applies that model to connection admission, frame delivery, and service shutdown, with explicit limits and cleanup paths. External components such as TLS and WebRTC adapters run in separate, version-locked processes called **sidecars**, communicating through validated protocols instead of sharing the application's memory. This keeps failures in those components outside the freelang heap and makes their interfaces independently testable.
 
-For deployment teams, the result is native packaging across supported platforms, fewer application-runtime dependencies to manage, and a design that makes resource limits and failure handling explicit. Existing `bbx` commands, configuration, login links, Fleet deployments, and connection modes remain familiar. Chrome and the system tools required by your chosen features are installed or configured through the normal BrowserBox setup. [Learn more about freelang](https://freelang.dev/).
+For deployment teams, the result is native packaging across supported platforms, fewer application-runtime dependencies to manage, and a design that makes resource limits and failure handling explicit. Existing `bbx` commands, configuration, login links, Fleet deployments, and connection modes remain familiar. Chrome and the system tools required by your chosen features are installed or configured through the normal BrowserBox setup. [See the Freelang Builder's Kit](https://freelang.dev/go/gh-browserbox-readme?to=pricing).
 
 ### Desktop App and Operational Improvements
 
@@ -208,7 +208,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/pkg-ghcr?to=evaluate): $20 per seat for 7 days with ID verification, or a free 14-day evaluation for validated organizations. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
+BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate): $20 per seat for 7 days with ID verification, or a free 14-day evaluation for validated organizations. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
 
 
 Use the native installer for your platform. To activate BrowserBox, [start a paid evaluation](https://browserbox.io/evaluate) or [purchase a commercial license](https://dosaygo.com/commerce).
@@ -337,7 +337,7 @@ await bbx.page.navigate('https://example.com');
 
 The API also exposes tabs, capture, augmentation, selection, and policy-gated capabilities. Allow your embedding origin in the session configuration before connecting. [Try the live console](https://www.hyper-frame.art/console) to explore the API.
 
-[Watch the 54-second embedding demo](https://www.youtube.com/watch?v=z6yGI-tiXqU) to see a live page in `<hyper-frame>` alongside a regular iframe. To test an embedded browser with one of your apps, [request an organization evaluation](https://browserbox.io/go/gh-readme-org-nov18?to=evaluate#free).
+[Watch the 54-second embedding demo](https://www.youtube.com/watch?v=z6yGI-tiXqU) to see a live page in `<hyper-frame>` alongside a regular iframe. To test an embedded browser with one of your apps, [request an organization evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate#free).
 
 ## 16. Advanced Usage
 
@@ -426,7 +426,7 @@ For standard web access, users open a login link in a modern browser. Optional w
 
 **Can I evaluate it before purchasing an annual license?**
 
-Yes. The [7-day paid evaluation](https://browserbox.io/go/gh-bbx-readme?to=evaluate) costs $20 per seat with any email address, supports up to 10 seats, and requires ID verification. The fee is refunded after a commercial license payment succeeds; otherwise all sales are final. Companies and universities can also apply for a free 14-day evaluation with a work email. You can also explore the [hosted demo](https://win9-5.com/demo).
+Yes. The [7-day paid evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate) costs $20 per seat with any email address, supports up to 10 seats, and requires ID verification. The fee is refunded after a commercial license payment succeeds; otherwise all sales are final. Companies and universities can also apply for a free 14-day evaluation with a work email. You can also explore the [hosted demo](https://win9-5.com/demo).
 
 **What do I receive when I purchase?**
 
@@ -447,8 +447,8 @@ Choose an evaluation for a deployment test, a commercial license for production,
 | Option | Best for | Next step |
 | :--- | :--- | :--- |
 | **7-day paid evaluation** | Testing your applications and infrastructure with up to 10 seats. Evaluation fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/evaluate) |
-| **Commercial license** | Production deployments with updates and support. Annual licensing and volume options are available. | [View current pricing and buy](https://dosaygo.com/commerce) |
-| **Non-commercial license** | Eligible non-commercial deployments. | [View eligibility and pricing](https://dosaygo.com/noncommercial) |
+| **Commercial license** | $119 per seat per year for production deployments with updates and support. Volume options are available. | [View current pricing and buy](https://dosaygo.com/commerce) |
+| **Non-commercial license** | $49 per seat per year for eligible non-profits, NGOs and government; 25-seat minimum ($1,225 per year). | [View eligibility and pricing](https://dosaygo.com/noncommercial) |
 | **Enterprise** | Larger seat pools, tailored terms, and qualifying source-access requests. | [Talk to sales](mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Licensing) |
 | **Hosted browser minutes** | On-demand Cloud API sessions without self-hosting. | [Buy minutes](https://win9-5.com/pricing/) |
 
