@@ -206,6 +206,11 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ## 10. Install
 
+### Container image
+
+BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/pkg-ghcr?to=evaluate): $20 per seat for 7 days with ID verification, or a free 14-day evaluation for validated organizations. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
+
+
 Use the native installer for your platform. To activate BrowserBox, [start a paid evaluation](https://browserbox.io/evaluate) or [purchase a commercial license](https://dosaygo.com/commerce).
 
 ### Linux & macOS
