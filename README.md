@@ -219,6 +219,8 @@ Use the native installer for your platform. To activate BrowserBox, [start a pai
 curl -fsSL https://browserbox.io/install.sh | bash
 ```
 
+**Firewall warning:** `install.sh` preserves active `ufw` on Linux full installs; v21.0.3 `bbx stop` still disables `ufw` until v21.0.4 releases.
+
 ### Windows
 
 ```powershell
