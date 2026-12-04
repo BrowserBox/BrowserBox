@@ -1226,6 +1226,17 @@ fi
 
 if [[ "$full_install" == "true" ]]; then
   echo "Running full install..." >&2
+  # v21.0.3 can disable an existing firewall during full installation.
+  if [[ "$(uname -s)" == "Linux" ]] && command -v ufw >/dev/null 2>&1 &&
+     $SUDO ufw status 2>/dev/null | grep -qi '^Status:[[:space:]]*active'; then
+    restore_active_ufw() {
+      if ! $SUDO ufw status 2>/dev/null | grep -qi '^Status:[[:space:]]*active'; then
+        echo "[INFO] Restoring previously active ufw firewall; existing rules are preserved." >&2
+        $SUDO ufw --force enable || { echo "[ERROR] Could not restore ufw; enable it manually." >&2; return 1; }
+      fi
+    }
+    trap 'rc=$?; restore_active_ufw || rc=1; rm -rf "$work_dir"; exit "$rc"' EXIT
+  fi
   # BBX_TEST_AGREEMENT environment variable is used instead of --yes
   full_install_hostname="$BBX_INSTALL_HOSTNAME"
   full_install_email="$email_value"
@@ -1235,6 +1246,10 @@ if [[ "$full_install" == "true" ]]; then
   BBX_EMAIL="$full_install_email" \
   EMAIL="$full_install_email" \
   "$temp_binary" --full-install "$full_install_hostname" "$full_install_email"
+  if declare -F restore_active_ufw >/dev/null; then
+    restore_active_ufw
+    trap 'rm -rf "$work_dir"' EXIT
+  fi
 else
   echo "Running update install..." >&2
   "$temp_binary" --install
