@@ -352,6 +352,8 @@ The API also exposes tabs, capture, augmentation, selection, and policy-gated ca
 
 BrowserBox can record a browsing session as a **flipbook**: a self-contained static site with an interactive viewer. Use recordings for support handoffs, walkthroughs, and session review. Frames come from the existing screencast pipeline.
 
+**Privacy warning for v21.0.3:** after a flipbook recording, `bbx stop` attempts to publish the entire flipbook directory to Cloudflare Pages without prompting and may install Wrangler if absent. If Wrangler is signed in, recordings may become publicly accessible. Check your Cloudflare Pages projects for unintended deployments. This behavior remains in the current release until the opt-in fix is released.
+
 ### Quick Start
 
 ```bash
@@ -361,7 +363,7 @@ bbx setup --flipbook-record ~/my-recording --flipbook-description "Demo walkthro
 # Run BrowserBox normally
 bbx run
 
-# Stop — frames are compiled into a flipbook site and optionally deployed
+# v21.0.3: stop compiles the site and attempts to publish it automatically
 bbx stop
 ```
 
@@ -370,7 +372,23 @@ bbx stop
 1. `bbx setup --flipbook-record <dir>` enables recording by writing `BBX_FLIPBOOK_DIR` to the BrowserBox config.
 2. During recording, screencast frames are saved as JPEG images with JSON metadata.
 3. On `bbx stop`, BrowserBox finalizes the recording and generates the flipbook site.
-4. If [Cloudflare Wrangler](https://developers.cloudflare.com/workers/wrangler/) is available, the site is deployed to Cloudflare Pages automatically.
+4. In v21.0.3, BrowserBox attempts to deploy the entire directory to Cloudflare Pages without prompting. In the upcoming patched release, finalization stays local unless you explicitly opt in.
+
+### Publishing in the upcoming patched release
+
+Install and authenticate [Cloudflare Wrangler](https://developers.cloudflare.com/workers/wrangler/) yourself, then use one of the following. Each publishes the entire directory, including earlier recordings. If Wrangler is absent, BrowserBox will not install it or deploy.
+
+```bash
+npm install -g wrangler
+wrangler login
+bbx stop --deploy-flipbook
+# Or publish an existing directory:
+bbx flipbook-deploy ~/my-recording
+# Or opt in for a stop via the environment:
+BBX_FLIPBOOK_DEPLOY_CF=1 bbx stop
+```
+
+These commands require the patched release and do not change v21.0.3 behavior.
 
 ### Output
 
