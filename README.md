@@ -276,6 +276,33 @@ Open the login link printed by `bbx`. Use `bbx gui` for the desktop app, `bbx st
 - [Hyper-Frame](https://www.hyper-frame.art): embedding API and live console.
 - [Cloud API reference](https://win9-5.com/api/): session creation, routing, lifecycle, and minute balances.
 
+### Guides
+
+Read guides on comparing, deploying, and using BrowserBox.
+
+**Compare**
+
+- [Self-hosted Kasm Workspaces alternative for browser isolation](https://browserbox.io/guides/kasm-workspaces-alternative)
+- [Kasm Workspaces&#12398;&#20195;&#26367;: &#12502;&#12521;&#12454;&#12470;&#20998;&#38626;&#12434;&#12475;&#12523;&#12501;&#12507;&#12473;&#12488;&#12377;&#12427;](https://browserbox.io/ja/guides/kasm-workspaces-alternative)
+- [Kasm Workspaces Alternative: Browser-Isolation selbst hosten](https://browserbox.io/de/guides/kasm-workspaces-alternative)
+- [Self-hosted alternative to cloud remote browser isolation services](https://browserbox.io/guides/self-hosted-vs-cloud-rbi)
+- [Open-source vs commercial remote browser isolation](https://browserbox.io/guides/open-source-browser-isolation-comparison)
+
+**Deploy**
+
+- [On-premise remote browser isolation without a cloud RBI vendor](https://browserbox.io/guides/on-premise-remote-browser-isolation)
+- [&#12458;&#12531;&#12503;&#12524;&#12511;&#12473;&#12391;&#12398;&#12522;&#12514;&#12540;&#12488;&#12502;&#12521;&#12454;&#12470;&#20998;&#38626;: &#12463;&#12521;&#12454;&#12489;RBI&#12395;&#20381;&#23384;&#12375;&#12394;&#12356;&#27083;&#25104;](https://browserbox.io/ja/guides/on-premise-remote-browser-isolation)
+- [Remote Browser Isolation selbst gehostet und On-Premises betreiben](https://browserbox.io/de/guides/on-premise-remote-browser-isolation)
+- [Run browser agents on your own server: Grip locally, BrowserBox for isolated remote seats](https://browserbox.io/guides/run-browser-agents-own-server)
+
+**Use cases**
+
+- [Give contractors access to internal web apps without VPN or a managed laptop](https://browserbox.io/guides/contractor-internal-web-app-access)
+- [Isolated web browsing for healthcare clinics and contractors](https://browserbox.io/guides/healthcare-isolated-browsing)
+- [Remote browser isolation for law firms and legal investigators](https://browserbox.io/guides/legal-browser-isolation)
+- [Replace VDI for web-only apps with remote browser isolation](https://browserbox.io/guides/remote-browser-vdi-web-apps)
+- [Embed a remote Chromium browser in your SaaS app](https://browserbox.io/guides/embed-remote-chromium-saas)
+
 ---
 
 ## 13. GitHub Actions
