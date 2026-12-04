@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  BrowserBox is a remote browser isolation platform for security teams and organizations that need controlled web access. A 7-day evaluation costs $20 per seat with ID verification; validated organizations can apply for a free 14-day evaluation.
+  BrowserBox is a remote browser isolation platform for security teams and organizations that need controlled web access. A 7-day evaluation costs $20 per seat; validated organizations can apply for a free 14-day evaluation.
   <a href="https://browserbox.io/go/gh-browserbox-readme?to=evaluate"><strong>Choose an evaluation</strong></a>
 </p>
 
@@ -444,7 +444,7 @@ For standard web access, users open a login link in a modern browser. Optional w
 
 **Can I evaluate it before purchasing an annual license?**
 
-Yes. The [7-day paid evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate) costs $20 per seat with any email address, supports up to 10 seats, and requires ID verification. The fee is refunded after a commercial license payment succeeds; otherwise all sales are final. Companies and universities can also apply for a free 14-day evaluation with a work email. You can also explore the [hosted demo](https://win9-5.com/demo).
+Yes. The [7-day paid evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate) costs $20 per seat with any email address, supports up to 10 seats. The fee is refunded after a commercial license payment succeeds; otherwise all sales are final. Companies and universities can also apply for a free 14-day evaluation with a work email. You can also explore the [hosted demo](https://win9-5.com/demo).
 
 **What do I receive when I purchase?**
 
