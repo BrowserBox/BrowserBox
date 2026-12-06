@@ -391,6 +391,13 @@ Browse the [all guides index](https://browserbox.io/guides), or view guides by l
 - [&#47196;&#54156;&#44284; &#48277;&#47456; &#51312;&#49324; &#45812;&#45817;&#51088;&#47484; &#50948;&#54620; &#50896;&#44201; &#48652;&#46972;&#50864;&#51200; &#44201;&#47532;](https://browserbox.io/ko/guides/legal-browser-isolation)
 - [&#22312; SaaS &#25033;&#29992;&#31243;&#24335;&#20013;&#23884;&#20837;&#36960;&#31471; Chromium &#28687;&#35261;&#22120;](https://browserbox.io/zh-hant-tw/guides/embed-remote-chromium-saas)
 - [&#27861;&#24459;&#20107;&#21209;&#25152;&#33287;&#27861;&#21209;&#35519;&#26597;&#30340;&#36960;&#31471;&#28687;&#35261;&#22120;&#38548;&#38626;&#25351;&#21335;](https://browserbox.io/zh-hant-tw/guides/legal-browser-isolation)
+- [Browser isolation for PCI DSS call centres taking card payments](https://browserbox.io/guides/pci-dss-call-centre-browser-isolation)
+- [What isolating the browser does and does not stop: phishing, drive-by downloads and ransomware](https://browserbox.io/guides/phishing-ransomware-browser-isolation)
+- [Record a browser session for audit or evidence on your own server](https://browserbox.io/guides/record-browser-session-audit-evidence)
+- [A disposable browser for SOC analysts who open live malicious links](https://browserbox.io/guides/soc-analyst-browser-for-malicious-links)
+- [Investigate scam and counterfeit sites without exposing your office](https://browserbox.io/guides/investigate-scam-website-safely-isolated-browser)
+- [Open .onion sites from a remote browser on a host you run, routed through Tor](https://browserbox.io/guides/open-onion-sites-isolated-remote-browser)
+- [Reach plant-floor web consoles from one remote browser, without routing a laptop onto the plant network](https://browserbox.io/guides/remote-browser-access-plant-floor-web-consoles)
 
 ---
 
