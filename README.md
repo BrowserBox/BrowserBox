@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  BrowserBox is a remote browser isolation platform for security teams and organizations that need controlled web access. A 7-day evaluation costs $20 per seat; validated organizations can apply for a free 14-day evaluation.
+  BrowserBox is a remote browser isolation platform for security teams and organizations that need controlled web access. Evaluate free for 14 days if your organization is validated, for $5 for 14 days with an eligible company domain, or for $20 per seat for 7 days with any email.
   <a href="https://browserbox.io/go/gh-browserbox-readme?to=evaluate"><strong>Choose an evaluation</strong></a>
 </p>
 
@@ -212,10 +212,10 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate): $20 per seat for 7 days, or a free 14-day evaluation for validated organizations. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
+BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate): free for 14 days for validated organizations, $5 for 14 days with an eligible company domain, or $20 per seat for 7 days with any email. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
 
 
-Use the native installer for your platform. To activate BrowserBox, [start a paid evaluation](https://browserbox.io/evaluate) or [purchase a commercial license](https://dosaygo.com/commerce).
+Use the native installer for your platform. To activate BrowserBox, [start an evaluation](https://browserbox.io/evaluate) or [purchase a commercial license](https://dosaygo.com/commerce).
 
 ### Linux & macOS
 
@@ -401,7 +401,7 @@ Launch BrowserBox directly on a GitHub Actions runner with [BrowserBox/browserbo
 - Supports `tunnel: none`, `cloudflare`, and `tor`
 - Defaults to a minimal runner footprint with `BBX_MINIMAL_MODE=true`
 - Disables update checks during runner launches with `BBX_NO_UPDATE=true`
-- Requires a BrowserBox license key ([paid evaluation](https://browserbox.io/evaluate) or [purchase](https://dosaygo.com/commerce))
+- Requires a BrowserBox license key ([evaluation](https://browserbox.io/evaluate) or [purchase](https://dosaygo.com/commerce))
 
 ```yaml
 jobs:
@@ -562,7 +562,7 @@ For standard web access, users open a login link in a modern browser. Optional w
 
 **Can I evaluate it before purchasing an annual license?**
 
-Yes. The [7-day paid evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate) costs $20 per seat with any email address, supports up to 10 seats. The fee is refunded after a commercial license payment succeeds; otherwise all sales are final. Companies and universities can also apply for a free 14-day evaluation with a work email. You can also explore the [hosted demo](https://win9-5.com/demo).
+Yes. Validated organizations can apply for a free 14-day evaluation with a work email (reviewed). Eligible company domains can start a [$5 instant 14-day evaluation](https://browserbox.io/evaluate) with 2 concurrent sessions and a $5 discount code toward a commercial license. With any email you can buy a 7-day evaluation at $20 per seat, up to 10 seats. There is no ID or selfie check. The evaluation fee is refunded after a commercial license payment succeeds; otherwise all sales are final. You can also explore the [hosted demo](https://win9-5.com/demo).
 
 **What do I receive when I purchase?**
 
@@ -582,7 +582,9 @@ Choose an evaluation for a deployment test, a commercial license for production,
 
 | Option | Best for | Next step |
 | :--- | :--- | :--- |
-| **7-day paid evaluation** | Testing your applications and infrastructure with up to 10 seats. Evaluation fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/evaluate) |
+| **Free 14-day evaluation** | Validated organizations (reviewed; apply with a work email), up to 2 sessions. | [Apply](https://browserbox.io/evaluate) |
+| **$5 instant 14-day evaluation** | Eligible company domains, 2 concurrent sessions, with a $5 license discount code. | [Start](https://browserbox.io/evaluate) |
+| **7-day paid evaluation** | $20 per seat with any email, up to 10 seats. Fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/evaluate) |
 | **Commercial license** | $119 per seat per year for production deployments with updates and support. Volume options are available. | [View current pricing and buy](https://dosaygo.com/commerce) |
 | **Non-commercial license** | $49 per seat per year for eligible non-profits, NGOs and government; 25-seat minimum ($1,225 per year). | [View eligibility and pricing](https://dosaygo.com/noncommercial) |
 | **Enterprise** | Larger seat pools, tailored terms, and qualifying source-access requests. | [Talk to sales](mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Licensing) |
@@ -614,7 +616,7 @@ On Linux, `bbx stop-user <username>` stops a user's session and releases the sea
 
 <p align="center">
   <strong>Put BrowserBox to work on your own applications.</strong><br>
-  <a href="https://browserbox.io/evaluate">Start a 7-Day Paid Evaluation</a> ·
+  <a href="https://browserbox.io/evaluate">Start an Evaluation</a> ·
   <a href="https://dosaygo.com/commerce">Buy a Commercial License</a> ·
   <a href="mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Demo">Talk to Sales</a>
 </p>
