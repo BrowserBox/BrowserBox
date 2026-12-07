@@ -215,6 +215,21 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate): free for 14 days for validated organizations, $5 for 14 days with an eligible company domain, or $20 per seat for 7 days with any email. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
 
 
+### Install on your platform
+
+BrowserBox needs a licence key on every route below. Organisations can request a free 14-day evaluation through the link on each line (it opens the evaluation page).
+
+| Platform | How to install | Evaluation |
+| :--- | :--- | :--- |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.0.3` | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
+| CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
+| Umbrel | Add the community store `https://github.com/BrowserBox/umbrel-app-store` | [Evaluate](https://browserbox.io/go/cat-umbrel?to=evaluate) |
+| Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
+| Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
+
+The Umbrel, Runtipi and Portainer entries have not yet been tested on a live host of that platform. The Runtipi and Portainer stacks need four HTTPS hostnames behind a reverse proxy that forwards WebSockets.
+
 Use the native installer for your platform. To activate BrowserBox, [start an evaluation](https://browserbox.io/evaluate) or [purchase a commercial license](https://dosaygo.com/commerce).
 
 ### Linux & macOS
