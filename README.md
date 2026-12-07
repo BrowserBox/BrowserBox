@@ -228,7 +228,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 | Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
 
-The Umbrel, Runtipi and Portainer entries have not yet been tested on a live host of that platform. The Runtipi and Portainer stacks need four HTTPS hostnames behind a reverse proxy that forwards WebSockets.
+On 2026-12-07 the Runtipi, Portainer and CasaOS entries were installed on real instances of those platforms, and the Umbrel entry was checked against Umbrel's own compose handling (not on umbrelOS itself). Those tests used a placeholder key, so no session with a real licence key was part of them. The Runtipi and Portainer stacks need four HTTPS hostnames behind a reverse proxy that forwards WebSockets.
 
 Use the native installer for your platform. To activate BrowserBox, [start an evaluation](https://browserbox.io/evaluate) or [purchase a commercial license](https://dosaygo.com/commerce).
 
