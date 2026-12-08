@@ -24,7 +24,9 @@
 
 **BrowserBox is a remote browser isolation (RBI) platform for secure web access, browser automation, and embedded browsing.** It runs a full browser on a remote host and streams the rendered view to your users, with support for 60 FPS streaming. Give employees and contractors access to web applications, investigate untrusted sites, or add a live browser to your product. End users connect from a modern web browser without installing an agent or plugin.
 
-[![The same page reports macOS on the laptop and Linux in BrowserBox](readme-files/script-runs-demo.webp)](https://browserbox.io/go/gh-browserbox-readme-demo?to=evaluate)
+[![The same page reports macOS on the laptop and Linux in BrowserBox](readme-files/script-runs-demo.webp)](https://browserbox.io/go/gh-browserbox-readme-demo?to=home)
+
+Watch it run: live demo, then pick an evaluation.
 
 The same page runs its JavaScript on the BrowserBox host instead of the laptop.
 
