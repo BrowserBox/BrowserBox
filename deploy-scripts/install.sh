@@ -119,7 +119,8 @@ print_non_interactive_help() {
   fi
   echo "  export ${ex_user}BBX_INSTALL_HOSTNAME=localhost" >&2
   echo "  export ${ex_user}BBX_INSTALL_EMAIL=me@example.com" >&2
-  echo "  curl -fsSL https://browserbox.io/install.sh | bash" >&2
+  echo "  curl --proto '=https' --tlsv1.2 -fsSLO https://browserbox.io/install.sh" >&2
+  echo "  bash install.sh" >&2
   echo "----------------------------------------------------------------" >&2
 }
 
@@ -165,11 +166,9 @@ if [[ -n "$script_source" && ! -f "$script_source" ]]; then
   script_source=""
 fi
 if [[ -z "$script_source" ]]; then
-  install_script_url="${BBX_INSTALL_SCRIPT_URL:-https://browserbox.io/install.sh}"
-  temp_script="$(mktemp "${TMPDIR:-/tmp}/bbx-install-script.XXXX")"
-  curl -fsSL "$install_script_url" -o "$temp_script"
-  chmod 644 "$temp_script"
-  script_source="$temp_script"
+  echo "Refusing to execute the privileged BrowserBox installer from a pipe or stdin." >&2
+  echo "Download install.sh as a file, verify its release provenance, then run: bash install.sh" >&2
+  exit 2
 fi
 script_dir="$(cd "$(dirname "$script_source")" && pwd)"
 script_path="${script_dir}/$(basename "$script_source")"
@@ -249,31 +248,11 @@ has_browser_dep() {
 }
 
 ensure_browser_dep() {
-  local chrome_installer
-  local installer_cmd=()
-
   if has_browser_dep; then
     return 0
   fi
-
-  chrome_installer="${script_dir}/../src/zombie-lord/dlchrome.sh"
-  if [[ -f "$chrome_installer" ]]; then
-    installer_cmd=(bash "$chrome_installer")
-  elif command -v sudo >/dev/null 2>&1 && sudo -n test -f "$chrome_installer" 2>/dev/null; then
-    installer_cmd=(sudo -n bash "$chrome_installer")
-  else
-    echo "Browser dependency missing and installer helper not found at ${chrome_installer}." >&2
-    return 1
-  fi
-
-  echo "Installing Chrome browser dependency..." >&2
-  "${installer_cmd[@]}"
-
-  if has_browser_dep; then
-    return 0
-  fi
-
-  echo "Browser dependency is still missing after running ${chrome_installer}." >&2
+  echo 'Browser dependency is missing after BrowserBox host provisioning.' >&2
+  echo 'Re-run the full install with a sudo-authorized operator; BrowserBox installs the distro browser through bbxdo.' >&2
   return 1
 }
 
@@ -304,96 +283,9 @@ prompt_input() {
   fi
 }
 
-ensure_user_exists() {
-  local user="$1"
-  if id "$user" >/dev/null 2>&1; then
-    return 0
-  fi
-
-  local os
-  os="$(uname -s)"
-  if [[ "$os" == "Darwin" ]]; then
-    echo "User '$user' does not exist. Please create it manually on macOS." >&2
-    return 1
-  fi
-
-  if command -v useradd >/dev/null 2>&1; then
-    useradd -m -s /bin/bash "$user"
-  elif command -v adduser >/dev/null 2>&1; then
-    adduser --disabled-password --gecos "" "$user"
-  else
-    echo "Unable to create user '$user' (useradd/adduser not found)." >&2
-    return 1
-  fi
-  return 0
-}
-
-ensure_sudo_group() {
-  local user="$1"
-  if command -v getent >/dev/null 2>&1; then
-    if getent group sudo >/dev/null 2>&1; then
-      usermod -aG sudo "$user" 2>/dev/null || true
-      return 0
-    fi
-    if getent group wheel >/dev/null 2>&1; then
-      usermod -aG wheel "$user" 2>/dev/null || true
-      return 0
-    fi
-  fi
-  return 0
-}
-
-configure_passwordless_sudo() {
-  local user="$1"
-  local sudoers_file="/etc/sudoers.d/99-browserbox-${user}"
-  
-  if [[ -f "$sudoers_file" ]]; then
-    return 0
-  fi
-
-  echo "Configuring passwordless sudo for $user..." >&2
-  
-  # Ensure the directory exists
-  if [[ ! -d "/etc/sudoers.d" ]]; then
-    mkdir -p /etc/sudoers.d
-    chmod 755 /etc/sudoers.d
-  fi
-  
-  # Write the configuration
-  echo "${user} ALL=(ALL) NOPASSWD:ALL" > "$sudoers_file"
-  
-  # Ensure correct permissions (security requirement for sudoers)
-  chmod 0440 "$sudoers_file"
-}
-
-handoff_env_args() {
-  local keys=(
-    BBX_RELEASE_REPO
-    BBX_RELEASE_TAG
-    GH_TOKEN
-    GITHUB_TOKEN
-    BBX_NO_UPDATE
-    BBX_FULL_INSTALL
-    BBX_EXTERNAL_TLS
-    BBX_INSTALL_HOSTNAME
-    BBX_HOSTNAME
-    BBX_INSTALL_EMAIL
-    BBX_EMAIL
-    EMAIL
-    BBX_TEST_AGREEMENT
-    BBX_INSTALL_USER
-    BBX_SUDOLESS
-    BBX_LOCAL_ARTIFACTS
-  )
-  HANDOFF_ENV=()
-  for key in "${keys[@]}"; do
-    if [[ -n "${!key:-}" ]]; then
-      HANDOFF_ENV+=("${key}=${!key}")
-    fi
-  done
-}
-
-# Skip root handoff if BBX_SUDOLESS is set (for Docker, Cloud Run, etc.)
+# A root bootstrap downloads and verifies the immutable native candidate, then
+# that candidate performs its own global phase and hands the user-owned phase
+# to this existing account. No temporary sudoers rule is ever created.
 if [[ "${BBX_SUDOLESS:-false}" != "true" ]] && [[ "$(id -u)" -eq 0 && -z "${BBX_ROOT_HANDOFF_DONE:-}" ]]; then
   install_user="${BBX_INSTALL_USER:-}"
   if [[ -z "$install_user" ]]; then
@@ -410,32 +302,32 @@ if [[ "${BBX_SUDOLESS:-false}" != "true" ]] && [[ "$(id -u)" -eq 0 && -z "${BBX_
     exit 1
   fi
 
-  ensure_user_exists "$install_user" || exit 1
-  ensure_sudo_group "$install_user" || true
-  
-  # FIX: Configure passwordless sudo using safe /etc/sudoers.d method
-  configure_passwordless_sudo "$install_user" || true
-
-  export BBX_ROOT_HANDOFF_DONE=1
+  [[ "$install_user" =~ ^[a-z_][a-z0-9_-]*[$]?$ && "$install_user" != root ]] || {
+    echo "Invalid non-root BBX_INSTALL_USER: $install_user" >&2
+    exit 1
+  }
+  if id "$install_user" >/dev/null 2>&1; then
+    [[ "$(id -u "$install_user")" -ne 0 ]] || { echo 'BBX_INSTALL_USER cannot be root.' >&2; exit 1; }
+  elif [[ "$(uname -s)" != Linux ]]; then
+    echo "BBX_INSTALL_USER must name an existing non-root operator account on macOS." >&2
+    exit 1
+  fi
   export BBX_INSTALL_USER="$install_user"
+fi
 
-  if command -v sudo >/dev/null 2>&1; then
-    handoff_env_args
-    exec sudo -u "$install_user" -H env BBX_ROOT_HANDOFF_DONE=1 "${HANDOFF_ENV[@]}" bash "$script_source" "$@"
+# A direct non-root install is an operator action. Authenticate once up front
+# so the immutable native candidate can publish its root-owned command set.
+# Routine host changes after publication use only bbxdo's digest-bound rule;
+# the release replacement itself intentionally requires an interactive sudo
+# authorization because it replaces that trusted helper.
+if [[ "${BBX_SUDOLESS:-false}" != true && "$(id -u)" -ne 0 ]]; then
+  command -v sudo >/dev/null 2>&1 || {
+    echo "BrowserBox installation requires a sudo-authorized operator." >&2
+    exit 1
+  }
+  if ! sudo -n true 2>/dev/null; then
+    sudo -v || { echo "sudo authorization failed" >&2; exit 1; }
   fi
-
-  if command -v su >/dev/null 2>&1; then
-    arg_line=""
-    for arg in "$@"; do
-      arg_line+=" $(printf '%q' "$arg")"
-    done
-    handoff_env_args
-    env_line="$(printf '%q ' "${HANDOFF_ENV[@]}")"
-    exec su - "$install_user" -c "env BBX_ROOT_HANDOFF_DONE=1 ${env_line} bash $(printf '%q' "$script_source")${arg_line}"
-  fi
-
-  echo "Unable to switch to user '$install_user' (sudo/su not available)." >&2
-  exit 1
 fi
 
 SKIP_PROMPT_VAR=""
@@ -457,131 +349,37 @@ done
 # Dependency Management & Installation Helpers
 # ----------------------------------------------------------------------
 
-attempt_install_package() {
-  local pkg="$1"
-  local cmd_prefix=""
-
-  # Determine if we need sudo
-  # Skip sudo if BBX_SUDOLESS is set (for Docker, Cloud Run, etc.)
-  if [[ "${BBX_SUDOLESS:-false}" != "true" ]] && [[ "$(id -u)" -ne 0 ]]; then
-    if command -v sudo >/dev/null 2>&1; then
-      cmd_prefix="sudo -n -E"
-    else
-      echo "Warning: Not root and sudo not found. Cannot auto-install $pkg." >&2
-      return 1
-    fi
-  fi
-
-  echo "Attempting to install missing dependency: $pkg..." >&2
-
-  # macOS (Homebrew)
-  if [[ "$(uname -s)" == "Darwin" ]]; then
-    if command -v brew >/dev/null 2>&1; then
-      # brew install is usually interactive-safe, but we ensure no updates block it
-      brew install "$pkg" || return 1
-      return 0
-    else
-      echo "Homebrew not found. Cannot install $pkg on macOS." >&2
-      return 1
-    fi
-  fi
-
-  # Linux Package Managers
-  if command -v apt-get >/dev/null 2>&1; then
-    # Debian / Ubuntu
-    # We try to update quietly first to ensure package lists aren't stale
-    $cmd_prefix apt-get update -qq >/dev/null 2>&1 || true
-    $cmd_prefix apt-get install -y "$pkg"
-  elif command -v apk >/dev/null 2>&1; then
-    # Alpine
-    $cmd_prefix apk add --no-cache "$pkg"
-  elif command -v dnf >/dev/null 2>&1; then
-    # Fedora / RHEL 8+
-    $cmd_prefix dnf install -y "$pkg"
-  elif command -v yum >/dev/null 2>&1; then
-    # RHEL 7 / CentOS
-    $cmd_prefix yum install -y "$pkg"
-  elif command -v pacman >/dev/null 2>&1; then
-    # Arch Linux
-    $cmd_prefix pacman -Sy --noconfirm "$pkg"
-  elif command -v zypper >/dev/null 2>&1; then
-    # openSUSE
-    $cmd_prefix zypper install -n "$pkg"
-  else
-    echo "No supported package manager found. Cannot install $pkg." >&2
-    return 1
-  fi
-}
-
 require_cmd() {
   local cmd="$1"
-  local pkg="${2:-$1}" # Allow specifying a package name different from the command
-
   if command -v "$cmd" >/dev/null 2>&1; then
     return 0
   fi
-
-  attempt_install_package "$pkg"
-
-  if ! command -v "$cmd" >/dev/null 2>&1; then
-    echo "Error: Missing required command: $cmd (failed to install package: $pkg)" >&2
-    exit 1
-  fi
+  echo "Error: Missing installer prerequisite: $cmd" >&2
+  echo 'Install the prerequisite through your OS package manager, then rerun this signed installer.' >&2
+  exit 1
 }
 
 require_tool_or_python() {
   local tool="$1"
-  local pkg="${2:-$1}"
-
-  # 1. Check if tool exists
   if command -v "$tool" >/dev/null 2>&1; then
     return 0
   fi
-
-  # 2. Try to install the tool (e.g., install 'jq')
-  if attempt_install_package "$pkg"; then
-    if command -v "$tool" >/dev/null 2>&1; then
-      return 0
-    fi
-  fi
-
-  # 3. Check for Python fallback
   if command -v python3 >/dev/null 2>&1 || command -v python >/dev/null 2>&1; then
     return 0
   fi
-
-  # 4. Try to install Python3
-  echo "Command '$tool' missing and Python fallback missing." >&2
-  if attempt_install_package "python3"; then
-    if command -v python3 >/dev/null 2>&1; then
-      return 0
-    fi
-  fi
-
-  # 5. Final attempt for 'python' (some older distros)
-  if attempt_install_package "python"; then
-    if command -v python >/dev/null 2>&1; then
-      return 0
-    fi
-  fi
-
-  echo "Error: Missing required command: $tool" >&2
-  echo "       Could not install '$pkg' and could not find or install a Python fallback." >&2
+  echo "Error: Missing installer prerequisite: $tool (or python3)." >&2
+  echo 'Install one through your OS package manager, then rerun this signed installer.' >&2
   exit 1
 }
 
-# Ensure base tools are present or installed
+# The public bootstrap never mutates package state. Once the signed native
+# candidate is verified, its full-install path asks bbxdo for the fixed distro
+# package profile. Keeping bootstrap prerequisites explicit prevents a mutable
+# download script or ambient package-manager command from crossing into root.
 require_cmd curl
 require_cmd openssl
-require_cmd unzip
-
-# jq: Try to install 'jq'. If fail, ensure 'python3' is available.
-require_tool_or_python jq jq
-
-# xxd: Try to install 'xxd'. If fail, ensure 'python3' is available.
-# Note: 'xxd' is often in 'vim-common' or 'xxd' package depending on distro.
-# We try 'xxd' first as it's the most common package name for the standalone tool.
-require_tool_or_python xxd xxd
+require_tool_or_python jq
+require_tool_or_python xxd
 
 hex_to_bin() {
   local hex_file="$1"
@@ -1059,7 +857,9 @@ if [[ "$BBX_CLI_ONLY" == true ]]; then
   [[ "$(hash_file "$temp_binary")" == "$asset_sha" ]] || { echo 'CLI bundle SHA-256 mismatch.' >&2; exit 1; }
   mkdir "$work_dir/cli"
   tar -xzf "$temp_binary" -C "$work_dir/cli"
-  bash "$work_dir/cli/bbx-docker.d/install-cli.sh" "$temp_binary"
+  BBX_CLI_EXPECTED_SHA256="$asset_sha" \
+    bash "$work_dir/cli/bbx-docker.d/install-cli.sh" \
+      "$temp_binary" "$manifest_path" "$manifest_sig_path"
   exit 0
 fi
 
@@ -1116,8 +916,9 @@ is_local_hostname() {
 
   case "$1" in
     localhost|127.0.0.1|::1) return 0 ;;
-    *.local|*.test|*.example) return 0 ;;
-    *) return 1 ;;
+    *.localhost|*.local|*.lan|*.home|*.internal|*.test|*.example|*.invalid|*.onion|*.home.arpa) return 0 ;;
+    *.*) return 1 ;;
+    *) return 0 ;;
   esac
 }
 
@@ -1202,42 +1003,8 @@ else
   exit 1
 fi
 
-# Install manifest to a shared location for integrity checks.
-manifest_target_dir="${HOME}/.config/dosaygo/bbpro"
-SUDO=""
-if [[ -w "/usr/local/share" || "$(id -u)" -eq 0 ]]; then
-  manifest_target_dir="/usr/local/share/dosaygo/bbpro"
-elif [[ -z "${BBX_SUDOLESS:-}" ]] && command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; then
-  # We have sudo and can use it non-interactively.
-  manifest_target_dir="/usr/local/share/dosaygo/bbpro"
-  SUDO="sudo -n"
-fi
-echo "Installing release manifest to ${manifest_target_dir}..." >&2
-if [[ -n "$SUDO" ]]; then
-  $SUDO mkdir -p "$manifest_target_dir"
-  $SUDO cp "$manifest_path" "$manifest_target_dir/release.manifest.json"
-  $SUDO cp "$manifest_sig_path" "$manifest_target_dir/release.manifest.json.sig"
-  $SUDO chmod 644 "$manifest_target_dir/release.manifest.json" "$manifest_target_dir/release.manifest.json.sig" 2>/dev/null || true
-else
-  mkdir -p "$manifest_target_dir"
-  cp "$manifest_path" "$manifest_target_dir/release.manifest.json"
-  cp "$manifest_sig_path" "$manifest_target_dir/release.manifest.json.sig"
-  chmod 644 "$manifest_target_dir/release.manifest.json" "$manifest_target_dir/release.manifest.json.sig" 2>/dev/null || true
-fi
-
 if [[ "$full_install" == "true" ]]; then
   echo "Running full install..." >&2
-  # v21.0.3 can disable an existing firewall during full installation.
-  if [[ "$(uname -s)" == "Linux" ]] && command -v ufw >/dev/null 2>&1 &&
-     $SUDO ufw status 2>/dev/null | grep -qi '^Status:[[:space:]]*active'; then
-    restore_active_ufw() {
-      if ! $SUDO ufw status 2>/dev/null | grep -qi '^Status:[[:space:]]*active'; then
-        echo "[INFO] Restoring previously active ufw firewall; existing rules are preserved." >&2
-        $SUDO ufw --force enable || { echo "[ERROR] Could not restore ufw; enable it manually." >&2; return 1; }
-      fi
-    }
-    trap 'rc=$?; restore_active_ufw || rc=1; rm -rf "$work_dir"; exit "$rc"' EXIT
-  fi
   # BBX_TEST_AGREEMENT environment variable is used instead of --yes
   full_install_hostname="$BBX_INSTALL_HOSTNAME"
   full_install_email="$email_value"
@@ -1247,13 +1014,20 @@ if [[ "$full_install" == "true" ]]; then
   BBX_EMAIL="$full_install_email" \
   EMAIL="$full_install_email" \
   "$temp_binary" --full-install "$full_install_hostname" "$full_install_email"
-  if declare -F restore_active_ufw >/dev/null; then
-    restore_active_ufw
-    trap 'rm -rf "$work_dir"' EXIT
-  fi
 else
   echo "Running update install..." >&2
   "$temp_binary" --install
+fi
+
+# The verified manifest is data, but its global destination is still a host
+# mutation. Publish it only through the installed helper, which verifies the
+# signature again from a root-owned snapshot before the atomic replacement.
+installed_bbxdo=/usr/local/libexec/browserbox/bbxdo
+echo 'Installing the verified release manifest through bbxdo...' >&2
+if (( EUID == 0 )); then
+  "$installed_bbxdo" release.manifest.install "$manifest_path" "$manifest_sig_path" >/dev/null
+else
+  sudo -n -- "$installed_bbxdo" release.manifest.install "$manifest_path" "$manifest_sig_path" >/dev/null
 fi
 
 if [[ "$(uname -s)" == "Linux" ]]; then

@@ -30,7 +30,8 @@ _bbx_help_json() {
 {"path":["docker","exec"],"name":"docker exec","group":"Docker","description":"Invoke existing commands inside a deployment.","fields":[{"name":"name","flag":"","type":"text","required":true,"choices":[],"description":"Named deployment"},{"name":"command","flag":"","type":"text","required":true,"choices":[],"description":"Executable inside the container; add arguments separately."}],"aliases":[],"confirm":false,"platform":"unix","note":"Linux/macOS. Dependencies are managed on demand. Named deployments have separate data; host Session controls do not stop them."},
 {"path":["status"],"name":"status","group":"Instance","description":"Read current service, endpoint, and audio status.","fields":[{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"out","flag":"--out","type":"text","required":false,"choices":[],"description":""},{"name":"for","flag":"--for","type":"text","required":false,"choices":[],"description":""}],"aliases":[],"confirm":false,"platform":"all","note":""},
 {"path":["start"],"name":"start","group":"Instance","description":"Start BrowserBox for the current or selected user.","fields":[{"name":"port","flag":"--port","type":"integer","required":false,"choices":[],"description":""},{"name":"free-port","flag":"--free-port","type":"flag","required":false,"choices":[],"description":"Pick a random free 5-port block."},{"name":"hostname","flag":"--hostname","type":"text","required":false,"choices":[],"description":""},{"name":"for","flag":"--for","type":"text","required":false,"choices":[],"description":""}],"aliases":["run"],"confirm":false,"platform":"all","note":""},
-{"path":["stop"],"name":"stop","group":"Instance","description":"Stop the current or selected BrowserBox instance.","fields":[{"name":"for","flag":"--for","type":"text","required":false,"choices":[],"description":""}],"aliases":[],"confirm":true,"platform":"all","note":""},
+{"path":["flipbook-deploy"],"name":"flipbook-deploy","group":"Instance","description":"Publish an entire flipbook directory to Cloudflare Pages.","fields":[{"name":"dir","flag":"","type":"text","required":true,"choices":[],"description":"Flipbook directory to publish."}],"aliases":[],"confirm":true,"platform":"unix","note":"Requires Wrangler installed on PATH."},
+{"path":["stop"],"name":"stop","group":"Instance","description":"Stop the current or selected BrowserBox instance.","fields":[{"name":"for","flag":"--for","type":"text","required":false,"choices":[],"description":""},{"name":"deploy-flipbook","flag":"--deploy-flipbook","type":"flag","required":false,"choices":[],"description":"Publish the entire flipbook directory to Cloudflare Pages after finalization."}],"aliases":[],"confirm":true,"platform":"all","note":""},
 {"path":["restart"],"name":"restart","group":"Instance","description":"Restart BrowserBox using the current configuration type.","fields":[],"aliases":[],"confirm":true,"platform":"all","note":""},
 {"path":["logs"],"name":"logs","group":"Instance","description":"Show service process information and log instructions.","fields":[],"aliases":[],"confirm":false,"platform":"all","note":""},
 {"path":["setup"],"name":"setup","group":"Setup","description":"Configure ports, hostname, transport, token and recording.","fields":[{"name":"port","flag":"--port","type":"integer","required":false,"choices":[],"description":""},{"name":"free-port","flag":"--free-port","type":"flag","required":false,"choices":[],"description":"Pick a random free 5-port block."},{"name":"hostname","flag":"--hostname","type":"text","required":false,"choices":[],"description":""},{"name":"token","flag":"--token","type":"secret","required":false,"choices":[],"description":""},{"name":"backend","flag":"--backend","type":"text","required":false,"choices":["http","https"],"description":""},{"name":"zeta","flag":"--zeta","type":"flag","required":false,"choices":[],"description":""},{"name":"http-only","flag":"--http-only","type":"flag","required":false,"choices":[],"description":""},{"name":"flipbook-record","flag":"--flipbook-record","type":"text","required":false,"choices":[],"description":""},{"name":"flipbook-description","flag":"--flipbook-description","type":"text","required":false,"choices":[],"description":""},{"name":"for","flag":"--for","type":"text","required":false,"choices":[],"description":""}],"aliases":[],"confirm":false,"platform":"all","note":""},
@@ -52,7 +53,7 @@ _bbx_help_json() {
 {"path":["ng-config","validate"],"name":"ng-config validate","group":"Tunnels","description":"Validate external Nginx configuration.","fields":[],"aliases":[],"confirm":false,"platform":"all","note":""},
 {"path":["ng-config","apply"],"name":"ng-config apply","group":"Tunnels","description":"Apply external Nginx configuration.","fields":[],"aliases":[],"confirm":true,"platform":"all","note":""},
 {"path":["win9x-start"],"name":"win9x-start","group":"Tunnels","description":"Start Windows 9x compatibility mode.","fields":[],"aliases":["win9x-run"],"confirm":false,"platform":"all","note":""},
-{"path":["fleet","init"],"name":"fleet init","group":"Fleet","description":"Initialize the seat pool and routing.","fields":[{"name":"size","flag":"--size","type":"integer","required":false,"choices":[],"description":""},{"name":"user-width","flag":"--user-width","type":"integer","required":false,"choices":[],"description":""},{"name":"port-start","flag":"--port-start","type":"integer","required":false,"choices":[],"description":""},{"name":"port-end","flag":"--port-end","type":"integer","required":false,"choices":[],"description":""},{"name":"user-prefix","flag":"--user-prefix","type":"text","required":false,"choices":[],"description":""},{"name":"domain","flag":"--domain","type":"text","required":false,"choices":[],"description":""},{"name":"routing","flag":"--routing","type":"text","required":false,"choices":["subdomain","direct-port"],"description":""},{"name":"subdomain-mode","flag":"--subdomain-mode","type":"text","required":false,"choices":["port","seat","random"],"description":""},{"name":"backend","flag":"--backend","type":"text","required":false,"choices":["http","https"],"description":""},{"name":"cert-file","flag":"--cert-file","type":"text","required":false,"choices":[],"description":""},{"name":"key-file","flag":"--key-file","type":"text","required":false,"choices":[],"description":""},{"name":"allow-proxied-domain","flag":"--allow-proxied-domain","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
+{"path":["fleet","init"],"name":"fleet init","group":"Fleet","description":"Initialize the seat pool and routing.","fields":[{"name":"size","flag":"--size","type":"integer","required":false,"choices":[],"description":""},{"name":"user-width","flag":"--user-width","type":"integer","required":false,"choices":[],"description":""},{"name":"port-start","flag":"--port-start","type":"integer","required":false,"choices":[],"description":""},{"name":"port-end","flag":"--port-end","type":"integer","required":false,"choices":[],"description":""},{"name":"user-prefix","flag":"--user-prefix","type":"text","required":false,"choices":[],"description":""},{"name":"domain","flag":"--domain","type":"text","required":false,"choices":[],"description":""},{"name":"routing","flag":"--routing","type":"text","required":false,"choices":["subdomain","direct-port"],"description":""},{"name":"subdomain-mode","flag":"--subdomain-mode","type":"text","required":false,"choices":["port","seat","random"],"description":""},{"name":"backend","flag":"--backend","type":"text","required":false,"choices":["http","https"],"description":""},{"name":"cert-file","flag":"--cert-file","type":"text","required":false,"choices":[],"description":""},{"name":"key-file","flag":"--key-file","type":"text","required":false,"choices":[],"description":""},{"name":"allow-proxied-domain","flag":"--allow-proxied-domain","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or a sudo-authorized operator. Allocation output may contain secret login links."},
 {"path":["fleet","acquire"],"name":"fleet acquire","group":"Fleet","description":"Allocate a clean-slate BrowserBox session.","fields":[{"name":"timeout","flag":"--timeout","type":"integer","required":false,"choices":[],"description":""},{"name":"seat","flag":"--seat","type":"text","required":false,"choices":[],"description":""},{"name":"port","flag":"--port","type":"integer","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":false,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
 {"path":["fleet","release"],"name":"fleet release","group":"Fleet","description":"Release a session and clean its browser profile.","fields":[{"name":"allocation_id","flag":"","type":"text","required":true,"choices":[],"description":""},{"name":"force","flag":"--force","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
 {"path":["fleet","list"],"name":"fleet list","group":"Fleet","description":"List active or all allocations.","fields":[{"name":"all","flag":"--all","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":false,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
@@ -165,10 +166,18 @@ if is_debug_enabled; then
   set -x
 fi
 
-# Preserve BBX_MINIMAL_MODE from the caller environment across script chains.
-if [[ -n "${BBX_MINIMAL_MODE+x}" ]]; then
-  export BBX_MINIMAL_MODE
-fi
+case "${BBX_SUDOLESS:-false}" in
+  true|false) ;;
+  *) printf 'BBX_SUDOLESS must be exactly true or false.\n' >&2; exit 2 ;;
+esac
+
+# Preserve service selection variables from the caller environment across script chains.
+for _bbx_svc_var in BBX_MINIMAL_MODE BBX_DISABLE_DOCS BBX_DOC_SERVICE BBX_SERVICES; do
+  if [[ -n "${!_bbx_svc_var+x}" ]]; then
+    export "${_bbx_svc_var}"
+  fi
+done
+unset _bbx_svc_var
 
 # BBX_BROWSER_PATH: friendly alias for CHROME_PATH covering any Chrome-type
 # browser (Chrome, Chromium, Brave, Edge, …). Normalized here once so every
@@ -238,8 +247,10 @@ find_tor_cookie() {
       echo "$cookie"
       return 0
     fi
-    # Try with sudo if not readable
-    if ${SUDO:-sudo} test -r "$cookie" 2>/dev/null; then
+    # A separately authenticated operator may inspect a system Tor cookie.
+    # An empty SUDO is an authority boundary, not permission to fall back to
+    # whichever `sudo` happens to be on PATH.
+    if [[ -n "${SUDO:-}" ]] && $SUDO test -r "$cookie" 2>/dev/null; then
       echo "$cookie"
       return 0
     fi
@@ -384,23 +395,9 @@ asset_retry_on_github() {
   return 1
 }
 GLOBAL_BIN_DIR="/usr/local/bin"
-SUDO_BIN="$(command -v sudo || true)"
-
-# Prefer global install; require writable /usr/local/bin (or sudo)
-if [[ -w "$GLOBAL_BIN_DIR" ]]; then
-  BINARY_DIR="$GLOBAL_BIN_DIR"
-  mkdir -p "$BINARY_DIR"
-else
-  if [[ -n "$SUDO_BIN" ]]; then
-    BINARY_DIR="$GLOBAL_BIN_DIR"
-    "$SUDO_BIN" mkdir -p "$BINARY_DIR"
-  else
-    echo -e "${RED}Cannot install to $GLOBAL_BIN_DIR (not writable and sudo unavailable).${NC}" >&2
-    echo "BrowserBox requires a global install; please run with sudo or make $GLOBAL_BIN_DIR writable." >&2
-    exit 1
-  fi
-fi
-
+BINARY_DIR="$GLOBAL_BIN_DIR"
+# Runtime reads never create or probe the global installation directory.
+# Explicit install/update paths authenticate separately and publish atomically.
 BINARY_PATH="${BINARY_DIR}/${BINARY_NAME}"
 
 # Function to detect OS and architecture
@@ -820,18 +817,8 @@ ensure_modern_bash() {
     if command -v brew >/dev/null 2>&1; then
       return 0
     fi
-    _log "Homebrew not found; installing non-interactively…"
-    NONINTERACTIVE=1 CI=1 /bin/bash -c \
-      "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)" || {
-      _log "Homebrew install failed."
-      return 1
-    }
-    if [ -x /opt/homebrew/bin/brew ]; then
-      eval "$(/opt/homebrew/bin/brew shellenv)"
-    elif [ -x /usr/local/bin/brew ]; then
-      eval "$(/usr/local/bin/brew shellenv)"
-    fi
-    command -v brew >/dev/null 2>&1
+    _log "Homebrew is required. Install it through your approved operator process; BrowserBox will not execute Homebrew HEAD."
+    return 1
   }
 
   _install_bash_if_needed() {
@@ -859,16 +846,255 @@ ensure_modern_bash() {
 
 
 # Sudo check - respect BBX_SUDOLESS for Docker/Cloud Run environments
-if [[ "${BBX_SUDOLESS:-false}" == "true" ]]; then
+if [[ "$EUID" -eq 0 && "${BBX_ADMIN_BOUNDARY:-}" == 1 ]]; then
+  # Root still needs an exact user-switch primitive for delegated runtime
+  # work. Never resolve that primitive through the caller's PATH.
+  SUDO="/usr/bin/sudo -n"
+elif [[ "${BBX_SUDOLESS:-false}" == "true" ]]; then
   SUDO=""
 else
+  # Ordinary run/start/status commands execute as the unprivileged BrowserBox
+  # principal. Restricted sudoers rules installed for audio may authorize only
+  # renice/loginctl; do not turn that narrow capability into a blanket `sudo
+  # true` requirement. Operator commands authenticate explicitly below.
   SUDO=$(command -v sudo >/dev/null && echo "sudo -n" || echo "")
-  if ([ "$EUID" -ne 0 ] && ! $SUDO true 2>/dev/null); then
-      banner
-      printf "${RED}Warning: ${NC}${BOLD}bbx${NC}${RED} is easier to use with passwordless sudo, and may misfunction without it.${NC}\n\tEdit /etc/sudoers with visudo to enable.\n"
-      exit 1
-  fi
 fi
+_BBX_OPERATOR_SUDO_READY=""
+readonly BBXDO_PATH="/usr/local/libexec/browserbox/bbxdo"
+
+# The operator owns terms acceptance.  Fleet init is the one administrative
+# command that may create that caller-owned receipt, so it does so before the
+# fixed helper authenticates and crosses into root authority.  The helper then
+# reopens and validates the receipt; no agreement environment variable crosses
+# the boundary.
+check_agreement() {
+  local config_dir="${BB_CONFIG_DIR:-${HOME}/.config/dosaygo/bbpro}"
+  local agreement_file="${config_dir}/.agreed"
+  local terms_label="BrowserBox Terms"
+  local version_major="${VERSION:-}"
+  version_major="${version_major%%.*}"
+  if [[ "$version_major" =~ ^[0-9]+$ ]]; then
+    terms_label="BrowserBox v${version_major} Terms"
+  fi
+  if [[ "$EUID" -eq 0 && "${BBX_ADMIN_BOUNDARY:-}" == 1 ]]; then
+    [[ "${BBX_ADMIN_AGREED_EMAIL:-}" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$ ]] || {
+      printf "${RED}Error: the authenticated operator has no valid agreement receipt.${NC}\n" >&2
+      return 1
+    }
+    return 0
+  fi
+  if [[ -n "${BBX_TEST_AGREEMENT:-}" ]]; then
+    local test_email="${EMAIL:-test@browserbox.io}"
+    [[ "$test_email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$ ]] || {
+      printf "${RED}Error: BBX_TEST_AGREEMENT requires a valid EMAIL value.${NC}\n" >&2
+      return 1
+    }
+    if [[ ! -f "$agreement_file" ]]; then
+      mkdir -p "$config_dir" || return 1
+      (umask 077; printf '%s\n' "$test_email" > "$agreement_file") || return 1
+    fi
+    return 0
+  fi
+  if [[ ! -f "$agreement_file" ]]; then
+      printf "${BLUE}%s:${NC} https://dosaygo.com/terms.txt\n" "$terms_label"
+      printf "${BLUE}License:${NC} https://github.com/BrowserBox/BrowserBox-source/blob/main/LICENSE.md\n"
+      printf "${BLUE}Privacy:${NC} https://dosaygo.com/privacy.txt\n"
+      read -r -p " Agree? (yes/no): " AGREE
+      [ "$AGREE" = "yes" ] || { printf "${RED}ERROR: Must agree to terms!${NC}\n"; exit 1; }
+
+      while true; do
+        read -r -p " Enter your email address: " USER_EMAIL
+        if [[ "$USER_EMAIL" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$ ]]; then
+           break
+        else
+           printf "${RED}Invalid email format. Please try again.${NC}\n"
+        fi
+      done
+
+      mkdir -p "$config_dir" || return 1
+      (umask 077; printf '%s\n' "$USER_EMAIL" > "$agreement_file") || return 1
+  fi
+}
+
+# Fleet init historically completed the ordinary caller-owned save_config
+# path, so a valid LICENSE_KEY supplied for unattended setup became the
+# operator's persisted credential before the first acquire. The administrative
+# transition now happens earlier; retain that CLI contract with one narrow,
+# atomic scalar writer. Nothing from the caller's config is executed, and the
+# secret never enters bbxdo argv or its ambient privileged environment.
+_bbx_persist_fleet_init_operator_config() {
+  local config_dir="${BB_CONFIG_DIR:-${HOME}/.config/dosaygo/bbpro}"
+  local config_file="${config_dir}/config"
+  local license_key="${LICENSE_KEY:-}" existing_email="" existing_hostname=""
+  local email="${EMAIL:-}" hostname="${BBX_HOSTNAME:-}" agreement_file="${config_dir}/.agreed"
+  local mode="" bytes="" pending="" physical=""
+
+  [[ -n "$license_key" ]] || return 0
+  [[ "$license_key" =~ ^[A-Z0-9]{4}(-[A-Z0-9]{4}){7}$ ]] || {
+    printf "${RED}Error: LICENSE_KEY has an invalid format.${NC}\n" >&2
+    return 1
+  }
+
+  /bin/mkdir -p "$config_dir" || return 1
+  [[ -d "$config_dir" && ! -L "$config_dir" && -O "$config_dir" ]] || {
+    printf "${RED}Error: the operator config directory is unsafe.${NC}\n" >&2
+    return 1
+  }
+  physical="$(cd "$config_dir" 2>/dev/null && pwd -P)" || return 1
+  [[ "$physical" == "$config_dir" ||
+      ( "$(/usr/bin/uname -s)" == Darwin && "$physical" == "/private${config_dir}" ) ]] || {
+    printf "${RED}Error: the operator config directory must not use an indirect path.${NC}\n" >&2
+    return 1
+  }
+  /bin/chmod 700 "$config_dir" || return 1
+
+  if [[ -e "$config_file" || -L "$config_file" ]]; then
+    [[ -f "$config_file" && ! -L "$config_file" && -O "$config_file" ]] || {
+      printf "${RED}Error: the operator config file is unsafe.${NC}\n" >&2
+      return 1
+    }
+    if [[ "$(/usr/bin/uname -s)" == Darwin ]]; then
+      mode="$(/usr/bin/stat -f '%Lp' "$config_file" 2>/dev/null)"
+    else
+      mode="$(/usr/bin/stat -c '%a' "$config_file" 2>/dev/null)"
+    fi
+    bytes="$(/usr/bin/wc -c < "$config_file" | /usr/bin/tr -d '[:space:]')"
+    if [[ ! "$mode" =~ ^[0-7]{3,4}$ || ! "$bytes" =~ ^[0-9]+$ ]] ||
+        (( (8#$mode & 8#022) != 0 || bytes > 65536 )); then
+      printf "${RED}Error: the operator config file is unsafe.${NC}\n" >&2
+      return 1
+    fi
+    existing_email="$(/usr/bin/grep -E '^EMAIL=' "$config_file" 2>/dev/null | /usr/bin/head -n1 | /usr/bin/sed -E 's/^EMAIL="?([^\"]*)"?$/\1/')"
+    existing_hostname="$(/usr/bin/grep -E '^BBX_HOSTNAME=' "$config_file" 2>/dev/null | /usr/bin/head -n1 | /usr/bin/sed -E 's/^BBX_HOSTNAME="?([^\"]*)"?$/\1/')"
+  fi
+
+  [[ "$existing_email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$ ]] || existing_email=""
+  [[ -n "$email" ]] || email="$existing_email"
+  if [[ -z "$email" && -f "$agreement_file" && ! -L "$agreement_file" ]]; then
+    email="$(/usr/bin/tail -n1 "$agreement_file" 2>/dev/null | /usr/bin/tr -d '\r\n')"
+  fi
+  [[ -z "$email" || "$email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,63}$ ]] || {
+    printf "${RED}Error: the operator email has an invalid format.${NC}\n" >&2
+    return 1
+  }
+  [[ "$existing_hostname" =~ ^[A-Za-z0-9._:-]{1,253}$ ]] || existing_hostname=""
+  [[ -n "$hostname" ]] || hostname="$existing_hostname"
+  [[ -z "$hostname" || "$hostname" =~ ^[A-Za-z0-9._:-]{1,253}$ ]] || {
+    printf "${RED}Error: the BrowserBox hostname has an invalid format.${NC}\n" >&2
+    return 1
+  }
+
+  pending="$(/usr/bin/mktemp "${config_file}.fleet-init.XXXXXX")" || return 1
+  if ! (umask 077; printf 'EMAIL="%s"\nLICENSE_KEY="%s"\nBBX_HOSTNAME="%s"\n' \
+      "$email" "$license_key" "$hostname" > "$pending"); then
+    /bin/rm -f -- "$pending"
+    return 1
+  fi
+  /bin/chmod 600 "$pending" || { /bin/rm -f -- "$pending"; return 1; }
+  /bin/mv -f -- "$pending" "$config_file" || { /bin/rm -f -- "$pending"; return 1; }
+}
+
+_bbx_require_operator_sudo() {
+  if [[ "$EUID" -eq 0 ]]; then
+    _BBX_OPERATOR_SUDO_READY=true
+    return 0
+  fi
+  if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+    printf "${RED}Error: this system-changing command is unavailable with BBX_SUDOLESS=true.${NC}\n" >&2
+    return 1
+  fi
+  if [[ "$_BBX_OPERATOR_SUDO_READY" == true ]]; then
+    SUDO="sudo -n"
+    return 0
+  fi
+  command -v sudo >/dev/null 2>&1 || {
+    printf "${RED}Error: this command requires a separate sudo-authorized operator.${NC}\n" >&2
+    return 1
+  }
+  if ! { [[ -x "$BBXDO_PATH" ]] &&
+      sudo -n -- "$BBXDO_PATH" version >/dev/null 2>&1; } &&
+      ! sudo -n true 2>/dev/null; then
+    sudo -v || {
+      printf "${RED}Error: sudo authorization failed.${NC}\n" >&2
+      return 1
+    }
+  fi
+  SUDO="sudo -n"
+  _BBX_OPERATOR_SUDO_READY=true
+}
+
+# The existing bbx UX owns planning and diagnostics. Only this fixed,
+# root-owned helper crosses into host authority; callers never resolve a
+# privileged implementation through PATH or a target user's configuration.
+_bbx_bbxdo() {
+  if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+    printf "${RED}Error: this host mutation is unavailable with BBX_SUDOLESS=true; pre-provision it in the image.${NC}\n" >&2
+    return 1
+  fi
+  if [[ ! -x "$BBXDO_PATH" ]]; then
+    printf "${RED}Error: the root-owned BrowserBox administrative helper is unavailable; run the global BrowserBox installer as an operator.${NC}\n" >&2
+    return 1
+  fi
+  if [[ "$EUID" -eq 0 ]]; then
+    "$BBXDO_PATH" "$@"
+    return $?
+  fi
+  if command -v sudo >/dev/null 2>&1 && sudo -n -- "$BBXDO_PATH" version >/dev/null 2>&1; then
+    sudo -n -- "$BBXDO_PATH" "$@"
+    return $?
+  fi
+  _bbx_require_operator_sudo || return $?
+  sudo -n -- "$BBXDO_PATH" "$@"
+}
+
+# Administrative command bodies remain in this wrapper for compatibility, but
+# a non-root caller can reach them only through one exact, root-owned bbxdo
+# verb. The helper re-enters with a root-only marker and a scrubbed environment.
+_bbx_admin_delegate_if_needed() {
+  local command="${1:-}" fleet_sub="${2:-help}"
+  if [[ -n "${BBX_ADMIN_BOUNDARY:-}" ]]; then
+    if [[ "${BBX_ADMIN_BOUNDARY}" != 1 || "$EUID" -ne 0 || -z "${BBX_ADMIN_OPERATOR:-}" ]]; then
+      printf "${RED}Error: invalid administrative transition context.${NC}\n" >&2
+      return 1
+    fi
+    return 0
+  fi
+
+  if _bbx_for_active; then
+    case "$command" in
+      setup|run|start|stop|status|ng-run|ng-start|policy)
+        shift
+        _bbx_bbxdo "admin.for.${command}" "$BBX_FOR_USER" "$@"
+        exit $? ;;
+      *)
+        printf "${RED}Error: --for is not supported by command '%s'.${NC}\n" "$command" >&2
+        printf "  Supported: setup, run, start, stop, status, ng-run, ng-start, policy.\n" >&2
+        return 1 ;;
+    esac
+  fi
+
+  case "$command" in
+    stop-user|run-as|start-as)
+      shift
+      _bbx_bbxdo "admin.${command}" "$@"
+      exit $? ;;
+    fleet)
+      case "$fleet_sub" in help|--help|-h) return 0 ;; esac
+      case "$fleet_sub" in init|acquire|release|list|status|reconcile|reap|monitor|doctor|config|routing) ;;
+        *) printf "${RED}Error: unknown fleet subcommand '%s'. See: bbx fleet help${NC}\n" "$fleet_sub" >&2; return 1 ;;
+      esac
+      # `fleet init` owns first-run terms acceptance.  Complete it while the
+      # process is still the operator; bbxdo subsequently validates the fixed
+      # receipt before it admits the administrative transition.
+      if [[ "$fleet_sub" == init ]]; then
+        check_agreement || return 1
+        _bbx_persist_fleet_init_operator_config || return 1
+      fi
+      shift 2
+      _bbx_bbxdo "admin.fleet.${fleet_sub}" "$@"
+      exit $? ;;
+  esac
+}
 
 # --for <target_user>: cross-cutting principal-switching support.
 # Allows a privileged operator to run BBX commands on behalf of an
@@ -910,11 +1136,24 @@ set -- "${_bbx_new_args[@]}"
 unset _bbx_new_args
 
 if _bbx_for_active; then
-  BBX_OPERATOR_USER="$(id -un)"
+  # The same-user spelling is only a convenience alias. Normalize it before
+  # any authority check so it remains fully unprivileged, including inside a
+  # pre-provisioned BBX_SUDOLESS image.
+  if [[ "$EUID" -eq 0 && "${BBX_ADMIN_BOUNDARY:-}" == 1 && -n "${BBX_ADMIN_OPERATOR:-}" ]]; then
+    BBX_OPERATOR_USER="$BBX_ADMIN_OPERATOR"
+  else
+    BBX_OPERATOR_USER="$(id -un)"
+  fi
+  if [[ "$BBX_FOR_USER" == "$BBX_OPERATOR_USER" ]]; then
+    printf "${YELLOW}Warning: --for target is the same as the operator. Running normally.${NC}\n" >&2
+    BBX_FOR_USER=""
+    BBX_OPERATOR_USER=""
+  fi
+fi
 
-  # --for is incompatible with sudoless mode
+if _bbx_for_active; then
   if [[ "${BBX_SUDOLESS:-false}" == "true" ]]; then
-    printf "${RED}Error: --for requires sudo and is incompatible with BBX_SUDOLESS=true.${NC}\n"
+    printf "${RED}Error: cross-user --for is unavailable with BBX_SUDOLESS=true; pre-provision and run as the target account.${NC}\n" >&2
     exit 1
   fi
 
@@ -925,27 +1164,37 @@ if _bbx_for_active; then
     exit 1
   fi
 
-  # Operator must not be root (use a non-root account with sudo)
-  if [[ "$(id -u)" -eq 0 ]]; then
-    printf "${RED}Error: --for must be invoked from a non-root operator account with passwordless sudo.${NC}\n"
+  # A root process is accepted only when the fixed bbxdo helper created this
+  # exact transition. An ambient marker from an unprivileged caller is never
+  # authority, and directly elevating the public wrapper remains unsupported.
+  if [[ "$(id -u)" -eq 0 && ( "${BBX_ADMIN_BOUNDARY:-}" != 1 || -z "${BBX_ADMIN_OPERATOR:-}" ) ]]; then
+    printf "${RED}Error: --for must be invoked from a non-root operator account with sudo.${NC}\n"
     exit 1
   fi
+  printf "${CYAN}[--for %s] Operating on behalf of target user (operator: %s)${NC}\n" "$BBX_FOR_USER" "$BBX_OPERATOR_USER" >&2
+fi
 
-  # Operator must have passwordless sudo
-  if ! sudo -n true 2>/dev/null; then
-    printf "${RED}Error: --for requires the operator (%s) to have passwordless sudo.${NC}\n" "$BBX_OPERATOR_USER"
-    printf "  Edit /etc/sudoers with visudo to enable.\n"
-    exit 1
-  fi
+# Refuse privileged transitions before the wrapper creates config or agreement
+# state. BBX_SUDOLESS is a pre-provisioned world, never a request to fall back
+# to partially privileged behavior.
+if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+  case "${1:-}" in
+    stop-user|run-as|start-as)
+      printf "${RED}Error: %s is unavailable with BBX_SUDOLESS=true; use a pre-provisioned runtime account.${NC}\n" "${1:-}" >&2
+      exit 1 ;;
+    fleet)
+      case "${2:-help}" in help|--help|-h) ;; *)
+        printf "${RED}Error: fleet administration is unavailable with BBX_SUDOLESS=true; pre-provision it outside the runtime.${NC}\n" >&2
+        exit 1 ;;
+      esac ;;
+  esac
+fi
 
-  # Operator and target must be different users
-  if [[ "$BBX_FOR_USER" == "$BBX_OPERATOR_USER" ]]; then
-    printf "${YELLOW}Warning: --for target is the same as the operator. Running normally.${NC}\n" >&2
-    BBX_FOR_USER=""
-    BBX_OPERATOR_USER=""
-  else
-    printf "${CYAN}[--for %s] Operating on behalf of target user (operator: %s)${NC}\n" "$BBX_FOR_USER" "$BBX_OPERATOR_USER" >&2
-  fi
+# Authenticate and re-enter before caller-owned config, agreement or update
+# state is read or written. Library mode retains the function surface for
+# focused tests without crossing authority.
+if [[ -z "${BBX_LIB_MODE:-}" ]]; then
+  _bbx_admin_delegate_if_needed "$@" || exit $?
 fi
 
 # env
@@ -968,19 +1217,17 @@ BBX_CALLER_ADOPT_CDP_PORT="${BBX_ADOPT_CDP_PORT:-}"
 # Default paths
 BBX_HOME="${HOME}/.bbx"
 BBX_NEW_DIR="${BBX_HOME}/new"
-COMMAND_DIR=""
+readonly COMMAND_DIR="/usr/local/bin"
+_bbx_fixed_global_command() {
+  case "$1" in
+    tls) printf '%s' '/usr/local/bin/tls' ;;
+    setup_nginx) printf '%s' '/usr/local/bin/setup_nginx' ;;
+    *) return 64 ;;
+  esac
+}
 REPO_URL="https://github.com/BrowserBox/BrowserBox-source"
 owner_repo="${REPO_URL#https://github.com/}"
 BBX_SHARE="/usr/local/share/dosaygo"
-if [[ ":$PATH:" == *":/usr/local/bin:"* ]] && $SUDO test -w /usr/local/bin; then
-  COMMAND_DIR="/usr/local/bin"
-elif $SUDO test -w /usr/bin; then
-  COMMAND_DIR="/usr/bin"
-else
-  COMMAND_DIR="$HOME/.local/bin"
-  mkdir -p "$COMMAND_DIR"
-  printf "${YELLOW}WARNING: BrowserBox command directory set to use local direcotry \""$COMMAND_DIR"\". This will likely produce errors, especially for updates. Ensure you can write to a global executable direcotry to install the binaries.${NC}\n" >&2
-fi
 BBX_BIN="${COMMAND_DIR}/bbx"
 
 # Config file (secondary to test.env and login.link)
@@ -1078,8 +1325,8 @@ kill_cf_tunnel() {
 # Note: VERSION_FILE and PREPARED_VERSION_FILE are deprecated in binary-based installation
 # Version info is now obtained from `browserbox --version` command via get_canonical_bbx_version()
 LOG_FILE="${BB_CONFIG_DIR}/update.log"
-PREPARING_FILE="${BBX_SHARE}/preparing"
-PREPARED_FILE="${BBX_SHARE}/prepared"
+PREPARING_FILE="${BBX_HOME}/preparing"
+PREPARED_FILE="${BBX_HOME}/prepared"
 
 # Legacy note: Chai static assets used to be synchronized from a local source tree
 # here. As part of the migration away from source-based installs, that logic now
@@ -1592,11 +1839,11 @@ get_canonical_bbx_version() {
 # Set the canonical version for use throughout the script
 VERSION="$(get_canonical_bbx_version)"
 
-if ! command -v bbpro &>/dev/null || ! test -d "${HOME}/.config/dosaygo/bbpro"; then
+if [[ -z "${BBX_LIB_MODE:-}" ]] && { ! command -v bbpro &>/dev/null || ! test -d "${HOME}/.config/dosaygo/bbpro"; }; then
   if [[ "$1" != "install" ]] && [[ "$1" != "uninstall" ]] && [[ "$1" != "update-background" ]] && [[ "$1" != "--version" ]] && [[ "$1" != "-v" ]] && [[ "$1" != "--help" ]] && [[ "$1" != "-h" ]]; then
     banner
     printf "\n${RED}BrowserBox is not installed yet.${NC}\n"
-    printf "\tRun: ${BOLD}curl -fsSL https://browserbox.io/install.sh | bash${NC}\n"
+    printf "\tRun: ${BOLD}curl --proto '=https' --tlsv1.2 -fsSLO https://browserbox.io/install.sh && bash install.sh${NC}\n"
     printf "\tIf reinstalling, run ${BOLD}bbx uninstall${NC} first.\n"
     exit 1
   fi
@@ -1626,8 +1873,12 @@ load_config() {
     local env_hostname="${BBX_CALLER_HOSTNAME:-}"
     local env_domain="${BBX_CALLER_DOMAIN:-}"
 
-    # Load persistent config first
-    [ -f "$CONFIG_FILE" ] && source "$CONFIG_FILE"
+    # A typed root re-entry carries the operator's validated scalar identity
+    # in its clean environment. It must never inherit a previous operator's
+    # root-owned config or evaluate caller-owned config as root.
+    if [[ "$EUID" -ne 0 || "${BBX_ADMIN_BOUNDARY:-}" != 1 ]]; then
+        [ -f "$CONFIG_FILE" ] && source "$CONFIG_FILE"
+    fi
 
     if [[ -n "$env_license_key" ]]; then
         LICENSE_KEY="$env_license_key"
@@ -1639,7 +1890,7 @@ load_config() {
         BBX_HOSTNAME="$env_hostname"
     fi
 
-    if [[ -z "${EMAIL:-}" && -f "${BB_CONFIG_DIR}/.agreed" ]]; then
+    if [[ "$EUID" -ne 0 || "${BBX_ADMIN_BOUNDARY:-}" != 1 ]] && [[ -z "${EMAIL:-}" && -f "${BB_CONFIG_DIR}/.agreed" ]]; then
         local agreed_email=""
         agreed_email="$(tail -n1 "${BB_CONFIG_DIR}/.agreed" | tr -d '\r' | tr -d '\n')"
         if [[ "$agreed_email" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]]; then
@@ -1648,7 +1899,7 @@ load_config() {
     fi
 
     # Then load runtime config, which can override for the session
-    if [ -f "${BB_CONFIG_DIR}/test.env" ]; then
+    if [[ "$EUID" -ne 0 || "${BBX_ADMIN_BOUNDARY:-}" != 1 ]] && [ -f "${BB_CONFIG_DIR}/test.env" ]; then
         source "$BB_CONFIG_DIR/test.env"
         # user.env overrides survive bbx setup regeneration of test.env
         [ -f "${BB_CONFIG_DIR}/user.env" ] && source "${BB_CONFIG_DIR}/user.env" || true
@@ -1704,6 +1955,12 @@ trap save_config EXIT
 
 
 save_config() {
+  # Administrative re-entry stores deployment/Fleet state through its own
+  # typed writers. Never persist an operator's license or identity in root's
+  # personal config, where a later operator could inherit it.
+  if [[ "$EUID" -eq 0 && "${BBX_ADMIN_BOUNDARY:-}" == 1 ]]; then
+    return 0
+  fi
   mkdir -p "$BB_CONFIG_DIR"
   chmod 700 "$BB_CONFIG_DIR"  # Restrict to owner only
 
@@ -1921,15 +2178,23 @@ is_private_ip() {
   return 1
 }
 
+is_special_local_hostname() {
+  local hostname="$1"
+  # These identities are local by contract, not by failed public DNS lookup.
+  # Keep this check ahead of every resolver call: .test in particular is the
+  # default BrowserBox development identity and must never stall startup on
+  # A/AAAA queries.
+  case "$hostname" in
+    localhost|*.localhost|*.local|*.lan|*.home|*.internal|*.test|*.example|*.invalid|*.onion|*.home.arpa) return 0 ;;
+    *.*) return 1 ;;
+    *) return 0 ;; # Unqualified machine names are local identities.
+  esac
+}
+
 is_local_hostname() {
   local hostname="$1"
   local resolved_ips ip
   local has_valid_result=0
-
-  # .onion domains are Tor-only; treat as local (use mkcert, not certbot)
-  if [[ "$hostname" == *.onion ]]; then
-    return 0
-  fi
 
   # IP literals: public IPs get LE via acme.sh (shortlived), private → mkcert
   if is_ip_literal "$hostname"; then
@@ -1938,6 +2203,8 @@ is_local_hostname() {
     fi
     return 1    # public IP → handled specially in tls script
   fi
+
+  is_special_local_hostname "$hostname" && return 0
 
   # Use the host's configured resolver so internal and split-horizon names work.
   if command -v getent >/dev/null 2>&1; then
@@ -1997,12 +2264,15 @@ hosts_entry_exists() {
 
 ensure_hosts_entry() {
   local h="$1"
-  if ! hosts_entry_exists "127.0.0.1" "$h"; then
-    echo "127.0.0.1 $h" | $SUDO tee -a /etc/hosts >/dev/null
-  fi
-  if ! hosts_entry_exists "::1" "$h"; then
-    echo "::1 $h" | $SUDO tee -a /etc/hosts >/dev/null
-  fi
+  local need_v4="" need_v6=""
+  hosts_entry_exists "127.0.0.1" "$h" || need_v4=true
+  hosts_entry_exists "::1" "$h" || need_v6=true
+  [[ -n "$need_v4$need_v6" ]] || return 0
+
+  _bbx_bbxdo hosts.ensure "$h" || {
+    printf "${RED}Error: adding %s to /etc/hosts requires an authorized operator.${NC}\n" "$h" >&2
+    return 1
+  }
 }
 
 # Load the shared dependency boundary only when a command needs it.
@@ -2011,7 +2281,48 @@ ensure_deps() {
     local helper="$bin_dir/bbx-dependencies"
     [[ -f "$helper" ]] || helper="$bin_dir/deploy-scripts/_dependencies.sh"
     source "$helper"
-    ensure_named_deps "curl" "rsync" "debian:netcat-openbsd,redhat:nmap-ncat,darwin:netcat/nc" "debian:ncat,redhat:nmap/ncat,darwin:nmap/ncat" "at" "unzip" "debian:dnsutils,redhat:bind-utils,darwin:bind/dig" "git" "openssl" "debian:login,redhat:util-linux/sg" "darwin:coreutils/timeout"
+    local -a deps=("curl" "rsync"
+      "debian:netcat-openbsd,redhat:nmap-ncat,darwin:netcat/nc"
+      "debian:ncat,redhat:nmap/ncat,darwin:nmap/ncat" "at" "unzip"
+      "debian:dnsutils,redhat:bind-utils,darwin:bind/dig" "git" "openssl"
+      "darwin:coreutils/timeout")
+    # sg is a Linux-only convenience for entering the tor group without a new
+    # login. macOS has no sg executable and the Tor path already runs directly
+    # there, so requiring it makes an otherwise healthy setup impossible.
+    [[ "$(uname -s)" == Darwin ]] || deps+=("debian:login,redhat:util-linux/sg")
+    local dep parsed tool_name missing=""
+    for dep in "${deps[@]}"; do
+      parsed="$(parse_dep "$dep")" || return 1
+      tool_name="${parsed#*:}"
+      if ! command -v "$tool_name" >/dev/null 2>&1; then
+        # Package managers execute maintainer scripts and therefore cannot be
+        # made meaningfully safe through a command-name sudoers allowlist.
+        # Authenticate the invoking operator only when repair is actually
+        # needed; a sudoless image must have provisioned the dependency first.
+        missing="$tool_name"
+        break
+      fi
+    done
+    [[ -n "$missing" ]] || return 0
+    if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+      printf "${RED}Error: missing dependency %s; BBX_SUDOLESS=true requires it to be pre-provisioned.${NC}\n" "$missing" >&2
+      return 1
+    fi
+    if [[ "$(uname -s)" == Darwin ]]; then
+      # Homebrew is operator-owned and refuses root. This is not a privileged
+      # helper path; every Linux host mutation goes through bbxdo below.
+      ensure_named_deps "${deps[@]}" || return $?
+    else
+      _bbx_bbxdo host.ensure core || return $?
+    fi
+    for dep in "${deps[@]}"; do
+      parsed="$(parse_dep "$dep")" || return 1
+      tool_name="${parsed#*:}"
+      command -v "$tool_name" >/dev/null 2>&1 || {
+        printf "${RED}Error: dependency repair completed without required tool %s.${NC}\n" "$tool_name" >&2
+        return 1
+      }
+    done
 }
 
 # Chrome refuses these ports (ERR_UNSAFE_PORT); the 1024+ entries of
@@ -2161,7 +2472,10 @@ ensure_setup_tor() {
     fi
     if ! $tor_is_running || ! command -v tor >/dev/null 2>&1; then
         printf "${YELLOW}Setting up Tor for user $user...${NC}\n"
-        $SUDO bash -c "PATH=/opt/homebrew/bin:/usr/local/bin:\$PATH setup_tor '$user'" || { printf "${RED}Failed to setup Tor for $user${NC}\n"; exit 1; }
+        PATH="/opt/homebrew/bin:/usr/local/bin:$PATH" setup_tor "$user" || {
+          printf "${RED}Failed to setup Tor for %s${NC}\n" "$user"
+          exit 1
+        }
     fi
 }
 
@@ -2173,20 +2487,6 @@ ensure_cloudflared() {
 
     printf "${YELLOW}cloudflared not found. Installing...${NC}\n" >&2
     _bbx_progress cloudflared-install >&2
-
-    # Map uname -m to cloudflared asset arch names
-    local um; um="$(uname -m)"
-    local deb_arch bin_arch rpm_arch
-    case "$um" in
-        x86_64)        deb_arch="amd64"  bin_arch="amd64"  rpm_arch="x86_64"  ;;
-        aarch64|arm64) deb_arch="arm64"  bin_arch="arm64"  rpm_arch="aarch64" ;;
-        armv7l|armv6l) deb_arch="arm"    bin_arch="arm"    rpm_arch="arm"     ;;
-        i686|i386)     deb_arch="386"    bin_arch="386"    rpm_arch="386"     ;;
-        *)
-            printf "${RED}Unsupported architecture: %s${NC}\n" "$um" >&2
-            return 1
-            ;;
-    esac
 
     if [[ "$(uname -s)" == "Darwin" ]]; then
         if command -v brew >/dev/null 2>&1; then
@@ -2200,73 +2500,9 @@ ensure_cloudflared() {
             return 1
         fi
 
-    elif [[ -f /etc/debian_version ]]; then
-        local installed=false
-
-        # Try the official Cloudflare apt repo (provides managed updates via apt)
-        local codename
-        codename="$(. /etc/os-release 2>/dev/null && printf '%s' "${VERSION_CODENAME:-}")"
-        [[ -z "$codename" ]] && codename="any"
-
-        if curl -fsSL https://pkg.cloudflare.com/cloudflare-main.gpg \
-                | $SUDO tee /usr/share/keyrings/cloudflare-main.gpg >/dev/null 2>&1 \
-           && printf 'deb [signed-by=/usr/share/keyrings/cloudflare-main.gpg] https://pkg.cloudflare.com/cloudflared %s main\n' "$codename" \
-                | $SUDO tee /etc/apt/sources.list.d/cloudflared.list >/dev/null \
-           && $SUDO apt-get update -qq \
-           && $SUDO apt-get install -y cloudflared; then
-            installed=true
-            printf "${GREEN}Installed cloudflared via Cloudflare apt repo${NC}\n" >&2
-        else
-            printf "${YELLOW}Cloudflare apt repo failed, falling back to .deb download${NC}\n" >&2
-            $SUDO rm -f /etc/apt/sources.list.d/cloudflared.list \
-                        /usr/share/keyrings/cloudflare-main.gpg
-        fi
-
-        if [[ "$installed" == false ]]; then
-            local tmp_deb; tmp_deb="$(mktemp /tmp/cloudflared-XXXXXX.deb)"
-            curl -fsSL --output "$tmp_deb" \
-                "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${deb_arch}.deb" || {
-                printf "${RED}Failed to download cloudflared .deb${NC}\n" >&2
-                rm -f "$tmp_deb"; return 1
-            }
-            $SUDO dpkg -i "$tmp_deb" || {
-                printf "${RED}Failed to install cloudflared .deb${NC}\n" >&2
-                rm -f "$tmp_deb"; return 1
-            }
-            rm -f "$tmp_deb"
-            printf "${GREEN}Installed cloudflared via .deb download${NC}\n" >&2
-        fi
-
-    elif [[ -f /etc/redhat-release || -f /etc/fedora-release ]]; then
-        local tmp_rpm; tmp_rpm="$(mktemp /tmp/cloudflared-XXXXXX.rpm)"
-        curl -fsSL --output "$tmp_rpm" \
-            "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${rpm_arch}.rpm" || {
-            printf "${RED}Failed to download cloudflared .rpm${NC}\n" >&2
-            rm -f "$tmp_rpm"; return 1
-        }
-        $SUDO rpm -i "$tmp_rpm" 2>/dev/null \
-            || $SUDO dnf install -y "$tmp_rpm" \
-            || {
-                printf "${RED}Failed to install cloudflared .rpm${NC}\n" >&2
-                rm -f "$tmp_rpm"; return 1
-            }
-        rm -f "$tmp_rpm"
-        printf "${GREEN}Installed cloudflared via .rpm download${NC}\n" >&2
-
     else
-        # Generic Linux: static binary
-        local tmp_bin; tmp_bin="$(mktemp /tmp/cloudflared-XXXXXX)"
-        curl -fsSL --output "$tmp_bin" \
-            "https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-${bin_arch}" || {
-            printf "${RED}Failed to download cloudflared binary${NC}\n" >&2
-            rm -f "$tmp_bin"; return 1
-        }
-        publish_executable "$tmp_bin" /usr/local/bin/cloudflared || {
-            printf "${RED}Failed to install cloudflared to /usr/local/bin${NC}\n" >&2
-            rm -f "$tmp_bin"; return 1
-        }
-        rm -f "$tmp_bin"
-        printf "${GREEN}Installed cloudflared via static binary${NC}\n" >&2
+        _bbx_bbxdo tool.ensure cloudflared || return $?
+        hash -r
     fi
 
     if ! command -v cloudflared >/dev/null 2>&1; then
@@ -2338,7 +2574,7 @@ install_bbx() {
     check_agreement
     pre_install || return 0
     load_config
-    ensure_deps
+    ensure_deps || return $?
     ensure_installation_id
 
   printf "${GREEN}Installing BrowserBox CLI (bbx)...${NC}\n"
@@ -2439,7 +2675,7 @@ install_bbx() {
     install_hostname="${install_hostname:-$default_hostname}"
 
     if is_local_hostname "$install_hostname"; then
-        ensure_hosts_entry "$install_hostname"
+        ensure_hosts_entry "$install_hostname" || return $?
     fi
 
     if [ -z "$install_email" ]; then
@@ -2477,10 +2713,9 @@ install_bbx() {
 
     [ $install_exit -eq 0 ] || { printf "${RED}Installation failed${NC}\n"; exit 1; }
 
-    if [[ -z "$BBX_TEST_AGREEMENT" ]]; then
-      printf "${YELLOW}Installing bbx command globally...${NC}\n"
-      $SUDO curl --connect-timeout 7 --max-time 15 -sSL "$REPO_URL/raw/${branch}/bbx.sh" -o "$BBX_BIN" || { printf "${RED}Failed to install bbx${NC}\n"; $SUDO rm -f "$BBX_BIN"; exit 1; }
-      $SUDO chmod +x "$BBX_BIN"
+    if [[ -z "$BBX_TEST_AGREEMENT" && ! -x "$BBX_BIN" ]]; then
+      printf "${RED}Verified native installation did not publish the global bbx command at %s.${NC}\n" "$BBX_BIN" >&2
+      return 1
     fi
 
     save_config
@@ -2506,7 +2741,7 @@ configure_setup_hostname_transport() {
   fi
   if [[ "$backend_scheme" == "http" ]]; then
     if is_local_hostname "$setup_hostname"; then
-      ensure_hosts_entry "$setup_hostname"
+      ensure_hosts_entry "$setup_hostname" || return $?
     fi
     printf "${YELLOW}HTTP backend selected; external edge owns DNS routing and TLS for %s.${NC}\n" "$setup_hostname"
     return 0
@@ -2518,7 +2753,7 @@ configure_setup_hostname_transport() {
       return 1
     }
   else
-    ensure_hosts_entry "$setup_hostname"
+    ensure_hosts_entry "$setup_hostname" || return $?
   fi
   EMAIL="${EMAIL}" BB_USER_EMAIL="${EMAIL}" tls "$setup_hostname" || {
     printf "${RED}Hostname $setup_hostname certificate not acquired${NC}\n"
@@ -2541,12 +2776,6 @@ setup() {
     BBX_USER_DATA_DIR="$BBX_CALLER_USER_DATA_DIR"
     BBX_ADOPT_CDP_PORT="$BBX_CALLER_ADOPT_CDP_PORT"; export BBX_ADOPT_CDP_PORT
   fi
-  ensure_deps
-  ensure_installation_id
-
-  # Cleanse stale stop sentinel (e.g. from a crash during previous stop)
-  rm -f "$STOP_SENTINEL"
-
   # Initialize local variables from config or defaults
   local port="${PORT:-$(find_free_port_block)}"
   local hostname="${BBX_HOSTNAME:-$(get_system_hostname)}"
@@ -2662,6 +2891,21 @@ setup() {
   fi
   hostname="$normalized_hostname"
 
+  # Argument and address validation is deliberately complete before the first
+  # dependency repair or local state mutation. A typo must not install host
+  # packages, create an installation identity, or disturb a running session.
+  if (( ${#hostname} < 1 || ${#hostname} > 253 )) ||
+      [[ ! "$hostname" =~ ^[A-Za-z0-9._:-]+$ ]] || [[ "$hostname" == -* ]]; then
+    printf "${RED}Invalid hostname: %s${NC}\n" "$hostname" >&2
+    return 1
+  fi
+  ensure_deps || return $?
+  ensure_installation_id
+
+  # Cleanse stale stop sentinel only after the requested replacement has
+  # passed its pure grammar/range checks.
+  rm -f "$STOP_SENTINEL"
+
   # These are now local to setup; they will be written to test.env
   local setup_port="$port"
   local setup_hostname="$hostname"
@@ -2687,13 +2931,14 @@ setup() {
   fi
   # The direct-IP container starts immediately after setup. Issue its public
   # certificate during start, alongside the required license certification.
-  if [[ "${BBX_CONTAINER:-}" != "true" || "${BBX_CLOUD_AGENT:-}" != "true" || "${BBX_CLOUD_ACCESS:-}" != "direct-ip" ]]; then
+  if [[ "${BBX_CONTAINER:-}" != "true" || "${BBX_CLOUD_AGENT:-}" != "true" || "${BBX_CLOUD_ACCESS:-}" != "direct-ip" ]] &&
+      [[ "${BBX_SETUP_PREFLIGHTED_TRANSPORT:-}" != "${setup_hostname}|${backend_scheme}" ]]; then
     configure_setup_hostname_transport "$setup_hostname" "$backend_scheme" || exit 1
   fi
 
   # Cloud workers immediately run the reservation-owning certification in
   # bbx start; avoid a second, non-reserving server round trip during setup.
-  if [[ "${BBX_CLOUD_AGENT:-}" != "true" ]] && ! validate_license_key; then
+  if [[ "${BBX_CLOUD_AGENT:-}" != "true" && "${BBX_SETUP_PREFLIGHTED_LICENSE:-false}" != true ]] && ! validate_license_key; then
     printf "${RED}License key invalid or missing. Run 'bbx activate' or go to dosaygo.com to get a valid key.${NC}\n"
   fi
 
@@ -2720,7 +2965,9 @@ setup() {
   fi
 
   # Call setup_bbpro, which writes to test.env
-  BBX_HOSTNAME="${BBX_HOSTNAME}" BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" LICENSE_KEY="${LICENSE_KEY}" \
+  BBX_HOSTNAME="${BBX_HOSTNAME}" BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" \
+    BBX_DISABLE_DOCS="${BBX_DISABLE_DOCS:-}" BBX_DOC_SERVICE="${BBX_DOC_SERVICE:-}" BBX_SERVICES="${BBX_SERVICES:-}" \
+    LICENSE_KEY="${LICENSE_KEY}" \
     BBX_USER_DATA_DIR="${BBX_USER_DATA_DIR:-}" BBX_ADOPT_CDP_PORT="${BBX_ADOPT_CDP_PORT:-}" \
     setup_bbpro "${setup_args[@]}" || { printf "${RED}Setup failed${NC}\n"; exit 1; }
 
@@ -2782,15 +3029,49 @@ _bbx_prepare_run_address() {
     printf 'Invalid start port: %s. Must be between 1024 and 65535.\n' "$port" >&2
     return 1
   fi
+  if (( ${#hostname} < 1 || ${#hostname} > 253 )) ||
+      [[ ! "$hostname" =~ ^[A-Za-z0-9._:-]+$ ]] || [[ "$hostname" == -* ]]; then
+    printf 'Invalid start hostname: %s.\n' "$hostname" >&2
+    return 1
+  fi
+  local unsafe_ports current_port backend_scheme=https
+  unsafe_ports="$(_port_block_unsafe "$port")"
+  if [[ -n "$unsafe_ports" ]]; then
+    printf 'Start port %s includes Chrome-restricted ports: %s\n' "$port" "${unsafe_ports% }" >&2
+    return 1
+  fi
+  ensure_deps || return $?
+  current_port="${APP_PORT:-${PORT:-}}"
+  if [[ "$port" != "$current_port" ]] && ! _port_block_free "$port"; then
+    printf 'The requested port block for %s is unavailable; BrowserBox was not stopped.\n' "$port" >&2
+    return 1
+  fi
+  [[ "${BBX_HTTP_ONLY:-}" == true ]] && backend_scheme=http
+
+  # Provision and prove all fallible external prerequisites while the current
+  # session is still healthy. setup receives exact receipts so it does not
+  # repeat the network/authority transitions after stop.
+  local preflight_rc=0
+  configure_setup_hostname_transport "$hostname" "$backend_scheme" || {
+    preflight_rc=$?
+    printf 'The requested address could not be provisioned; BrowserBox was not stopped.\n' >&2
+    return "$preflight_rc"
+  }
+  BBX_NONINTERACTIVE=true validate_license_key || {
+    preflight_rc=$?
+    printf 'The requested address was not applied because license validation failed; BrowserBox was not stopped.\n' >&2
+    return "$preflight_rc"
+  }
   local -a args=(--hostname "$hostname" --port "$port" --token "$TOKEN")
   [[ -n "${HOST_PER_SERVICE:-}" ]] && args+=(--zeta)
-  if [[ "${BBX_HTTP_ONLY:-}" == true ]]; then args+=(--backend http); else args+=(--backend https); fi
+  if [[ "$backend_scheme" == http ]]; then args+=(--backend http); else args+=(--backend https); fi
   if [[ -n "${BBX_FLIPBOOK_DIR:-}" ]]; then
     args+=(--flipbook-record "$BBX_FLIPBOOK_DIR" --flipbook-description "${BBX_FLIPBOOK_DESCRIPTION:-}")
   fi
   printf 'Applying the requested start address: %s:%s\n' "$hostname" "$port"
   stop || return $?
-  setup "${args[@]}" || return $?
+  BBX_SETUP_PREFLIGHTED_TRANSPORT="${hostname}|${backend_scheme}" \
+    BBX_SETUP_PREFLIGHTED_LICENSE=true setup "${args[@]}" || return $?
 }
 
 run() {
@@ -2830,7 +3111,7 @@ run() {
         --free-port) first_setup_args+=(--free-port) ;;
       esac
     done
-    setup "${first_setup_args[@]}"
+    setup "${first_setup_args[@]}" || return $?
     first_setup=true
     load_config
     # After setup, the values in test.env are the source of truth, so we don't need to re-parse args
@@ -3172,7 +3453,7 @@ tor_run() {
   banner
   _bbx_adopt_config tor
   load_config
-  ensure_deps
+  ensure_deps || return $?
 
   local anonymize=true onion=true
   local tor_port="" tor_free_port=""
@@ -3199,7 +3480,7 @@ tor_run() {
   # Trigger setup if not fully configured
   if [ -z "$PORT" ] || [ -z "$BBX_HOSTNAME" ] || [[ ! -f "${BB_CONFIG_DIR}/test.env" ]] ; then
     printf "${YELLOW}BrowserBox not fully set up. Running 'bbx setup' first...${NC}\n"
-    setup
+    setup || return $?
     load_config
   fi
 
@@ -3259,9 +3540,11 @@ tor_run() {
   if ! $onion && ! is_local_hostname "$BBX_HOSTNAME"; then
       wait_for_hostname "$BBX_HOSTNAME" || { printf "${RED}Hostname $BBX_HOSTNAME not resolving${NC}\n"; exit 1; }
   elif ! $onion; then
-      ensure_hosts_entry "$BBX_HOSTNAME"
+      ensure_hosts_entry "$BBX_HOSTNAME" || return $?
   fi
-  BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" LICENSE_KEY="${LICENSE_KEY}" $setup_cmd || { printf "${RED}Setup failed${NC}\n"; exit 1; }
+  BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" BBX_DISABLE_DOCS="${BBX_DISABLE_DOCS:-}" \
+    BBX_DOC_SERVICE="${BBX_DOC_SERVICE:-}" BBX_SERVICES="${BBX_SERVICES:-}" \
+    LICENSE_KEY="${LICENSE_KEY}" $setup_cmd || { printf "${RED}Setup failed${NC}\n"; exit 1; }
   _bbx_own_config tor
   _bbx_remember_launch tor anonymize "$anonymize"
   _bbx_remember_launch tor no-anonymize "$([[ "$anonymize" == false ]] && printf true || printf false)"
@@ -3331,8 +3614,9 @@ tor_run() {
       if $in_tor_group; then
           login_link="$(torbb)" || true
       elif command -v sg >/dev/null 2>&1; then
-          export BB_CONFIG_DIR BBX_DEBUG
-          login_link="$($SUDO -u ${SUDO_USER:-$USER} sg "$TOR_GROUP" -c "env PATH=\"$PATH\" BB_CONFIG_DIR=\"$BB_CONFIG_DIR\" BBX_RESERVATION_CODE=\"$BBX_RESERVATION_CODE\" BBX_RESERVED_SEAT_ID=\"$BBX_RESERVED_SEAT_ID\" BBX_TICKET_ID=\"$BBX_TICKET_ID\" BBX_TICKET_SLOT=\"$BBX_TICKET_SLOT\" bash -cl torbb")" || true
+          export BB_CONFIG_DIR BBX_DEBUG BBX_RESERVATION_CODE BBX_RESERVED_SEAT_ID
+          export BBX_TICKET_ID BBX_TICKET_SLOT
+          login_link="$(sg "$TOR_GROUP" -c /usr/local/bin/torbb)" || true
       else
           login_link="$(torbb)" || true
       fi
@@ -3411,8 +3695,8 @@ tor_run() {
       local cookie_hex=""
       if [ -r "$COOKIE_AUTH_FILE" ]; then
           cookie_hex=$(xxd -u -p -c32 "$COOKIE_AUTH_FILE" | tr -d '\n')
-      elif $SUDO test -r "$COOKIE_AUTH_FILE"; then
-          cookie_hex=$($SUDO xxd -u -p -c32 "$COOKIE_AUTH_FILE" | tr -d '\n')
+      elif [[ "${BBX_SUDOLESS:-false}" != true ]]; then
+          cookie_hex="$(_bbx_bbxdo network.tor.cookie "$(id -un)" 2>/dev/null || true)"
       fi
       if [ -z "$cookie_hex" ]; then
           printf "${YELLOW}Warning: Failed to read Tor cookie${NC}\n" >&2
@@ -3493,7 +3777,8 @@ tor_run() {
   }
 
   # Step 3: Tor bootstrap connectivity check
-  if ! [ -r "$COOKIE_AUTH_FILE" ] && ! $SUDO test -r "$COOKIE_AUTH_FILE"; then
+  if ! [ -r "$COOKIE_AUTH_FILE" ] &&
+      { [[ "${BBX_SUDOLESS:-false}" == true ]] || ! _bbx_bbxdo network.tor.cookie "$(id -un)" >/dev/null 2>&1; }; then
       printf "${YELLOW}Warning: Tor cookie file ($COOKIE_AUTH_FILE) not accessible. Skipping status check.${NC}\n"
   else
       show_tor_status
@@ -3554,7 +3839,7 @@ zt_run() {
     banner
     _bbx_adopt_config zt
     load_config
-    ensure_deps
+    ensure_deps || return $?
     printf "${BLUE}Starting BrowserBox with ZeroTier SSH tunnel...${NC}\n"
     _bbx_progress zt-begin
 
@@ -3581,7 +3866,7 @@ zt_run() {
         for i in "$@"; do
             [[ "$i" == -p* || "$i" == --port* ]] && setup_args+=("$i")
         done
-        setup "${setup_args[@]}"
+        setup "${setup_args[@]}" || return $?
         load_config # Reload config after setup
     fi
 
@@ -3606,23 +3891,37 @@ zt_run() {
         exit 1
     fi
     # The setup_zerotier script now only handles ZT installation and basic SSH server checks.
-    $SUDO setup_zerotier "$(whoami)" "none" || {
+    setup_zerotier "$(whoami)" "none" || {
         printf "${RED}Server-side ZeroTier setup failed.${NC}\n"
         exit 1
     }
 
     # 4. Join the network and get the IP
     printf "${YELLOW}Joining ZeroTier network: $zt_network_id...${NC}\n"
-    $SUDO zerotier-cli join "$zt_network_id" || {
+    if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+      zerotier-cli join "$zt_network_id"
+    else
+      _bbx_bbxdo network.zerotier.join "$zt_network_id"
+    fi || {
         printf "${RED}Failed to join ZeroTier network.${NC}\n"
         exit 1
     }
 
     local zt_ip=""
+    local zt_network_id_lc=""
+    local zt_status_json=""
+    zt_network_id_lc="$(printf '%s' "$zt_network_id" | tr '[:upper:]' '[:lower:]')"
     printf "${YELLOW}Waiting for IP address on ZeroTier network... (You may need to authorize this machine in ZeroTier Central)${NC}\n"
     _bbx_progress zt-address-wait
     for i in {1..60}; do
-        zt_ip=$($SUDO zerotier-cli -j listnetworks | jq -r --arg netid "$zt_network_id" '.[] | select(.nwid==$netid) | .assignedAddresses[]?' | grep -E '^[0-9.]+' | cut -d'/' -f1 | head -n1)
+        if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+          zt_status_json="$(zerotier-cli -j listnetworks 2>/dev/null || true)"
+        else
+          zt_status_json="$(_bbx_bbxdo network.zerotier.status 2>/dev/null || true)"
+        fi
+        zt_ip="$(printf '%s' "$zt_status_json" |
+          jq -r --arg netid "$zt_network_id_lc" '.[] | select(.nwid==$netid) | .assignedAddresses[]?' |
+          grep -E '^[0-9.]+' | cut -d'/' -f1 | head -n1)"
         if [[ -n "$zt_ip" ]]; then
             printf "${GREEN}Got ZeroTier IP: $zt_ip${NC}\n"
             break
@@ -3677,6 +3976,20 @@ zt_run() {
     # 9. Construct and save the "single shot" script for the user
     local user_at_host="$(whoami)@$zt_ip"
     local connect_script_path="$HOME/connect_bbx_zt.sh"
+    local ssh_host_key_type="" ssh_host_key_body="" ssh_host_key_extra=""
+    local ssh_host_key_line=""
+    if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+      ssh_host_key_line="$(awk 'NR == 1 { print $1, $2 }' /etc/ssh/ssh_host_ed25519_key.pub 2>/dev/null || true)"
+    else
+      ssh_host_key_line="$(_bbx_bbxdo network.ssh.host-key 2>/dev/null || true)"
+    fi
+    if ! read -r ssh_host_key_type ssh_host_key_body ssh_host_key_extra <<< "$ssh_host_key_line" ||
+        [[ "$ssh_host_key_type" != "ssh-ed25519" || ! "$ssh_host_key_body" =~ ^[A-Za-z0-9+/]+={0,2}$ || -n "$ssh_host_key_extra" ]]; then
+        printf "${RED}Cannot bind the connection capability to this server's Ed25519 SSH host key.${NC}\n" >&2
+        exit 1
+    fi
+    local encoded_known_host
+    encoded_known_host="$(printf '%s %s %s\n' "$zt_ip" "$ssh_host_key_type" "$ssh_host_key_body" | base64 | tr -d '\r\n')"
 
     # Using a HEREDOC to create the script content
     read -r -d '' connect_script <<EOF
@@ -3688,7 +4001,27 @@ export tunnel_host="$tunnel_hostname"
 export remote_user_at_host="$user_at_host"
 export remote_port="$p_main"
 export remote_zt_network_id="$zt_network_id"
-export bbx_license_key="$LICENSE_KEY"
+export remote_known_host_b64="$encoded_known_host"
+readonly BBXDO_PATH=/usr/local/libexec/browserbox/bbxdo
+
+bbxdo_call() {
+    if [[ "\${BBX_SUDOLESS:-false}" == true ]]; then
+        echo "BBX_SUDOLESS=true forbids host mutation; pre-provision the requested host state." >&2
+        return 1
+    fi
+    [[ -x "\$BBXDO_PATH" ]] || {
+        echo "BrowserBox's root helper is not installed; install BrowserBox globally first." >&2
+        return 1
+    }
+    if (( EUID == 0 )); then
+        "\$BBXDO_PATH" "\$@"
+    elif command -v sudo >/dev/null 2>&1 && sudo -n -- "\$BBXDO_PATH" version >/dev/null 2>&1; then
+        sudo -n -- "\$BBXDO_PATH" "\$@"
+    else
+        command -v sudo >/dev/null 2>&1 || return 1
+        sudo -v && sudo -n -- "\$BBXDO_PATH" "\$@"
+    fi
+}
 
 # ANSI color codes
 RED='\033[0;31m'
@@ -3721,11 +4054,22 @@ cleanup() {
     if [ -n "\$cert_dir" ]; then
         rm -rf "\$cert_dir"
     fi
+    if [ -n "\${known_hosts_file:-}" ]; then
+        rm -f "\$known_hosts_file"
+    fi
     echo -e "\${GREEN}Cleanup complete.${NC}"
 }
 
 # Trap to run cleanup on exit
 trap cleanup EXIT INT TERM
+
+known_hosts_file=\$(mktemp)
+chmod 600 "\$known_hosts_file"
+if ! printf '%s' "\$remote_known_host_b64" | openssl base64 -d -A > "\$known_hosts_file" 2>/dev/null; then
+    echo -e "\${RED}Could not decode the pinned SSH host key.${NC}" >&2
+    exit 1
+fi
+ssh_authority=(-o StrictHostKeyChecking=yes -o UserKnownHostsFile="\$known_hosts_file" -o GlobalKnownHostsFile=/dev/null)
 
 # Check for local dependencies (ZT, mkcert)
 if ! command -v zerotier-cli >/dev/null; then
@@ -3733,8 +4077,9 @@ if ! command -v zerotier-cli >/dev/null; then
     if [[ "\$(uname -s)" == "Darwin" ]] && command -v brew >/dev/null; then
         brew install zerotier
     else
-        echo -e "\${YELLOW}Installing ZeroTier using curl | sudo bash${NC}"
-        curl -s https://install.zerotier.com | sudo bash
+        echo -e "\${RED}ZeroTier is required but is not installed.${NC}"
+        echo -e "Install it through your authenticated OS package/repository process, then retry."
+        exit 1
     fi
 fi
 if ! command -v mkcert >/dev/null; then
@@ -3767,53 +4112,56 @@ mkcert -cert-file fullchain.pem -key-file privkey.pem "\$tunnel_host" localhost 
 echo -e "\${GREEN}Certificates generated.${NC}"
 
 # Keep the stable tunnel hostname usable regardless of address-family order.
-ensure_tunnel_host_entry() {
-    local address=\$1
-    if sudo awk -v ip="\$address" -v h="\$tunnel_host" '
-      /^[[:space:]]*#/ { next }
-      \$1 == ip {
-        for (i = 2; i <= NF; i++) if (\$i == h) { found = 1; exit }
+echo -e "\${YELLOW}Ensuring dual-stack loopback mappings for '\$tunnel_host'...${NC}"
+if [[ "\${BBX_SUDOLESS:-false}" == true ]]; then
+    grep -Eq "^[[:space:]]*127[.]0[.]0[.]1[[:space:]].*\${tunnel_host}" /etc/hosts &&
+      grep -Eq "^[[:space:]]*::1[[:space:]].*\${tunnel_host}" /etc/hosts || {
+        echo "Pre-provision both loopback mappings when BBX_SUDOLESS=true." >&2
+        exit 1
       }
-      END { exit(found ? 0 : 1) }
-    ' /etc/hosts; then
-        return 0
-    fi
-    printf '%s %s\n' "\$address" "\$tunnel_host" | sudo tee -a /etc/hosts >/dev/null
-}
-echo -e "\${YELLOW}Ensuring dual-stack loopback mappings for '\$tunnel_host' (requires sudo)...${NC}"
-ensure_tunnel_host_entry 127.0.0.1
-ensure_tunnel_host_entry ::1
+else
+    bbxdo_call hosts.ensure "\$tunnel_host"
+fi
 
 # Join the ZeroTier network
-echo -e "\${YELLOW}Joining ZeroTier network (requires sudo)...${NC}"
-if ! sudo zerotier-cli listnetworks | grep -q "\$remote_zt_network_id"; then
-    sudo zerotier-cli join "\$remote_zt_network_id"
+echo -e "\${YELLOW}Joining ZeroTier network...${NC}"
+if [[ "\${BBX_SUDOLESS:-false}" == true ]]; then
+    zt_status_json="\$(zerotier-cli -j listnetworks)"
+else
+    zt_status_json="\$(bbxdo_call network.zerotier.status)"
+fi
+if ! printf '%s' "\$zt_status_json" | grep -q "\$remote_zt_network_id"; then
+    if [[ "\${BBX_SUDOLESS:-false}" == true ]]; then
+        zerotier-cli join "\$remote_zt_network_id"
+    else
+        bbxdo_call network.zerotier.join "\$remote_zt_network_id"
+    fi
     echo "Waiting for local machine to join network... (You may need to authorize it in ZeroTier Central)"
     sleep 5
 fi
 
 # Copy certificates to server
 echo -e "\${YELLOW}Copying SSL certificates to server...${NC}"
-ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "\$remote_user_at_host" "mkdir -p ~/sslcerts && chmod 700 ~/sslcerts"
-scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "\$cert_dir/fullchain.pem" "\$cert_dir/privkey.pem" "\$remote_user_at_host:~/sslcerts/"
-ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "\$remote_user_at_host" "chmod 600 ~/sslcerts/fullchain.pem ~/sslcerts/privkey.pem"
+ssh "\${ssh_authority[@]}" "\$remote_user_at_host" "mkdir -p ~/sslcerts && chmod 700 ~/sslcerts"
+scp "\${ssh_authority[@]}" "\$cert_dir/fullchain.pem" "\$cert_dir/privkey.pem" "\$remote_user_at_host:~/sslcerts/"
+ssh "\${ssh_authority[@]}" "\$remote_user_at_host" "chmod 600 ~/sslcerts/fullchain.pem ~/sslcerts/privkey.pem"
 
 # Start remote BrowserBox and the SSH tunnel in the background
 echo -e "\${YELLOW}Starting remote BrowserBox and SSH tunnel...${NC}"
-ssh -T -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \\
+ssh -T "\${ssh_authority[@]}" \\
     -L "\${remote_port}:127.0.0.1:\${remote_port}" \\
     -L "\$((remote_port - 2)):127.0.0.1:\$((remote_port - 2))" \\
     -L "\$((remote_port - 1)):127.0.0.1:\$((remote_port - 1))" \\
     -L "\$((remote_port + 1)):127.0.0.1:\$((remote_port + 1))" \\
     "\$remote_user_at_host" \\
-    "export LICENSE_KEY='\$bbx_license_key' ; bbx run; sleep 30000" &
+    "bbx run; sleep 30000" &
 
 tunnel_pid=\$!
 echo "SSH tunnel process started with PID: \$tunnel_pid"
 
 sleep 8
 echo -e "\${GREEN}Tunnel established!${NC}"
-loginLink="\$(ssh -T -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null "\$remote_user_at_host" "cat ~/.config/dosaygo/bbpro/login.link")"
+loginLink="\$(ssh -T "\${ssh_authority[@]}" "\$remote_user_at_host" "cat ~/.config/dosaygo/bbpro/login.link")"
 printf "\nAccess BrowserBox at: \${GREEN}\${loginLink}\${NC}\n\n"
 echo -e "This script will keep the tunnel alive. Press \${YELLOW}Ctrl+C\${NC} to stop."
 
@@ -3827,15 +4175,28 @@ EOF
     chmod +x "$connect_script_path"
     printf "${GREEN}Connection script saved to '$connect_script_path' on this server.${NC}\n"
 
-    # 10. Base64 encode the private key for the one-liner
-    local encoded_key=$(cat "$ssh_key_file" | base64 -w 0)
+    # 10. Encode one bounded bootstrap. The private key and the independently
+    # pinned host identity are both short-lived connection capabilities.
+    local encoded_key bootstrap_payload encoded_bootstrap
+    encoded_key="$(base64 < "$ssh_key_file" | tr -d '\r\n')"
+    read -r -d '' bootstrap_payload <<EOF || true
+set -euo pipefail
+temp_dir=\$(mktemp -d)
+trap 'rm -rf "\$temp_dir"' EXIT INT TERM
+printf '%s' '$encoded_key' | openssl base64 -d -A > "\$temp_dir/key"
+printf '%s' '$encoded_known_host' | openssl base64 -d -A > "\$temp_dir/known_hosts"
+chmod 600 "\$temp_dir/key" "\$temp_dir/known_hosts"
+bash <(ssh -i "\$temp_dir/key" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="\$temp_dir/known_hosts" -o GlobalKnownHostsFile=/dev/null ${user_at_host} 'cat ${connect_script_path}')
+EOF
+    encoded_bootstrap="$(printf '%s' "$bootstrap_payload" | base64 | tr -d '\r\n')"
 
     # 11. Display the one-liner for the user
     printf "\n"
     draw_box "Your ZeroTier tunnel is ready! Run this on your LOCAL machine:"
 
-    # The one-liner command that handles the private key
-    local one_liner="TEMP_KEY=\$(mktemp) && echo \"$encoded_key\" | base64 -d > \$TEMP_KEY && chmod 600 \$TEMP_KEY && bash <(ssh -i \$TEMP_KEY -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${user_at_host} 'cat ${connect_script_path}') && rm \$TEMP_KEY"
+    # The one-liner decodes only the locally generated bootstrap and refuses a
+    # server whose SSH identity differs from the key printed by this process.
+    local one_liner="printf '%s' '$encoded_bootstrap' | openssl base64 -d -A | bash"
 
     # Print the command inside a visually distinct block
     printf "${YELLOW}--- Copy and paste the command below into your local terminal ---${NC}\n\n"
@@ -3887,7 +4248,7 @@ _bbx_cf_existing_origin() {
 cf_run() {
   banner
   load_config
-  ensure_deps
+  ensure_deps || return $?
   ensure_cloudflared || { printf "${RED}Failed to install cloudflared${NC}\n"; exit 1; }
 
   printf "${CYAN}Starting BrowserBox with Cloudflare Quick Tunnel...${NC}\n"
@@ -3965,7 +4326,9 @@ cf_run() {
     # TLS at the edge and speaks plain HTTP to the origin, so this is correct while
     # the tunnel is up - and must not outlive it.
     printf "${YELLOW}Setting up BrowserBox on port ${port} with HTTP backend...${NC}\n"
-    BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" LICENSE_KEY="${LICENSE_KEY}" setup_bbpro --port "$port" --token "$TOKEN" --backend http || {
+    BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" BBX_DISABLE_DOCS="${BBX_DISABLE_DOCS:-}" \
+      BBX_DOC_SERVICE="${BBX_DOC_SERVICE:-}" BBX_SERVICES="${BBX_SERVICES:-}" \
+      LICENSE_KEY="${LICENSE_KEY}" setup_bbpro --port "$port" --token "$TOKEN" --backend http || {
       printf "${RED}Setup failed${NC}\n"
       exit 1
     }
@@ -4503,7 +4866,7 @@ docker_run() {
   # Trigger setup if not fully configured
   if [ -z "$PORT" ] || [ -z "$BBX_HOSTNAME" ] || [[ ! -f "$BB_CONFIG_DIR/test.env" ]] ; then
     printf "${YELLOW}BrowserBox not fully set up. Running 'bbx setup' first...${NC}\n"
-    setup
+    setup || return $?
     load_config
   fi
 
@@ -4569,7 +4932,7 @@ EOF
   if ! is_local_hostname "$hostname"; then
     printf "${BLUE}DNS Note:${NC} Ensure an A/AAAA record points from $hostname to this machine's IP.\n"
   else
-    ensure_hosts_entry "$hostname"
+    ensure_hosts_entry "$hostname" || return $?
   fi
 
   printf "${YELLOW}Running run_docker.sh...${NC}\n"
@@ -4683,7 +5046,7 @@ DOCKER_STOP_DISABLED
 }
 
 
-# Helper: Create a master user with passwordless sudo and BB groups
+# Helper: create the unprivileged BrowserBox runtime user.
 create_master_user() {
     local user="$1"
     if [ "$(uname -s)" = "Darwin" ]; then
@@ -4707,7 +5070,7 @@ create_master_user() {
             $SUDO adduser --disabled-password --gecos "BrowserBox Master User" "$user" >/dev/null 2>&1
         fi
         # Add BrowserBox-specific groups
-        for group in browsers renice sudoers; do
+        for group in browsers renice; do
             if ! getent group "$group" >/dev/null; then
                 $SUDO groupadd "$group" 2>/dev/null
             fi
@@ -4717,23 +5080,34 @@ create_master_user() {
         if command -v loginctl >/dev/null 2>&1; then
             $SUDO loginctl enable-linger "$user" 2>/dev/null
         fi
-        # Ensure passwordless sudo
-        if ! grep -q "%sudoers" /etc/sudoers; then
-            echo "%sudoers ALL=(ALL:ALL) NOPASSWD:ALL" | $SUDO tee -a /etc/sudoers >/dev/null
-        fi
     fi
     id "$user" >/dev/null 2>&1 || { printf "${RED}Failed to create master user $user${NC}\n"; exit 1; }
-    printf "${GREEN}Created master user: $user with passwordless sudo${NC}\n"
+    printf "${GREEN}Created unprivileged BrowserBox runtime user: $user${NC}\n"
+}
+
+create_temporary_installer_sudo() {
+    printf "${RED}ERROR: The legacy temporary installer sudo path is retired.${NC}\n" >&2
+    printf 'Use the signed standalone installer; it publishes only the digest-bound bbxdo helper.\n' >&2
+    return 64
+}
+
+remove_temporary_installer_sudo() {
+    :
 }
 
 # Pre-install function to ensure proper setup
 pre_install() {
     # Check if we're running as root
     if [ "$(id -u)" -eq 0 ]; then
+        printf "${RED}ERROR: The legacy in-process root installer is retired.${NC}\n" >&2
+        printf 'Use the signed standalone installer with BBX_INSTALL_USER set to an existing operator.\n' >&2
+        return 64
+        # Historical root handoff remains below only until the dead install_bbx
+        # function is removed; this unconditional refusal makes it unreachable.
         echo "Warning: Do not install as root."
 
         if [ "$(uname -s)" = "Darwin" ]; then
-          echo "Re-run bbx install from a regular user account. You will need passwordless sudo capabilities."
+          echo "Re-run bbx install from a regular operator account with sudo capabilities."
           echo "For example, see: https://web.archive.org/web/20241210214342/https://jefftriplett.com/2022/enable-sudo-without-a-password-on-macos/"
           exit 1
         fi
@@ -4797,24 +5171,22 @@ pre_install() {
             fi
         fi
 
-        # Check if the user exists, offer to create if not
+        # Check if the user exists, offer to create if not. The runtime
+        # account is deliberately not added to sudo/wheel.
         if id "$install_user" &>/dev/null; then
             echo "User $install_user found."
-            # Ensure the user has passwordless sudo
-            if ! $SUDO -u "$install_user" sudo -n true 2>/dev/null; then
-                if ! getent group sudoers >/dev/null; then
-                    $SUDO groupadd sudoers
-                fi
-                $SUDO usermod -aG sudoers "$install_user"
-                if ! grep -q "%sudoers" /etc/sudoers; then
-                    echo "%sudoers ALL=(ALL:ALL) NOPASSWD:ALL" | $SUDO tee -a /etc/sudoers >/dev/null
-                fi
-                printf "${YELLOW}Updated $install_user with passwordless sudo${NC}\n"
-            fi
         else
             printf "${YELLOW}User $install_user does not exist. Creating...${NC}\n"
             create_master_user "$install_user"
         fi
+
+        # The legacy wrapper still performs privileged installation steps as
+        # the runtime principal. Grant exact-user sudo only while this
+        # root-owned parent supervises that one install, then remove it on
+        # every exit path. No Internet-facing service starts before cleanup.
+        create_temporary_installer_sudo "$install_user" || exit 1
+        trap 'remove_temporary_installer_sudo' EXIT
+        trap 'remove_temporary_installer_sudo; exit 130' INT HUP TERM
 
         install_group="$(id -gn "$install_user")"
         local user_home
@@ -4857,8 +5229,14 @@ pre_install() {
 
         # Switch to the non-root user and run install
         echo "Switching to user $install_user..."
-        su - "$install_user" -c "set -a; source $(printf '%q' "$env_file"); /tmp/bbx.sh install"
-        local install_rc=$?
+        local install_rc
+        if su - "$install_user" -c "set -a; source $(printf '%q' "$env_file"); /tmp/bbx.sh install"; then
+          install_rc=0
+        else
+          install_rc=$?
+        fi
+        remove_temporary_installer_sudo
+        trap - EXIT INT HUP TERM
 
         if [[ -z "$BBX_TEST_AGREEMENT" ]] || [ -t 0 ]; then
           # Replace the root shell with the new user's shell
@@ -4911,18 +5289,26 @@ uninstall() {
         printf "${YELLOW}Removing system install directory: $BBX_SHARE...${NC}\n"
         read -r -p "Confirm removal of $BBX_SHARE? (yes/no): " CONFIRM_SYSTEM
         if [ "$CONFIRM_SYSTEM" = "yes" ]; then
-            $SUDO rm -rf "$BBX_SHARE" && printf "${GREEN}Removed $BBX_SHARE${NC}\n" || printf "${RED}Failed to remove $BBX_SHARE${NC}\n"
+            if _bbx_bbxdo release.uninstall data; then
+                printf "${GREEN}Removed $BBX_SHARE${NC}\n"
+            else
+                printf "${RED}Failed to remove $BBX_SHARE${NC}\n" >&2
+                return 1
+            fi
         else
             printf "${YELLOW}Skipping $BBX_SHARE removal${NC}\n"
         fi
     fi
-    if [ -f "$BBX_BIN" ]; then
-        printf "${YELLOW}Removing bbx binary: $BBX_BIN...${NC}\n"
-        read -r -p "Confirm removal of $BBX_BIN? (yes/no): " CONFIRM_BIN
+    if [[ -e "$BBXDO_PATH" || -e /usr/local/bin/bbx || -e /usr/local/bin/browserbox ]]; then
+        printf "${YELLOW}Removing global BrowserBox commands...${NC}\n"
+        read -r -p "Confirm removal of global BrowserBox commands? (yes/no): " CONFIRM_BIN
         if [ "$CONFIRM_BIN" = "yes" ]; then
-            $SUDO bash -c "(sleep 5; rm -f \"$(command -v bbx)\") &"
+            if ! _bbx_bbxdo release.uninstall commands; then
+                printf "${RED}Failed to remove the global BrowserBox commands.${NC}\n" >&2
+                return 1
+            fi
         else
-            printf "${YELLOW}Skipping $BBX_BIN removal${NC}\n"
+            printf "${YELLOW}Skipping global command removal${NC}\n"
         fi
     fi
     printf "${GREEN}Uninstall complete.${NC}\n"
@@ -5013,19 +5399,21 @@ ng_run() {
   banner
   _bbx_adopt_config ng
   load_config
-  ensure_deps
+  ensure_deps || return $?
 
   # Trigger setup if not fully configured
   if [ -z "$HOST_PER_SERVICE" ] || [ -z "$PORT" ] || [ -z "$BBX_HOSTNAME" ] || [[ ! -f "${BB_CONFIG_DIR}/test.env" ]] ; then
     printf "${YELLOW}BrowserBox not fully set up. Running 'bbx setup' first...${NC}\n"
-    BBX_CONFIG_OWNER_OVERRIDE=ng setup -z "$@" # Pass any arguments like --port to setup
+    BBX_CONFIG_OWNER_OVERRIDE=ng setup -z "$@" || return $? # Pass any arguments like --port to setup
     load_config
   fi
 
-  # Always run setup_nginx for ng-run (it's a standalone command installed in PATH)
+  # Always run the globally installed, fixed-path setup_nginx for ng-run.
   printf "${YELLOW}Starting Nginx setup...${NC}\n"
-  if command -v setup_nginx &>/dev/null; then
-    if ! DOMAIN="${BBX_CALLER_DOMAIN:-}" setup_nginx; then
+  local setup_nginx_path=""
+  setup_nginx_path="$(_bbx_fixed_global_command setup_nginx)" || return 1
+  if [[ -x "$setup_nginx_path" ]]; then
+    if ! DOMAIN="${BBX_CALLER_DOMAIN:-}" "$setup_nginx_path"; then
       printf "${RED}Nginx setup failed. Aborting.${NC}\n"
       exit 1
     fi
@@ -5042,14 +5430,16 @@ ng_run() {
 
 ng_config() {
   load_config
-  if ! command -v setup_nginx >/dev/null 2>&1; then
+  local setup_nginx_path=""
+  setup_nginx_path="$(_bbx_fixed_global_command setup_nginx)" || return 1
+  if [[ ! -x "$setup_nginx_path" ]]; then
     printf "${RED}ng-config unavailable: setup_nginx is not installed. Reinstall BrowserBox commands.${NC}\n" >&2
     return 1
   fi
   if (($# == 0)); then
-    setup_nginx --ng-config print
+    "$setup_nginx_path" --ng-config print
   else
-    setup_nginx --ng-config "$@"
+    "$setup_nginx_path" --ng-config "$@"
   fi
 }
 
@@ -5057,7 +5447,6 @@ flipbook_finalize() {
     # Thin launcher — all flipbook logic lives in `browserbox flipbook-finalize`.
     # It handles: frame validation, site generation, cleanup.
     # The process sets its own title so stop_bbpro's pkill won't kill it.
-    # All output flows directly to the terminal (interactive — wrangler can prompt).
     local claimed_dir="${1:-}"
     printf "${YELLOW}Finalizing flipbook recording...${NC}\n"
 
@@ -5076,8 +5465,11 @@ flipbook_finalize() {
     #   1  = error
     case "$rc" in
       0)
-        printf "${GREEN}Flipbook site generated.${NC}\n"
-        flipbook_deploy_cf_pages || true
+        printf "%b\n" "${GREEN}Flipbook site generated: ${BBX_FLIPBOOK_DIR}/index.html${NC}" >&2
+        printf "To publish the entire directory to Cloudflare Pages, run: bbx flipbook-deploy %q\n" "$BBX_FLIPBOOK_DIR" >&2
+        if [[ "${2:-}" == 1 || "${BBX_FLIPBOOK_DEPLOY_CF:-}" == 1 ]]; then
+          flipbook_deploy_cf_pages || true
+        fi
         ;;
       10|11|12)
         # Benign — messages already printed by the Node process
@@ -5097,25 +5489,11 @@ flipbook_deploy_cf_pages() {
       return 0
     fi
 
-    # Ensure wrangler is available
     if ! command -v wrangler &>/dev/null; then
-      printf "${YELLOW}Installing wrangler (Cloudflare Pages CLI)...${NC}\n"
-      if command -v npm &>/dev/null; then
-        npm install -g wrangler 2>/dev/null || {
-          printf "${YELLOW}Could not install wrangler globally. Trying npx...${NC}\n"
-        }
-      fi
-    fi
-
-    local wrangler_cmd=""
-    if command -v wrangler &>/dev/null; then
-      wrangler_cmd="wrangler"
-    elif command -v npx &>/dev/null; then
-      wrangler_cmd="npx wrangler"
-    else
-      printf "${YELLOW}wrangler not available — skipping Cloudflare Pages deploy.${NC}\n"
-      printf "${YELLOW}Install with: npm install -g wrangler${NC}\n"
-      printf "${GREEN}Your flipbook is at: ${BBX_FLIPBOOK_DIR}/index.html${NC}\n"
+      printf '%s\n' 'Wrangler is not installed; no deployment was made.' >&2
+      printf '%s\n' 'Install it manually with: npm install -g wrangler' >&2
+      printf 'Then authenticate with: wrangler login\n' >&2
+      printf 'Deploy the entire directory with: bbx flipbook-deploy %q\n' "$BBX_FLIPBOOK_DIR" >&2
       return 0
     fi
 
@@ -5127,7 +5505,7 @@ flipbook_deploy_cf_pages() {
     fi
 
     printf "${YELLOW}Deploying flipbook to Cloudflare Pages (project: ${project_name})...${NC}\n"
-    $wrangler_cmd pages deploy "$BBX_FLIPBOOK_DIR" --project-name "$project_name" || {
+    wrangler pages deploy "$BBX_FLIPBOOK_DIR" --project-name "$project_name" || {
       printf "${RED}Cloudflare Pages deploy failed.${NC}\n"
       printf "${YELLOW}You may need to run: wrangler login${NC}\n"
       printf "${GREEN}Your flipbook is at: ${BBX_FLIPBOOK_DIR}/index.html${NC}\n"
@@ -5138,7 +5516,15 @@ flipbook_deploy_cf_pages() {
 }
 
 stop() {
+    local deploy_flipbook=0 arg
+    for arg in "$@"; do
+      [[ "$arg" == --deploy-flipbook ]] && deploy_flipbook=1
+    done
     if _bbx_for_active; then
+      if [[ "$deploy_flipbook" == 1 ]]; then
+        printf '%s\n' 'Flipbook deployment is not supported with --for.' >&2
+        return 1
+      fi
       _for_stop "$@"
       return $?
     fi
@@ -5211,10 +5597,10 @@ stop() {
     }
     if [[ -z "${BBX_INSTANCE_NAME:-}" && "$adopted_browser" == 0 ]]; then _bbx_reap_stragglers; fi
 
-    # Flipbook: finalize recording and deploy if BBX_FLIPBOOK_DIR is set.
+    # Flipbook: finalize locally; deployment requires explicit opt-in.
     # All flipbook logic (claim, generation, cleanup) lives in the Node process.
     if [[ -n "${BBX_FLIPBOOK_DIR:-}" ]]; then
-      flipbook_finalize "$_fb_claimed"
+      flipbook_finalize "$_fb_claimed" "$deploy_flipbook"
     fi
 
     # Remove the sentinel — stop is complete.
@@ -5269,6 +5655,7 @@ gui() {
   if [[ "$(uname -s)" == "Darwin" ]]; then
     local open_args=(-n "$app") var
     for var in PATH BBX_NO_UPDATE BBX_BROWSER_PATH CHROME_PATH BBX_USER_DATA_DIR BBX_ADOPT_CDP_PORT BBX_MINIMAL_MODE \
+      BBX_DISABLE_DOCS BBX_DOC_SERVICE BBX_SERVICES \
       BBX_DOCKER_IMAGE BBX_DOCKER_CONTEXT BBX_DOCKER_REPOSITORY BBX_DOCKER_HOME \
       BBX_SSLCERTS_DIR SSLCERTS_DIR XDG_CONFIG_HOME LICENSE_KEY; do
       if [[ -n "${!var:-}" ]]; then open_args+=(--env "${var}=${!var}"); fi
@@ -5318,7 +5705,7 @@ is_lock_file_recent() {
     local prepared_path
     prepared_path=$(sed -n '2p' "$lock_file" 2>/dev/null)
     if [[ -n "$prepared_path" ]] && [[ ! -f "$prepared_path" ]]; then
-      $SUDO rm -f "$lock_file" 2>/dev/null || true
+      rm -f "$lock_file" 2>/dev/null || true
       return 1
     fi
   fi
@@ -5343,7 +5730,7 @@ is_lock_file_recent() {
     return 0  # Lock file is less than 1 hour old
   else
     rm "$temp_file"
-    $SUDO rm -f "$lock_file"
+    rm -f "$lock_file"
     return 1  # Lock file is older than 1 hour update is error or timed out
   fi
 }
@@ -5427,7 +5814,7 @@ check_and_prepare_update() {
     else
       printf "${YELLOW}Prepared update (${prepared_tag}) is stale vs latest (${repo_tag}); removing it.${NC}\n" >&2
       rm -rf "$BBX_NEW_DIR" 2>/dev/null
-      $SUDO rm -f "$PREPARED_FILE" "$PREPARING_FILE" 2>/dev/null
+      rm -f "$PREPARED_FILE" "$PREPARING_FILE" 2>/dev/null
     fi
   fi
 
@@ -5557,7 +5944,6 @@ install_release_manifest_from_dir() {
   local source_dir="$1"
   local source_manifest="${source_dir}/release.manifest.json"
   local source_signature="${source_dir}/release.manifest.json.sig"
-  local global_manifest_dir="/usr/local/share/dosaygo/bbpro"
   local user_manifest_dir="${HOME}/.config/dosaygo/bbpro"
 
   if [[ ! -f "$source_manifest" || ! -f "$source_signature" ]]; then
@@ -5565,11 +5951,9 @@ install_release_manifest_from_dir() {
     return 1
   fi
 
-  $SUDO mkdir -p "$global_manifest_dir" 2>/dev/null
-  if $SUDO cp "$source_manifest" "${global_manifest_dir}/release.manifest.json" 2>/dev/null && \
-     $SUDO cp "$source_signature" "${global_manifest_dir}/release.manifest.json.sig" 2>/dev/null; then
-    $SUDO chmod 644 "${global_manifest_dir}/release.manifest.json" "${global_manifest_dir}/release.manifest.json.sig" 2>/dev/null || true
-    printf "${GREEN}Release manifest installed to ${global_manifest_dir}${NC}\n"
+  if [[ "${BBX_SUDOLESS:-false}" != true ]] &&
+     _bbx_bbxdo release.manifest.install "$source_manifest" "$source_signature" >/dev/null; then
+    printf "${GREEN}Release manifest installed through bbxdo${NC}\n"
     return 0
   fi
 
@@ -5584,35 +5968,20 @@ install_release_manifest_from_dir() {
   return 1
 }
 
-# Publish an executable to a path that may be executing right now.
-#
-# install(1) and cp write in place: they truncate the live inode. On Linux that
-# is ETXTBSY for a running binary, and a process with pages already mapped from
-# it can fault. Unlinking first (rm then mv) has the opposite problem: it leaves
-# a window where the path does not exist, so a concurrent `bbx <subcommand>`
-# that execs it in that window gets "command not found".
-#
-# rename(2) has neither failure mode. It swaps the directory entry in one step,
-# the old inode stays alive for anything still running from it, and a concurrent
-# exec sees either the whole old file or the whole new one. Every replacement of
-# an installed BrowserBox executable goes through here.
-#
-# Elevation mirrors the BINARY_DIR setup above: none if the target directory is
-# writable, $SUDO_BIN otherwise.
-publish_executable() {
-  local src="$1" dest="$2"
-  local dir="${dest%/*}"
-  local tmp="${dir}/.${dest##*/}.tmp.$$"
-  local elevate=""
-  [[ -w "$dir" ]] || elevate="$SUDO_BIN"
-
-  if ! $elevate cp "$src" "$tmp" >> "$LOG_FILE" 2>&1 \
-     || ! $elevate chmod 755 "$tmp" >> "$LOG_FILE" 2>&1 \
-     || ! $elevate mv -f "$tmp" "$dest" >> "$LOG_FILE" 2>&1; then
-    $elevate rm -f "$tmp" >> "$LOG_FILE" 2>&1 || true
-    return 1
+install_verified_release() {
+  local candidate="$1" source_dir="$2" artifact_key="$3"
+  local source_manifest="${source_dir}/release.manifest.json"
+  local source_signature="${source_dir}/release.manifest.json.sig"
+  if [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+    printf '%s\n' 'BrowserBox self-update is unavailable with BBX_SUDOLESS=true; bake the new global release into the image.' >&2
+    return 77
   fi
-  return 0
+  [[ -f "$source_manifest" && -f "$source_signature" ]] || {
+    printf '%s\n' "Verified release manifest files are missing from ${source_dir}." >&2
+    return 1
+  }
+  _bbx_bbxdo release.manifest.install "$source_manifest" "$source_signature" >/dev/null || return $?
+  _bbx_bbxdo release.update "$candidate" "$artifact_key"
 }
 
 # True when a prepared update for exactly this tag is sitting on disk ready for
@@ -5673,33 +6042,17 @@ check_prepare_and_install() {
           return 1
         fi
 
-        printf "${YELLOW}Installing release manifest...${NC}\n" >> "$LOG_FILE"
-        if ! install_release_manifest_from_dir "$prepared_dir" >> "$LOG_FILE" 2>&1; then
-          printf "${RED}Error: Failed to install release manifest${NC}\n" >> "$LOG_FILE"
-          printf "${RED}Error: Failed to install release manifest${NC}\n"
-          return 1
-        fi
-
-        # Replace the global binary. Atomic, so a concurrent bbx never sees a
-        # missing or half-written browserbox.
-        if ! publish_executable "$prepared_binary" "$BINARY_PATH"; then
-          printf "${RED}Failed to install prepared binary to %s${NC}\n" "$BINARY_PATH" >> "$LOG_FILE"
-          printf "${RED}Failed to install prepared binary to %s${NC}\n" "$BINARY_PATH"
+        printf "${YELLOW}Installing verified release through bbxdo...${NC}\n" >> "$LOG_FILE"
+        if ! install_verified_release "$prepared_binary" "$prepared_dir" "$prepared_artifact_key" >> "$LOG_FILE" 2>&1; then
+          printf "${RED}Failed to install the verified prepared release.${NC}\n" >> "$LOG_FILE"
+          printf "${RED}Failed to install the verified prepared release.${NC}\n"
           return 1
         fi
         ls -l "$BINARY_PATH" >> "$LOG_FILE" 2>&1
 
-        # Run internal updates/migrations after swapping binary
-        printf "${YELLOW}Running post-update installation tasks...${NC}\n" >> "$LOG_FILE"
-        BBX_BINARY_SOURCE_PATH="$prepared_binary" "$BINARY_PATH" --install >> "$LOG_FILE" 2>&1 || {
-          printf "${RED}Failed to run post-update installation${NC}\n" >> "$LOG_FILE"
-          return 1
-        }
-
         # Post-install sanity: the prepared build is the one now installed.
-        # Both writers -- publish_executable above, and cp_commands_only.sh
-        # during --install -- replace by rename, so there is no replacement gap
-        # to poll through and nothing to recopy. The few retries only absorb
+        # bbxdo and release.install replace by rename, so there is no replacement
+        # gap to poll through and nothing to recopy. The few retries only absorb
         # first-exec warm-up of a freshly written SEA binary.
         local expected_version installed_version tries
         expected_version="${repo_tag#v}"
@@ -5717,7 +6070,7 @@ check_prepare_and_install() {
 
         # Clean up prepared files
         rm -rf "$BBX_NEW_DIR" || printf "${YELLOW}Warning: Failed to remove $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE"
-        $SUDO rm -f "$PREPARED_FILE" || printf "${YELLOW}Warning: Failed to remove $PREPARED_FILE${NC}\n" >> "$LOG_FILE"
+        rm -f "$PREPARED_FILE" || printf "${YELLOW}Warning: Failed to remove $PREPARED_FILE${NC}\n" >> "$LOG_FILE"
 
         printf "${GREEN}Update to $repo_tag complete.${NC}\n" >> "$LOG_FILE"
         printf "${GREEN}Update to $repo_tag complete.${NC}\n"
@@ -5725,13 +6078,13 @@ check_prepare_and_install() {
       else
         printf "${YELLOW}Prepared version ($new_tag) does not match latest ($repo_tag). Cleaning up and retrying...${NC}\n" >> "$LOG_FILE"
         rm -rf "$BBX_NEW_DIR" || printf "${YELLOW}Warning: Failed to clean up $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE"
-        $SUDO rm -f "$PREPARED_FILE" "$PREPARING_FILE" || printf "${YELLOW}Warning: Failed to clean up lock files${NC}\n" >> "$LOG_FILE"
+        rm -f "$PREPARED_FILE" "$PREPARING_FILE" || printf "${YELLOW}Warning: Failed to clean up lock files${NC}\n" >> "$LOG_FILE"
       fi
     else
       # Prepared binary missing or not executable, clean up
       printf "${YELLOW}Prepared binary missing or not executable. Cleaning up...${NC}\n" >> "$LOG_FILE"
       rm -rf "$BBX_NEW_DIR" || printf "${YELLOW}Warning: Failed to clean up $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE"
-      $SUDO rm -f "$PREPARED_FILE" "$PREPARING_FILE" || printf "${YELLOW}Warning: Failed to clean up lock files${NC}\n" >> "$LOG_FILE"
+      rm -f "$PREPARED_FILE" "$PREPARING_FILE" || printf "${YELLOW}Warning: Failed to clean up lock files${NC}\n" >> "$LOG_FILE"
     fi
   fi
   return 1
@@ -5824,17 +6177,10 @@ update() {
     fi
   fi
 
-  if ! install_release_manifest_from_dir "$temp_manifest_dir"; then
-    printf "${RED}Failed to install release manifest anywhere. Integrity checks will fail.${NC}\n"
-    rm -rf "$temp_manifest_dir"
-    return 1
-  fi
+  printf "${YELLOW}Installing verified release through bbxdo...${NC}\n"
+  local install_exit=0
+  install_verified_release "$temp_exe" "$temp_manifest_dir" "$artifact_key" || install_exit=$?
   rm -rf "$temp_manifest_dir"
-
-  # Execute
-  printf "${YELLOW}Running post-update installation tasks...${NC}\n"
-  "$temp_exe" --install
-  local install_exit=$?
 
   rm -f "$temp_exe"
 
@@ -5883,15 +6229,16 @@ update_background() {
   : > "$LOG_FILE"
 
   printf "${YELLOW}Requesting update lock...${NC}\n" >> "$LOG_FILE"
-  # Create preparing lock file
-  $SUDO mkdir -p "$BBX_SHARE" || { printf "${RED}Failed to create install directory $BBX_SHARE ... ${NC}\n" >> "$LOG_FILE";  $SUDO rm -f "$PREPARING_FILE" ; exit 1; }
+  # Preparation is caller-owned. Only the foreground, verified install crosses
+  # the typed root boundary.
+  mkdir -p "$BBX_HOME" || { printf "${RED}Failed to create update directory $BBX_HOME.${NC}\n" >> "$LOG_FILE"; exit 1; }
   # Lines: 1=timestamp, 2=prepared_binary_path, 3=git_tag (exact, incl. -rc if present)
-  printf "%s\n%s\n%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BBX_NEW_DIR/browserbox" "$repo_tag" | $SUDO tee "$PREPARING_FILE" >/dev/null || { printf "${RED}Failed to create $PREPARING_FILE${NC}\n" >> "$LOG_FILE";  $SUDO rm -f "$PREPARING_FILE" ; exit 1; }
+  printf "%s\n%s\n%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$BBX_NEW_DIR/browserbox" "$repo_tag" > "$PREPARING_FILE" || { printf "${RED}Failed to create $PREPARING_FILE${NC}\n" >> "$LOG_FILE"; rm -f "$PREPARING_FILE"; exit 1; }
 
   printf "${YELLOW}Starting background update to $repo_tag...${NC}\n" >> "$LOG_FILE"
   # Clean up any existing BBX_NEW_DIR
-  rm -rf "$BBX_NEW_DIR" || { printf "${RED}Failed to clean $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE";  $SUDO rm -f "$PREPARING_FILE" ; exit 1; }
-  mkdir -p "$BBX_NEW_DIR" || { printf "${RED}Failed to create $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE";  $SUDO rm -f "$PREPARING_FILE" ; exit 1; }
+  rm -rf "$BBX_NEW_DIR" || { printf "${RED}Failed to clean $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE"; rm -f "$PREPARING_FILE"; exit 1; }
+  mkdir -p "$BBX_NEW_DIR" || { printf "${RED}Failed to create $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE"; rm -f "$PREPARING_FILE"; exit 1; }
   
   # Determine platform and download URL for binary
   local platform
@@ -5902,7 +6249,7 @@ update_background() {
     linux) asset_name="browserbox-linux-$(linux_release_arch)" ;;
     *) 
       printf "${RED}Unsupported platform: $platform${NC}\n" >> "$LOG_FILE"
-      $SUDO rm -f "$PREPARING_FILE"
+      rm -f "$PREPARING_FILE"
       return 1
       ;;
   esac
@@ -5915,7 +6262,7 @@ update_background() {
   # to avoid background sudo prompts.
   fetch_release_asset "$repo_tag" "$asset_name" "$temp_binary" --progress-bar >> "$LOG_FILE" 2>&1 || {
     printf "${YELLOW}Skipping update due to timeout or failure reaching both the release mirror and GitHub${NC}\n" >> "$LOG_FILE"
-    $SUDO rm -f "$PREPARING_FILE"
+    rm -f "$PREPARING_FILE"
     rm -f "$temp_binary" 2>/dev/null
     rm -rf "$BBX_NEW_DIR" 2>/dev/null
     return 1
@@ -5925,7 +6272,7 @@ update_background() {
   # Verify binary was downloaded and is not empty
   if [[ ! -s "$temp_binary" ]]; then
     printf "${RED}Downloaded binary is empty${NC}\n" >> "$LOG_FILE"
-    $SUDO rm -f "$PREPARING_FILE"
+    rm -f "$PREPARING_FILE"
     rm -f "$temp_binary"
     rm -rf "$BBX_NEW_DIR"
     return 1
@@ -5934,7 +6281,7 @@ update_background() {
   # Make binary executable
   chmod +x "$temp_binary" || { 
     printf "${RED}Failed to make binary executable${NC}\n" >> "$LOG_FILE"
-    $SUDO rm -f "$PREPARING_FILE"
+    rm -f "$PREPARING_FILE"
     rm -f "$temp_binary"
     rm -rf "$BBX_NEW_DIR"
     return 1
@@ -5947,7 +6294,7 @@ update_background() {
   printf "${YELLOW}Downloading release manifest...${NC}\n" >> "$LOG_FILE"
   if ! download_release_manifest "$repo_tag" "$BBX_NEW_DIR" >> "$LOG_FILE" 2>&1; then
     printf "${YELLOW}Warning: Failed to download release manifest${NC}\n" >> "$LOG_FILE"
-    $SUDO rm -f "$PREPARING_FILE"
+    rm -f "$PREPARING_FILE"
     rm -f "$temp_binary" 2>/dev/null
     rm -rf "$BBX_NEW_DIR" 2>/dev/null
     return 1
@@ -5960,18 +6307,18 @@ update_background() {
   esac
   if ! verify_release_bundle "$temp_manifest" "$temp_manifest_sig" "$temp_binary" "$artifact_key" >> "$LOG_FILE" 2>&1; then
     printf "${RED}Downloaded update failed integrity verification; refusing to prepare it.${NC}\n" >> "$LOG_FILE"
-    $SUDO rm -f "$PREPARING_FILE"
+    rm -f "$PREPARING_FILE"
     rm -rf "$BBX_NEW_DIR"
     return 1
   fi
 
   # Mark as prepared (record the exact git tag)
   printf "${YELLOW}Marking update as prepared...${NC}\n" >> "$LOG_FILE"
-  printf "%s\n%s\n%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$temp_binary" "$repo_tag" | $SUDO tee "$PREPARED_FILE" >/dev/null || { printf "${RED}Failed to create $PREPARED_FILE${NC}\n" >> "$LOG_FILE";  $SUDO rm -f "$PREPARING_FILE" ; exit 1; }
+  printf "%s\n%s\n%s\n" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$temp_binary" "$repo_tag" > "$PREPARED_FILE" || { printf "${RED}Failed to create $PREPARED_FILE${NC}\n" >> "$LOG_FILE"; rm -f "$PREPARING_FILE"; exit 1; }
 
   # Remove preparing lock file
   printf "${YELLOW}Completing preparation step (removing update lock)...${NC}\n" >> "$LOG_FILE"
-  $SUDO rm -f "$PREPARING_FILE" || printf "${YELLOW}Warning: Failed to remove $PREPARING_FILE${NC}\n" >> "$LOG_FILE"
+  rm -f "$PREPARING_FILE" || printf "${YELLOW}Warning: Failed to remove $PREPARING_FILE${NC}\n" >> "$LOG_FILE"
 
   printf "${GREEN}Background update prepared in $BBX_NEW_DIR${NC}\n" >> "$LOG_FILE"
 }
@@ -6500,6 +6847,9 @@ _tu_run() {
   printf -v _env_prefix '%s; export BBX_NO_UPDATE=true' "$_env_prefix"
   [[ -n "${LICENSE_KEY:-}" ]] && printf -v _env_prefix '%s; export LICENSE_KEY=%q' "$_env_prefix" "$LICENSE_KEY"
   [[ -n "${BBX_MINIMAL_MODE:-}" ]] && printf -v _env_prefix '%s; export BBX_MINIMAL_MODE=%q' "$_env_prefix" "$BBX_MINIMAL_MODE"
+  [[ -n "${BBX_DISABLE_DOCS:-}" ]] && printf -v _env_prefix '%s; export BBX_DISABLE_DOCS=%q' "$_env_prefix" "$BBX_DISABLE_DOCS"
+  [[ -n "${BBX_DOC_SERVICE:-}" ]] && printf -v _env_prefix '%s; export BBX_DOC_SERVICE=%q' "$_env_prefix" "$BBX_DOC_SERVICE"
+  [[ -n "${BBX_SERVICES:-}" ]] && printf -v _env_prefix '%s; export BBX_SERVICES=%q' "$_env_prefix" "$BBX_SERVICES"
   [[ -n "${BBX_NONINTERACTIVE:-}" ]] && printf -v _env_prefix '%s; export BBX_NONINTERACTIVE=%q' "$_env_prefix" "$BBX_NONINTERACTIVE"
   [[ -n "${BBX_DEBUG:-}" ]] && printf -v _env_prefix '%s; export BBX_DEBUG=%q' "$_env_prefix" "$BBX_DEBUG"
   [[ -n "${EMAIL:-}" ]] && printf -v _env_prefix '%s; export EMAIL=%q' "$_env_prefix" "$EMAIL"
@@ -6535,6 +6885,157 @@ _tu_run() {
   sudo -n -u "$BBX_FOR_USER" bash -c "${_env_prefix};${_cmd_str}"
 }
 
+# Decode one generated shell scalar without executing it. The delegated
+# runtime owns these files, so their bytes are data from the operator's point
+# of view. Keep this deliberately smaller than a shell parser: BrowserBox's
+# writers emit bare, single-quoted, double-quoted or printf-%q scalars.
+_bbx_decode_env_scalar() {
+  local raw="$1" out_name="$2" value="" body="" ch="" next="" i=0
+  (( ${#raw} <= 8192 )) || return 1
+
+  case "$raw" in
+    \$\'*) return 1 ;; # ANSI-C quoting is not emitted for supported values.
+    \"*)
+      [[ ${#raw} -ge 2 && "${raw: -1}" == '"' ]] || return 1
+      body="${raw:1:${#raw}-2}"
+      while (( i < ${#body} )); do
+        ch="${body:i:1}"
+        if [[ "$ch" == "\\" ]]; then
+          i=$((i + 1)); (( i < ${#body} )) || return 1
+          next="${body:i:1}"
+          if [[ "$next" == '"' || "$next" == "\\" || "$next" == '$' || "$next" == '`' ]]; then
+            value+="$next"
+          else
+            return 1
+          fi
+        elif [[ "$ch" == '"' ]]; then
+          return 1
+        else
+          value+="$ch"
+        fi
+        i=$((i + 1))
+      done
+      ;;
+    \'*)
+      [[ ${#raw} -ge 2 && "${raw: -1}" == "'" ]] || return 1
+      body="${raw:1:${#raw}-2}"
+      [[ "$body" != *"'"* ]] || return 1
+      value="$body"
+      ;;
+    *)
+      body="$raw"
+      while (( i < ${#body} )); do
+        ch="${body:i:1}"
+        if [[ "$ch" == "\\" ]]; then
+          i=$((i + 1)); (( i < ${#body} )) || return 1
+          value+="${body:i:1}"
+        else
+          case "$ch" in
+            [[:space:]]|';'|'|'|'&'|'<'|'>'|'('|')'|'{'|'}'|'['|']'|'*'|'?'|'!'|'$'|'`'|'"'|"'") return 1 ;;
+            *) value+="$ch" ;;
+          esac
+        fi
+        i=$((i + 1))
+      done
+      ;;
+  esac
+  printf -v "$out_name" '%s' "$value"
+}
+
+_bbx_delegated_hostname_value() {
+  local value="$1"
+  (( ${#value} > 0 && ${#value} <= 253 )) || return 1
+  [[ "$value" =~ ^[A-Za-z0-9._:-]+$ ]]
+}
+
+# Return 0 for a consumed assignment, 2 for a well-formed but intentionally
+# ignored assignment, and 1 for an allowlisted key with an invalid value.
+_bbx_validate_delegated_assignment() {
+  local kind="$1" key="$2" value="$3" port=""
+  case "$kind:$key" in
+    config:EMAIL)
+      [[ -z "$value" || "$value" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]] ;;
+    config:LICENSE_KEY)
+      [[ -z "$value" || "$value" =~ ^[A-Z0-9]{4}(-[A-Z0-9]{4}){7}$ ]] ;;
+    config:BBX_HOSTNAME|runtime:DOMAIN|hosts:DOMAIN)
+      _bbx_delegated_hostname_value "$value" ;;
+    runtime:APP_PORT|runtime:BBX_ADOPT_CDP_PORT)
+      [[ "$value" =~ ^[0-9]{1,5}$ ]] && (( 10#$value >= 1 && 10#$value <= 65535 )) ;;
+    runtime:LOGIN_TOKEN)
+      (( ${#value} > 0 && ${#value} <= 4096 )) ;;
+    runtime:HOST_PER_SERVICE|runtime:BBX_HTTP_ONLY|runtime:BBX_CLEAN_SLATE|runtime:BBX_DONT_KILL_CHROME_ON_STOP)
+      [[ -z "$value" || "$value" == true || "$value" == false ]] ;;
+    runtime:BBX_USER_DATA_DIR)
+      [[ -z "$value" || "$value" == /* ]] ;;
+    hosts:ADDR_*)
+      port="${key#ADDR_}"
+      [[ "$port" =~ ^[0-9]{1,5}$ ]] && (( 10#$port >= 1 && 10#$port <= 65535 )) &&
+        _bbx_delegated_hostname_value "$value" ;;
+    *) return 2 ;;
+  esac
+}
+
+# Read a target-owned assignment file through sudo, validate the complete
+# bounded snapshot, and only then commit allowlisted values to this shell.
+# No target-controlled byte is evaluated or sourced by the operator.
+_tu_load_assignment_file() {
+  local file="$1" kind="$2" tmp="" bytes="" line="" rest="" key="" raw="" decoded="" rc=0
+  local -a keys=() values=()
+
+  if sudo -n test -L "$file" 2>/dev/null; then
+    printf "${RED}Error: refusing symlinked delegated config %s.${NC}\n" "$file" >&2
+    return 1
+  fi
+  sudo -n test -e "$file" 2>/dev/null || return 0
+  sudo -n test -f "$file" 2>/dev/null || {
+    printf "${RED}Error: delegated config is not a regular file: %s.${NC}\n" "$file" >&2
+    return 1
+  }
+
+  tmp="$(mktemp "${TMPDIR:-/tmp}/bbx-target-config.XXXXXX")" || return 1
+  chmod 600 "$tmp"
+  if ! sudo -n cat -- "$file" > "$tmp" 2>/dev/null; then
+    rm -f -- "$tmp"
+    printf "${RED}Error: cannot read delegated config %s.${NC}\n" "$file" >&2
+    return 1
+  fi
+  bytes="$(wc -c < "$tmp" | tr -d '[:space:]')"
+  if [[ ! "$bytes" =~ ^[0-9]+$ ]] || (( bytes > 65536 )); then
+    rm -f -- "$tmp"
+    printf "${RED}Error: delegated config exceeds the 64 KiB limit: %s.${NC}\n" "$file" >&2
+    return 1
+  fi
+
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    line="${line%$'\r'}"
+    case "$line" in ''|'#'*) continue ;; esac
+    case "$line" in
+      'export '*) rest="${line#export }" ;;
+      *) rest="$line" ;;
+    esac
+    if [[ "$rest" != *=* ]]; then rc=1; break; fi
+    key="${rest%%=*}"; raw="${rest#*=}"
+    if [[ ! "$key" =~ ^[A-Z_][A-Z0-9_]*$ ]]; then rc=1; break; fi
+    if ! _bbx_decode_env_scalar "$raw" decoded; then rc=1; break; fi
+    _bbx_validate_delegated_assignment "$kind" "$key" "$decoded"
+    case $? in
+      0) keys+=("$key"); values+=("$decoded") ;;
+      2) ;; # Known file may carry runtime-only values the operator never needs.
+      *) rc=1; break ;;
+    esac
+  done < "$tmp"
+  rm -f -- "$tmp"
+
+  if (( rc != 0 )); then
+    printf "${RED}Error: malformed or unsafe delegated config %s.${NC}\n" "$file" >&2
+    return 1
+  fi
+  local at
+  for ((at = 0; at < ${#keys[@]}; at++)); do
+    printf -v "${keys[at]}" '%s' "${values[at]}"
+  done
+}
+
 # Load config from target user's config directory into the current shell.
 _tu_load_config() {
   local _tcd="$(_tu_config_dir)"
@@ -6547,11 +7048,9 @@ _tu_load_config() {
   local _env_hn="${BBX_HOSTNAME:-}"
   local _env_domain="${BBX_CALLER_DOMAIN:-}"
 
-  if sudo -n test -f "$_tcf" 2>/dev/null; then
-    eval "$(sudo -n cat "$_tcf" 2>/dev/null)"
-  fi
-  if sudo -n test -f "$_tte" 2>/dev/null; then
-    eval "$(sudo -n cat "$_tte" 2>/dev/null)"
+  _tu_load_assignment_file "$_tcf" config || return $?
+  if sudo -n test -e "$_tte" 2>/dev/null; then
+    _tu_load_assignment_file "$_tte" runtime || return $?
     PORT="${APP_PORT:-$PORT}"
     TOKEN="${LOGIN_TOKEN:-$TOKEN}"
 
@@ -6593,7 +7092,7 @@ _tu_load_config() {
 # Delegated setup: system-level work as operator, user-level as target.
 _for_setup() {
   load_config
-  ensure_deps
+  ensure_deps || return $?
 
   _tu_ensure_config_dir
   # Ensure installation_id for target user
@@ -6666,18 +7165,18 @@ _for_setup() {
     if ! is_local_hostname "$setup_hostname"; then
       wait_for_hostname "$setup_hostname" || { printf "${RED}Hostname %s not resolving${NC}\n" "$setup_hostname"; exit 1; }
     else
-      ensure_hosts_entry "$setup_hostname"
+      ensure_hosts_entry "$setup_hostname" || return $?
     fi
     # TLS certificate — generate into the *target user's* home so Node.js can
     # read them when running as the target user.  tls writes to $HOME/sslcerts
     # and mkcert may need sudo, so we pass HOME and run via sudo.
     if [[ "$backend_scheme" != "http" ]]; then
-      local _tls_path
-      _tls_path="$(command -v tls 2>/dev/null || true)"
-      if [[ -n "$_tls_path" ]]; then
+      local _tls_path=""
+      _tls_path="$(_bbx_fixed_global_command tls)" || return 1
+      if [[ -x "$_tls_path" ]]; then
         local _tls_env_extra=""
         [[ -n "${BBX_SSLCERTS_DIR:-}" ]] && _tls_env_extra="SSLCERTS_DIR=${BBX_SSLCERTS_DIR}"
-        sudo -n HOME="$(_tu_home)" EMAIL="${EMAIL:-s@dosaygo.com}" BB_USER_EMAIL="${EMAIL:-s@dosaygo.com}" PATH="/usr/local/bin:${PATH}" ${_tls_env_extra} "$_tls_path" "$setup_hostname" \
+        sudo -n HOME="$(_tu_home)" EMAIL="${EMAIL:-s@dosaygo.com}" BB_USER_EMAIL="${EMAIL:-s@dosaygo.com}" BBX_ACME_SH_BIN="${BBX_ACME_SH_BIN:-}" PATH="/usr/local/bin:${PATH}" ${_tls_env_extra} "$_tls_path" "$setup_hostname" \
           || { printf "${RED}Hostname %s certificate not acquired${NC}\n" "$setup_hostname"; exit 1; }
         # Fix ownership so the target user's Node.js can read the certs
         local _tu_ssl="${BBX_SSLCERTS_DIR:-$(_tu_home)/sslcerts}"
@@ -6710,7 +7209,7 @@ _for_setup() {
   printf "${CYAN}[--for %s] Running setup_bbpro as target user...${NC}\n" "$BBX_FOR_USER"
   _tu_run setup_bbpro "${setup_args[@]}" || { printf "${RED}[--for %s] setup_bbpro failed.${NC}\n" "$BBX_FOR_USER"; exit 1; }
 
-  _tu_load_config
+  _tu_load_config || return $?
 
   printf "${GREEN}[--for %s] Setup complete.${NC}\n" "$BBX_FOR_USER"
   local tu_config_dir="$(_tu_config_dir)"
@@ -6725,13 +7224,13 @@ _for_run() {
   local tu_config_dir="$(_tu_config_dir)"
 
   # Load target user's config
-  _tu_load_config
+  _tu_load_config || return $?
 
   # Verify setup has been run for target user
   if [[ -z "${PORT:-}" ]] || ! sudo -n test -f "${tu_config_dir}/test.env" 2>/dev/null; then
     printf "${YELLOW}[--for %s] BrowserBox not configured. Running setup first...${NC}\n" "$BBX_FOR_USER"
-    _for_setup "$@"
-    _tu_load_config
+    _for_setup "$@" || return $?
+    _tu_load_config || return $?
   fi
 
   local port="${PORT}"
@@ -6748,7 +7247,7 @@ _for_run() {
   if ! is_local_hostname "$hostname"; then
     wait_for_hostname "$hostname" || { printf "${RED}Hostname %s not resolving${NC}\n" "$hostname"; exit 1; }
   else
-    ensure_hosts_entry "$hostname"
+    ensure_hosts_entry "$hostname" || return $?
   fi
 
   printf "${YELLOW}[--for %s] Starting BrowserBox on %s:%s...${NC}\n" "$BBX_FOR_USER" "$hostname" "$port"
@@ -6800,15 +7299,20 @@ _for_run() {
   printf "${GREEN}[--for %s] License certified.${NC}\n" "$BBX_FOR_USER"
 
   # Reload config and display login link
-  _tu_load_config
+  _tu_load_config || return $?
   local login_link=""
   local login_scheme="https"
   [[ -n "$http_only" ]] && login_scheme="http"
 
-  if [[ -n "$zeta_mode" ]] && sudo -n test -f "${tu_config_dir}/hosts.env" 2>/dev/null; then
-    eval "$(sudo -n cat "${tu_config_dir}/hosts.env" 2>/dev/null)"
+  if [[ -n "$zeta_mode" ]] && sudo -n test -e "${tu_config_dir}/hosts.env" 2>/dev/null; then
     local addr_var_name="ADDR_${PORT}"
+    unset "$addr_var_name"
+    _tu_load_assignment_file "${tu_config_dir}/hosts.env" hosts || return $?
     local zeta_host="${!addr_var_name}"
+    if [[ -z "$zeta_host" ]]; then
+      printf "${RED}[--for %s] No validated host for port %s.${NC}\n" "$BBX_FOR_USER" "$PORT" >&2
+      return 1
+    fi
     login_link="${login_scheme}://${zeta_host}/login?token=${TOKEN}"
   else
     login_link="${login_scheme}://${hostname}:${port}/login?token=${TOKEN}"
@@ -6824,14 +7328,14 @@ _for_run() {
 _for_ng_run() {
   banner
   load_config
-  ensure_deps
+  ensure_deps || return $?
 
   # Trigger setup if not fully configured for target user
-  _tu_load_config
+  _tu_load_config || return $?
   if [[ -z "${HOST_PER_SERVICE:-}" ]] || [[ -z "${PORT:-}" ]] || [[ -z "${BBX_HOSTNAME:-}" ]] || ! sudo -n test -f "$(_tu_config_dir)/test.env" 2>/dev/null; then
     printf "${YELLOW}[--for %s] BrowserBox not fully set up. Running setup first...${NC}\n" "$BBX_FOR_USER"
-    _for_setup -z "$@"
-    _tu_load_config
+    _for_setup -z "$@" || return $?
+    _tu_load_config || return $?
   fi
   local _target_domain="${DOMAIN:-${BBX_HOSTNAME:-}}"
 
@@ -6840,14 +7344,15 @@ _for_ng_run() {
   # HOME. Keep HOME pointed at the target user for default cert locations, but
   # do not rely on sudo preserving HOME for config discovery.
   printf "${YELLOW}[--for %s] Starting Nginx setup (operator)...${NC}\n" "$BBX_FOR_USER"
-  if command -v setup_nginx &>/dev/null; then
-    local _sn_path
-    _sn_path="$(command -v setup_nginx)"
+  local _sn_path=""
+  _sn_path="$(_bbx_fixed_global_command setup_nginx)" || return 1
+  if [[ -x "$_sn_path" ]]; then
     local _sn_operator_user="${BBX_OPERATOR_USER:-$(id -un)}"
     local _tu_config_dir="$(_tu_config_dir)"
     local _sn_env=(
       "HOME=$(_tu_home)"
       "BBX_CONFIG_DIR=${_tu_config_dir}"
+      "BBX_NGINX_OWNER=${BBX_FOR_USER}"
       "USER=$_sn_operator_user"
       "LOGNAME=$_sn_operator_user"
       "EMAIL=${EMAIL:-s@dosaygo.com}"
@@ -6863,12 +7368,6 @@ _for_ng_run() {
     if ! sudo -n "${_sn_env[@]}" "$_sn_path"; then
       printf "${RED}[--for %s] Nginx setup failed.${NC}\n" "$BBX_FOR_USER"
       exit 1
-    fi
-    # mkcert runs as root so certs are root-owned. The target user's Node.js
-    # process needs to read them for TLS (e.g. bbx run --for). Fix ownership.
-    local _tu_ssl="${BBX_SSLCERTS_DIR:-$(_tu_home)/sslcerts}"
-    if sudo -n test -d "$_tu_ssl" 2>/dev/null; then
-      sudo -n chown -R "${BBX_FOR_USER}:" "$_tu_ssl"
     fi
     printf "${GREEN}[--for %s] Nginx setup complete.${NC}\n" "$BBX_FOR_USER"
   else
@@ -6896,7 +7395,7 @@ _for_stop() {
 # Delegated status: check target user's services.
 _for_status() {
   local tu_config_dir="$(_tu_config_dir)"
-  _tu_load_config
+  _tu_load_config || return $?
   printf "${CYAN}[--for %s] BrowserBox status:${NC}\n" "$BBX_FOR_USER"
 
   if _tu_run browserbox pm2 list 2>/dev/null; then
@@ -7079,7 +7578,7 @@ _fleet_require_priv() {
     _fleet_fail fleet_privilege_required "bbx fleet requires sudo to be installed (used for per-seat delegation)."
   fi
   if [[ "$EUID" -ne 0 ]] && ! sudo -n true 2>/dev/null; then
-    _fleet_fail fleet_privilege_required "bbx fleet requires root or an operator with passwordless sudo."
+    _fleet_fail fleet_privilege_required "bbx fleet requires root or a sudo-authorized operator."
   fi
 }
 
@@ -7152,7 +7651,7 @@ _fleet_dirs_ready() {
 
 _fleet_dirs_init() {
   local d
-  for d in "$FLEET_DIR" "${FLEET_DIR}/seats" "${FLEET_DIR}/allocations" "${FLEET_DIR}/nginx" "${FLEET_DIR}/diagnostics"; do
+  for d in "$FLEET_DIR" "${FLEET_DIR}/seats" "${FLEET_DIR}/allocations" "${FLEET_DIR}/nginx" "${FLEET_DIR}/diagnostics" "${FLEET_DIR}/cert-inputs"; do
     _fleet_assert_not_symlink "$d"
     mkdir -p "$d"
     chmod 700 "$d"
@@ -7166,7 +7665,7 @@ _fleet_dirs_init() {
 _fleet_require_init() {
   _fleet_set_dir
   if ! _fleet_dirs_ready; then
-    _fleet_fail fleet_not_initialized "Fleet is not initialized. Run: sudo bbx fleet init --size <n> [--domain <host>]"
+    _fleet_fail fleet_not_initialized "Fleet is not initialized. Run: bbx fleet init --size <n> [--domain <host>]"
   fi
   _fleet_assert_not_symlink "$FLEET_DIR"
   _fleet_assert_not_symlink "${FLEET_DIR}/seats"
@@ -7203,7 +7702,7 @@ _fleet_routing_ready() {
 _fleet_require_ready() {
   _fleet_require_init
   if ! _fleet_routing_ready; then
-    _fleet_fail fleet_not_ready "Fleet initialization did not complete. Re-run 'sudo bbx fleet init' with the original routing and certificate options, then run 'sudo bbx fleet doctor'."
+    _fleet_fail fleet_not_ready "Fleet initialization did not complete. Re-run 'bbx fleet init' with the original routing and certificate options, then run 'bbx fleet doctor'."
   fi
 }
 
@@ -7616,6 +8115,27 @@ _fleet_cert_validate() {
     _fleet_cert_covers "$cert" "$domain" \
       || _fleet_fail fleet_certificate_invalid "Certificate SAN does not cover ${domain}."
   fi
+}
+
+# Publish an admitted cert/key pair into root-owned Fleet state before the
+# administrative helper removes its private input snapshots. Later routing,
+# doctor and acquire calls therefore never depend on an operator pathname.
+_fleet_store_cert_pair() {
+  local cert="$1" key="$2" dir="${FLEET_DIR}/cert-inputs"
+  local pair=""
+  _fleet_assert_not_symlink "$dir"
+  mkdir -p "$dir"; chmod 700 "$dir"
+  pair="$(mktemp -d "${dir}/pair.XXXXXX")" \
+    || _fleet_fail fleet_certificate_invalid "Could not allocate retained Fleet certificate state."
+  chmod 700 "$pair" || { rm -rf -- "$pair"; _fleet_fail fleet_certificate_invalid "Could not secure retained Fleet certificate state."; }
+  cp -f -- "$cert" "${pair}/fullchain.pem" \
+    || { rm -rf -- "$pair"; _fleet_fail fleet_certificate_invalid "Could not retain the admitted Fleet certificate."; }
+  cp -f -- "$key" "${pair}/privkey.pem" \
+    || { rm -rf -- "$pair"; _fleet_fail fleet_certificate_invalid "Could not retain the admitted Fleet private key."; }
+  chmod 600 "${pair}/fullchain.pem" "${pair}/privkey.pem" \
+    || { rm -rf -- "$pair"; _fleet_fail fleet_certificate_invalid "Could not secure retained Fleet certificate material."; }
+  FLEET_CERT_FILE="${pair}/fullchain.pem"
+  FLEET_KEY_FILE="${pair}/privkey.pem"
 }
 
 # Generate a local (mkcert if available, else self-signed) wildcard
@@ -8468,6 +8988,7 @@ fleet_init() {
   # ── Certificates ──
   FLEET_CERT_FILE=""
   FLEET_KEY_FILE=""
+  local retain_cert_input=false
   local is_local=0
   local eff_domain="${FLEET_DOMAIN:-$(get_system_hostname)}"
   _fleet_is_local_domain "$eff_domain" && is_local=1
@@ -8482,6 +9003,7 @@ fleet_init() {
       _fleet_cert_validate "$opt_cert" "$opt_key" "$eff_domain"
       FLEET_CERT_FILE="$opt_cert"
       FLEET_KEY_FILE="$opt_key"
+      retain_cert_input=true
     elif (( is_local )); then
       _fleet_local_cert_generate "$eff_domain"
     else
@@ -8552,6 +9074,15 @@ fleet_init() {
     _fleet_info "Fleet nginx routing applied for all eligible seats."
   fi
 
+  # The helper-owned input snapshot lives through this invocation only. Commit
+  # a durable version and its routing pointer together under the Fleet lock,
+  # then close the previously referenced version.
+  local previous_cert="" previous_pair=""
+  previous_cert="$(_fleet_record_get "${FLEET_DIR}/routing.env" CERT_FILE 2>/dev/null || true)"
+  _fleet_lock 60
+  if [[ "$retain_cert_input" == true ]]; then
+    _fleet_store_cert_pair "$FLEET_CERT_FILE" "$FLEET_KEY_FILE"
+  fi
   _fleet_record_write "${FLEET_DIR}/routing.env" \
     "CERT_FILE=${FLEET_CERT_FILE}" \
     "KEY_FILE=${FLEET_KEY_FILE}" \
@@ -8559,6 +9090,11 @@ fleet_init() {
     "DNS_PROXIED=${FLEET_DNS_PROXIED}" \
     "NGINX_APPLIED=${nginx_applied}" \
     "CHECKED_AT=$(_fleet_now)"
+  previous_pair="$(dirname "$previous_cert")"
+  if [[ "${previous_pair%/*}" == "${FLEET_DIR}/cert-inputs" && "${previous_pair##*/}" == pair.* && "$previous_pair" != "$(dirname "$FLEET_CERT_FILE")" && -d "$previous_pair" && ! -L "$previous_pair" ]]; then
+    rm -rf -- "$previous_pair"
+  fi
+  _fleet_unlock
 
   local cert_valid=false
   [[ -n "$FLEET_CERT_FILE" ]] && cert_valid=true
@@ -8577,7 +9113,7 @@ fleet_init() {
       printf '  Backend:        %s\n' "$FLEET_BACKEND"
       printf '  Clean slate:    %s\n' "$FLEET_CLEAN_SLATE"
       printf '  State:          %s\n' "$FLEET_DIR"
-      printf '\nNext: acquire a session with: sudo -n bbx fleet acquire --json\n'
+      printf '\nNext: acquire a session with: bbx fleet acquire --json\n'
     } >&2
   fi
 }
@@ -8744,7 +9280,7 @@ fleet_acquire() {
   _fleet_config_validate
 
   if [[ -z "${LICENSE_KEY:-}" ]]; then
-    _fleet_fail fleet_license_unavailable "Fleet operator license key is not configured. Run 'sudo -H bbx certify' interactively once, or provide LICENSE_KEY to the privileged service environment."
+    _fleet_fail fleet_license_unavailable "Fleet operator license key is not configured. Run 'bbx certify' interactively once as the operator."
   fi
 
   if ! _fleet_valid_reap_seconds "$FLEET_ACQUIRE_REAP_GRACE_SECS"; then
@@ -8960,7 +9496,7 @@ fleet_acquire() {
     printf '%b\n' "${GREEN}Allocation ready.${NC}" >&2
     draw_box "Login Link: ${login_url}" >&2
     printf '  Allocation ID: %s\n  Seat: %s (port %s)\n' "$alloc_id" "$chosen" "$main_port" >&2
-    printf '  Release with: sudo -n bbx fleet release %s\n' "$alloc_id" >&2
+    printf '  Release with: bbx fleet release %s\n' "$alloc_id" >&2
   fi
 }
 
@@ -9741,7 +10277,7 @@ fleet_doctor() {
   }
 
   [[ "$(uname -s)" == "Linux" ]] && _fd_check pass "Linux supported" || _fd_check fail "Linux supported" "bbx fleet is Linux-only"
-  if [[ "$EUID" -eq 0 ]] || sudo -n true 2>/dev/null; then _fd_check pass "Privileged operator"; else _fd_check fail "Privileged operator" "need root or passwordless sudo"; fi
+  if [[ "$EUID" -eq 0 ]] || sudo -n true 2>/dev/null; then _fd_check pass "Privileged operator"; else _fd_check fail "Privileged operator" "need root or an authenticated sudo session"; fi
   local tool
   for tool in flock getent pgrep pkill useradd; do
     command -v "$tool" >/dev/null 2>&1 && _fd_check pass "${tool} available" || _fd_check fail "${tool} available" "install it"
@@ -9923,7 +10459,7 @@ fleet_doctor() {
       _fd_check warning "License vacancy" "unavailable"
     fi
   else
-    _fd_check warning "Operator license key configured" "run sudo -H bbx certify, or set LICENSE_KEY for the privileged Fleet process"
+    _fd_check warning "Operator license key configured" "run bbx certify as the operator"
   fi
 
   local i
@@ -10125,7 +10661,7 @@ fleet_help() {
   {
     printf '%b\n' "${BOLD}bbx fleet${NC} — pool of ephemeral, clean-slate BrowserBox sessions (Linux only)"
     printf '\n'
-    printf 'A privileged operator (root or passwordless sudo) initializes a fixed pool of\n'
+  printf 'A privileged operator (root or sudo-authorized) initializes a fixed pool of\n'
     printf 'reusable OS-user seats. An external, already-authenticated application then\n'
     printf 'acquires a session, redirects its user to the returned login URL, and releases\n'
     printf 'the allocation when the session ends. Every allocation gets a fresh login\n'
@@ -10169,14 +10705,14 @@ fleet_help() {
     printf '  deployments, or behind another routing layer).\n'
     printf '\n'
     printf '%b\n' "${BOLD}Integration example${NC}"
-    printf '  session_json="$(sudo -n bbx fleet acquire --json --json-schema 2)"\n'
+    printf '  session_json="$(bbx fleet acquire --json --json-schema 2)"\n'
     printf '  allocation_id="$(jq -r .allocation.id <<<"$session_json")"\n'
     printf '  login_url="$(jq -r .allocation.login_url <<<"$session_json")"\n'
     printf '  # redirect the authenticated user to $login_url ...\n'
-    printf '  sudo -n bbx fleet release "$allocation_id"\n'
+    printf '  bbx fleet release "$allocation_id"\n'
     printf '\n'
     printf 'Wildcard DNS example:  *.browser.example.com A <machine IPv4>\n'
-    printf 'Fleet is Linux-only and requires root or passwordless sudo.\n'
+    printf 'Fleet is Linux-only and requires root or a sudo-authorized operator.\n'
   } >&2
 }
 
@@ -10262,17 +10798,18 @@ fleet_main() {
 
 # run-as subcommand
 run_as() {
+    local caller_home="${BBX_ADMIN_OPERATOR_HOME:-$HOME}"
     # Initial checks for the calling user
-    if [ "$(id -u)" -eq 0 ]; then
-        printf "${RED}ERROR: Cannot run 'bbx run-as' as root. Use a non-root user with passwordless sudo.${NC}\n"
+    if [[ "$(id -u)" -eq 0 && "${BBX_ADMIN_BOUNDARY:-}" != 1 ]]; then
+        printf "${RED}ERROR: Direct root execution is unsupported. Run 'bbx run-as' as an authorized operator.${NC}\n"
         exit 1
     fi
-    if ! command -v node >/dev/null 2>&1 || ! [ -d "$HOME/.nvm" ]; then
-        printf "${RED}ERROR: Calling user must have Node.js and nvm installed. Install via 'curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash' and then 'nvm install v22'.${NC}\n"
+    if ! command -v node >/dev/null 2>&1 || ! [ -d "$caller_home/.nvm" ]; then
+        printf "${RED}ERROR: Calling user must have exact Node.js 24.23.0 and nvm installed through an approved operator process.${NC}\n"
         exit 1
     fi
-    if ! sudo -n true 2>/dev/null; then
-        printf "${RED}ERROR: Calling user must have passwordless sudo. Edit /etc/sudoers with visudo.${NC}\n"
+    if [[ "$(id -u)" -ne 0 ]] && ! sudo -v; then
+        printf "${RED}ERROR: Calling operator must authenticate with sudo.${NC}\n"
         exit 1
     fi
     if [ -f /etc/debian_version ]; then
@@ -10287,7 +10824,7 @@ run_as() {
     fi
 
     load_config
-    ensure_deps
+    ensure_deps || return $?
     local user=""
     local port="${PORT:-$(find_free_port_block)}"
     local hostname="${BBX_HOSTNAME:-$(get_system_hostname)}"
@@ -10365,12 +10902,15 @@ run_as() {
     # Ensure config directory exists with proper ownership
     $SUDO -u "$user" mkdir -p "$HOME_DIR/.config/dosaygo/bbpro" || { printf "${RED}Failed to create config dir for $user${NC}\n"; exit 1; }
 
-    # Rsync .nvm from calling user to target user
-    printf "${YELLOW}Copying nvm and Node.js from $HOME/.nvm to $HOME_DIR/.nvm...${NC}\n"
-    $SUDO rsync -aq --exclude='.git' "$HOME/.nvm/" "$HOME_DIR/.nvm/" || { printf "${RED}Failed to rsync .nvm directory${NC}\n"; exit 1; }
-    GROUP="$(id -gn "$user")"
-    $SUDO chown -R "$user":"$GROUP" "$HOME_DIR/.nvm" || { printf "${RED}Failed to chown .nvm directory${NC}\n"; exit 1; }
-    NODE_VERSION="v22"
+    # Extract as the target principal: root may read a private operator nvm,
+    # but a target-controlled destination can affect only paths that target
+    # could already write.
+    printf "${YELLOW}Copying nvm and Node.js from $caller_home/.nvm to $HOME_DIR/.nvm...${NC}\n"
+    $SUDO -u "$user" mkdir -p "$HOME_DIR/.nvm" || { printf "${RED}Failed to create target nvm directory${NC}\n"; exit 1; }
+    /usr/bin/tar -C "$caller_home/.nvm" --exclude='.git' -cf - . \
+      | $SUDO -u "$user" /usr/bin/tar -C "$HOME_DIR/.nvm" -xf - \
+      || { printf "${RED}Failed to copy nvm directory${NC}\n"; exit 1; }
+    NODE_VERSION="v24.23.0"
     $SUDO -i -u "$user" bash -c "source ~/.nvm/nvm.sh; nvm use $NODE_VERSION; nvm alias default $NODE_VERSION;" || { printf "${RED}Failed to set up nvm for $user${NC}\n"; exit 1; }
 
     # Test port accessibility
@@ -10384,14 +10924,14 @@ run_as() {
     TOKEN=$(openssl rand -hex 16)
 
     # Run setup_bbpro with explicit PATH and fresh token, redirecting output as the target user
-    $SUDO -u "$user" bash -c "PATH=/usr/local/bin:\$PATH BBX_MINIMAL_MODE=\"${BBX_MINIMAL_MODE:-}\" LICENSE_KEY=\"${LICENSE_KEY}\" setup_bbpro --port $port --token $TOKEN > ~/.config/dosaygo/bbpro/setup_output.txt 2>&1" || { printf "${RED}Setup failed for $user${NC}\n"; $SUDO cat "$HOME_DIR/.config/dosaygo/bbpro/setup_output.txt"; exit 1; }
+    $SUDO -u "$user" bash -c 'PATH=/usr/local/bin:$PATH BBX_MINIMAL_MODE="$1" BBX_DISABLE_DOCS="$2" BBX_DOC_SERVICE="$3" BBX_SERVICES="$4" LICENSE_KEY="$5" setup_bbpro --port "$6" --token "$7" > ~/.config/dosaygo/bbpro/setup_output.txt 2>&1' _ "${BBX_MINIMAL_MODE:-}" "${BBX_DISABLE_DOCS:-}" "${BBX_DOC_SERVICE:-}" "${BBX_SERVICES:-}" "${LICENSE_KEY:-}" "$port" "$TOKEN" || { printf "${RED}Setup failed for $user${NC}\n"; $SUDO cat "$HOME_DIR/.config/dosaygo/bbpro/setup_output.txt"; exit 1; }
 
     # Use caller's LICENSE_KEY
     if [ -z "$LICENSE_KEY" ]; then
         printf "${RED}No product key set in LICENSE_KEY env var. Run 'bbx activate' or go to dosaygo.com to get a valid product key.${NC}\n"
         exit 1
     fi
-    $SUDO -u "$user" bash -c "PATH=/usr/local/bin:\$PATH; export LICENSE_KEY='$LICENSE_KEY'; export BBX_MINIMAL_MODE=\"${BBX_MINIMAL_MODE:-}\"; bbcertify && bbpro" || { printf "${RED}Failed to run BrowserBox as $user${NC}\n"; exit 1; }
+    $SUDO -u "$user" bash -c 'PATH=/usr/local/bin:$PATH; export LICENSE_KEY="$1" BBX_MINIMAL_MODE="$2" BBX_DISABLE_DOCS="$3" BBX_DOC_SERVICE="$4" BBX_SERVICES="$5"; bbcertify && bbpro' _ "${LICENSE_KEY}" "${BBX_MINIMAL_MODE:-}" "${BBX_DISABLE_DOCS:-}" "${BBX_DOC_SERVICE:-}" "${BBX_SERVICES:-}" || { printf "${RED}Failed to run BrowserBox as $user${NC}\n"; exit 1; }
     sleep 2
 
     # Retrieve token
@@ -10494,12 +11034,12 @@ win9x_run() {
   show_win9x_flag
   _bbx_adopt_config win9x
   load_config
-  ensure_deps
+  ensure_deps || return $?
 
   # Trigger setup if not fully configured
   if [ -z "$PORT" ] || [ -z "$BBX_HOSTNAME" ] || [[ ! -f "${BB_CONFIG_DIR}/test.env" ]] ; then
     printf "${YELLOW}BrowserBox not fully set up. Running 'bbx setup' first...${NC}\n"
-    setup "$@" # Pass any arguments like --port to setup
+    setup "$@" || return $? # Pass any arguments like --port to setup
     load_config
   fi
 
@@ -10514,7 +11054,9 @@ win9x_run() {
   # existing test.env - preserving port and token, but dropping anything appended
   # to it (TOR_PROXY, BBX_FLIPBOOK_DIR) and resetting the backend.
   local setup_cmd="setup_bbpro --port $PORT --token $TOKEN"
-  BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" LICENSE_KEY="${LICENSE_KEY}" $setup_cmd &>/dev/null || { printf "${RED}Setup failed${NC}\n"; exit 1; }
+  BBX_MINIMAL_MODE="${BBX_MINIMAL_MODE:-}" BBX_DISABLE_DOCS="${BBX_DISABLE_DOCS:-}" \
+    BBX_DOC_SERVICE="${BBX_DOC_SERVICE:-}" BBX_SERVICES="${BBX_SERVICES:-}" \
+    LICENSE_KEY="${LICENSE_KEY}" $setup_cmd &>/dev/null || { printf "${RED}Setup failed${NC}\n"; exit 1; }
   _bbx_own_config win9x
   
   # Reload config to get updated values
@@ -10588,20 +11130,18 @@ version() {
 # browser and persist it as this install's browser (written to user.env as
 # CHROME_PATH, which survives `bbx setup` and is honored everywhere via the
 # BBX_BROWSER_PATH/CHROME_PATH normalization). Linux + macOS; Windows is a
-# future (use BBX_BROWSER_PATH there for now). A sudo operation for system
-# packages; Chrome-for-Testing installs are per-user (no sudo, no self-updater).
+# future (use BBX_BROWSER_PATH there for now). System packages cross only the
+# typed bbxdo host profile; Chrome-for-Testing installs are per-user.
 use_chrome() {
     local arg="${1:-}"
     if [[ -z "$arg" ]]; then
         printf "${YELLOW}Usage:${NC} bbx use-chrome <version|url|stable>\n"
         printf "  ${BOLD}<version>${NC}  e.g. 131 or 131.0.6778.85 — installs that Chrome-for-Testing build (per-user, no self-updater)\n"
-        printf "  ${BOLD}<url>${NC}      direct link to a .deb / .rpm / .zip / .dmg to download and install\n"
-        printf "  ${BOLD}stable${NC}     install the latest system Google Chrome (self-updating)\n"
+        printf "  ${BOLD}<url>${NC}      direct link to a per-user .zip browser bundle\n"
+        printf "  ${BOLD}stable${NC}     install the supported system browser from authenticated package repositories\n"
         return 1
     fi
 
-    local sudo=""
-    command -v sudo >/dev/null 2>&1 && sudo="$(command -v sudo)"
     local cft_dir="${BB_CONFIG_DIR}/chrome-for-testing"
 
     # unzip is required for the Chrome-for-Testing / .zip paths but isn't on a
@@ -10609,9 +11149,14 @@ use_chrome() {
     ensure_unzip() {
         command -v unzip >/dev/null 2>&1 && return 0
         printf "${DIM}Installing 'unzip' (required to extract the browser)…${NC}\n"
-        if command -v apt-get >/dev/null 2>&1; then $sudo apt-get update -y >/dev/null 2>&1; $sudo apt-get install -y unzip >/dev/null 2>&1
-        elif command -v dnf >/dev/null 2>&1; then $sudo dnf install -y unzip >/dev/null 2>&1
-        elif command -v brew >/dev/null 2>&1; then brew install unzip >/dev/null 2>&1; fi
+        if [[ "$(uname -s)" == Darwin ]] && command -v brew >/dev/null 2>&1; then
+          brew install unzip >/dev/null 2>&1
+        elif [[ "${BBX_SUDOLESS:-false}" == true ]]; then
+          printf "${RED}unzip is unavailable and BBX_SUDOLESS forbids host provisioning.${NC}\n" >&2
+          return 77
+        else
+          _bbx_bbxdo host.ensure core >/dev/null
+        fi
         command -v unzip >/dev/null 2>&1
     }
 
@@ -10702,17 +11247,6 @@ use_chrome() {
             printf "${RED}Download failed.${NC}\n"; rm -rf "$tmp"; return 1
         fi
         case "$file" in
-            *.deb)
-                printf "${CYAN}Installing .deb…${NC}\n"
-                # `apt-get install ./file.deb` resolves dependencies (apt ≥1.1);
-                # update first so a stale cache doesn't 404 on dep fetches.
-                $sudo apt-get update -y >/dev/null 2>&1 || true
-                $sudo apt-get install -y "$file" || { $sudo dpkg -i "$file"; $sudo apt-get -f install -y; }
-                ;;
-            *.rpm)
-                printf "${CYAN}Installing .rpm…${NC}\n"
-                $sudo dnf install -y "$file" || $sudo rpm -i "$file"
-                ;;
             *.zip)
                 # Assume a Chrome-for-Testing-style zip: extract per-user and point at its chrome.
                 ensure_unzip || { printf "${RED}'unzip' is required but could not be installed.${NC}\n"; rm -rf "$tmp"; return 1; }
@@ -10726,19 +11260,9 @@ use_chrome() {
                 chmod +x "$bin" 2>/dev/null || true
                 persist_chrome_path "$bin"
                 ;;
-            *.dmg)
-                if [[ "$(uname -s)" != "Darwin" ]]; then printf "${RED}.dmg is macOS-only.${NC}\n"; rm -rf "$tmp"; return 1; fi
-                printf "${CYAN}Mounting .dmg…${NC}\n"
-                local mnt; mnt="$(hdiutil attach -nobrowse -readonly "$file" | grep -oE '/Volumes/[^ ]+' | head -1)"
-                local app; app="$(find "$mnt" -maxdepth 1 -name '*.app' | head -1)"
-                if [[ -z "$app" ]]; then printf "${RED}No .app in the dmg.${NC}\n"; hdiutil detach "$mnt" 2>/dev/null; rm -rf "$tmp"; return 1; fi
-                cp -R "$app" /Applications/ && printf "${GREEN}Installed $(basename "$app") to /Applications.${NC}\n"
-                hdiutil detach "$mnt" 2>/dev/null || true
-                local bin="/Applications/$(basename "$app")/Contents/MacOS/$(basename "$app" .app)"
-                [[ -f "$bin" ]] && persist_chrome_path "$bin"
-                ;;
             *)
-                printf "${RED}Unrecognized package type: ${file}. Supported: .deb .rpm .zip .dmg${NC}\n"
+                printf "${RED}Refusing privileged or opaque browser package: ${file}.${NC}\n" >&2
+                printf 'Direct URLs are limited to per-user .zip bundles; use `bbx use-chrome stable` for system packages.\n' >&2
                 rm -rf "$tmp"; return 1
                 ;;
         esac
@@ -10747,30 +11271,26 @@ use_chrome() {
         return $rc
     }
 
-    # Install the latest system Google Chrome (self-updating), per-platform.
+    # Install the supported system browser from authenticated package sources.
     # Clears any per-user CHROME_PATH override so the system browser is used.
     install_stable_system() {
-        printf "${CYAN}Installing the latest system Google Chrome…${NC}\n"
+        printf "${CYAN}Installing the supported system browser…${NC}\n"
         if [[ "$(uname -s)" == "Darwin" ]]; then
             command -v brew >/dev/null 2>&1 || { printf "${RED}Homebrew required on macOS.${NC}\n"; return 1; }
             brew install --cask google-chrome || return 1
-        elif command -v apt >/dev/null 2>&1; then
-            local deb; deb="$(mktemp).deb"
-            curl -fSL --max-time 300 -o "$deb" "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb" || { rm -f "$deb"; return 1; }
-            # apt-get update first (fresh VMs have a stale cache that 404s on dep
-            # fetches); `apt-get install ./deb` resolves Chrome's deps in one go.
-            $sudo apt-get update -y >/dev/null 2>&1 || true
-            $sudo apt-get install -y "$deb" || { $sudo dpkg -i "$deb"; $sudo apt-get -f install -y; }
-            rm -f "$deb"
-        elif command -v dnf >/dev/null 2>&1; then
-            $sudo dnf install -y "https://dl.google.com/linux/direct/google-chrome-stable_current_$(uname -m).rpm" || return 1
+        elif [[ "$(uname -s)" == Linux ]]; then
+            [[ "${BBX_SUDOLESS:-false}" != true ]] || {
+              printf "${RED}System browser installation is unavailable with BBX_SUDOLESS=true.${NC}\n" >&2
+              return 77
+            }
+            _bbx_bbxdo host.ensure browserbox external || return $?
         else
-            printf "${RED}No supported package manager (apt/dnf/brew).${NC}\n"; return 1
+            printf "${RED}No supported authenticated browser package source.${NC}\n"; return 1
         fi
         # Drop the override so chrome-finder falls back to the freshly-installed system Chrome.
         local uenv="${BB_CONFIG_DIR}/user.env"
         [[ -f "$uenv" ]] && { grep -v '^export CHROME_PATH=' "$uenv" > "${uenv}.tmp" 2>/dev/null; mv "${uenv}.tmp" "$uenv"; }
-        printf "${GREEN}✓ System Google Chrome installed; CHROME_PATH override cleared.${NC}\n"
+        printf "${GREEN}✓ Supported system browser installed; CHROME_PATH override cleared.${NC}\n"
     }
 
     # Dispatch on the argument shape.
@@ -10812,7 +11332,9 @@ usage() {
 
     printf "${BOLD}CORE ACTIONS${NC}\n"
     printf "  ${GREEN}start${NC}           Start BrowserBox for the current user. ${BOLD}bbx start [--port|-p <port> | --free-port] [--hostname|-h <hostname>]${NC}\n"
-    printf "  ${GREEN}stop${NC}            Stop the BrowserBox instance for the current user.\n"
+    printf "  ${GREEN}stop${NC}            Stop BrowserBox; [--deploy-flipbook] publishes the entire recording directory.\n"
+    printf "  ${GREEN}flipbook-deploy${NC} Publish an existing flipbook directory: bbx flipbook-deploy <dir>.\n"
+    printf "                  BBX_FLIPBOOK_DEPLOY_CF=1 also opts in on stop.\n"
     printf "  ${GREEN}start-as${NC}        Run a new instance as a different OS user. ${BOLD}bbx start-as [--temporary] [--port <p> | --free-port] [username]${NC}\n"
     printf "  ${GREEN}stop-user${NC}       Stop a BrowserBox instance for a specific user. ${BOLD}bbx stop-user <username> [delay_seconds]${NC}\n"
     printf "  ${GREEN}fleet${NC}           Allocate and release clean-slate BrowserBox sessions from a Linux user pool. ${BOLD}bbx fleet help${NC}\n\n"
@@ -10968,6 +11490,21 @@ _run_policy_cli() {
       return 1
     fi
 
+    # Managed Chrome policy is a host mutation for one exact target account.
+    # The typed admin.for.policy grammar has already bound --user to that
+    # target; perform the mutation in the authenticated root wrapper rather
+    # than asking the runtime account to acquire host authority.
+    if [[ "$subcommand" == managed-profile ]]; then
+      local -a managed_args=("$@")
+      local managed_has_user="" managed_arg
+      for managed_arg in "${managed_args[@]}"; do
+        [[ "$managed_arg" == --user || "$managed_arg" == -u ]] && managed_has_user=true
+      done
+      [[ -n "$managed_has_user" ]] || managed_args+=(--user "$BBX_FOR_USER")
+      "${policy_command[@]}" "${managed_args[@]}"
+      return $?
+    fi
+
     # A policy file commonly lives in the operator's private home. Stream it
     # to the target CLI so user-scoped set/validate does not depend on the
     # target account being able to read the operator's path.
@@ -11025,40 +11562,6 @@ faq() {
     # Add more FAQs here as needed
     # printf "${BOLD}2) Another question?${NC}\n"
     # printf "   Answer to the other question.\n\n"
-}
-
-check_agreement() {
-  local terms_label="BrowserBox Terms"
-  local version_major="${VERSION%%.*}"
-  if [[ "$version_major" =~ ^[0-9]+$ ]]; then
-    terms_label="BrowserBox v${version_major} Terms"
-  fi
-  if [[ -n "$BBX_TEST_AGREEMENT" ]]; then 
-    if [ ! -f "$BB_CONFIG_DIR/.agreed" ]; then
-      # Write a valid email-like string for test agreement so install.sh can pick it up
-      echo "${EMAIL:-test@browserbox.io}" > "$BB_CONFIG_DIR/.agreed"
-    fi
-    return 0
-  fi
-  if [ ! -f "$BB_CONFIG_DIR/.agreed" ]; then
-      printf "${BLUE}%s:${NC} https://dosaygo.com/terms.txt\n" "$terms_label"
-      printf "${BLUE}License:${NC} $REPO_URL/blob/${branch}/LICENSE.md\n"
-      printf "${BLUE}Privacy:${NC} https://dosaygo.com/privacy.txt\n"
-      read -r -p " Agree? (yes/no): " AGREE
-      [ "$AGREE" = "yes" ] || { printf "${RED}ERROR: Must agree to terms!${NC}\n"; exit 1; }
-      
-      while true; do
-        read -r -p " Enter your email address: " USER_EMAIL
-        if [[ "$USER_EMAIL" =~ ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$ ]]; then
-           break
-        else
-           printf "${RED}Invalid email format. Please try again.${NC}\n"
-        fi
-      done
-
-      mkdir -p "$BB_CONFIG_DIR"
-      echo "$USER_EMAIL" > "$BB_CONFIG_DIR/.agreed"
-  fi
 }
 
 activate() {
@@ -11148,31 +11651,6 @@ activate() {
   return 1
 }
 
-# Library mode: expose functions to the test suite without running the
-# agreement check, update check, or command dispatch.
-if [[ -n "${BBX_LIB_MODE:-}" ]]; then
-  return 0 2>/dev/null || exit 0
-fi
-
-
-# fleet handles the agreement itself (interactively at init; JSON-safe
-# machine paths must not block on the interactive prompt).
-[ "$1" != "uninstall" ] && [ "$1" != "fleet" ] && check_agreement
-# Call check_and_prepare_update with the first argument.
-#
-# Updating is two-phase by design. Phase one (download and prepare) runs in a
-# background fork and installs nothing. Phase two (install the prepared build)
-# runs here — foreground, ahead of the dispatcher, so it is never concurrent
-# with the command the user typed. `bbx update` is the one path that does both
-# in one go, by explicit request.
-#
-# On a successful phase two this re-execs the freshly installed wrapper with
-# the original argv, so the requested command runs wholly on the new version
-# rather than old-script-drives-new-binary. If the re-exec cannot happen the
-# call simply returns and the command runs on this script, which stays coherent
-# because every executable is replaced by rename, never written in place.
-[ -n "$BBX_NO_UPDATE" ] || check_and_prepare_update "$1"
-
 # Chrome guard: commands that launch BrowserBox require a browser
 _needs_chrome() {
   case "$1" in
@@ -11195,6 +11673,55 @@ _has_chrome() {
   done
   return 1
 }
+
+# Library mode: expose the complete function surface to focused tests without
+# running the agreement check, update check, or command dispatch.
+if [[ -n "${BBX_LIB_MODE:-}" ]]; then
+  return 0 2>/dev/null || exit 0
+fi
+
+# fleet handles the agreement itself (interactively at init; JSON-safe
+# machine paths must not block on the interactive prompt).
+[ "$1" != "uninstall" ] && [ "$1" != "fleet" ] && check_agreement
+
+# System-changing commands belong to an operator, not the Internet-facing
+# runtime principal. `--for` authenticated that operator during argument
+# normalization; ordinary run/start/status paths deliberately do not require
+# blanket sudo and keep only their separately reviewed audio capability.
+if ! _bbx_for_active; then
+  case "${1:-}" in
+    uninstall|update|tor-run|tor-start|zt-run|zt-start)
+      _bbx_require_operator_sudo || exit 1
+      ;;
+    ng-config)
+      # print/validate only read the caller-owned BrowserBox configuration.
+      # Applying the rendered config crosses into host nginx authority.
+      [[ "${2:-print}" != apply ]] || _bbx_require_operator_sudo || exit 1
+      ;;
+  esac
+fi
+# Call check_and_prepare_update with the first argument.
+#
+# Updating is two-phase by design. Phase one (download and prepare) runs in a
+# background fork and installs nothing. Phase two (install the prepared build)
+# runs here — foreground, ahead of the dispatcher, so it is never concurrent
+# with the command the user typed. `bbx update` is the one path that does both
+# in one go, by explicit request.
+#
+# On a successful phase two this re-execs the freshly installed wrapper with
+# the original argv, so the requested command runs wholly on the new version
+# rather than old-script-drives-new-binary. If the re-exec cannot happen the
+# call simply returns and the command runs on this script, which stays coherent
+# because every executable is replaced by rename, never written in place.
+if [[ -z "$BBX_NO_UPDATE" && "${BBX_SUDOLESS:-false}" != true ]]; then
+  # The updater installs signed bytes into root-owned locations. A runtime user
+  # with only the narrow renice rule cannot stage an update; a root or
+  # authenticated operator can. Existing operator-managed installs retain
+  # their update behavior without restoring unrestricted runtime sudo.
+  if [[ "$EUID" -eq 0 ]] || { command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null; }; then
+    check_and_prepare_update "$1"
+  fi
+fi
 
 if _needs_chrome "${1:-}"; then
   load_config
@@ -11220,7 +11747,7 @@ fi
 case "$1" in
     install)
       printf "${YELLOW}Installation now uses the standalone installer:${NC}\n"
-      printf "  ${BOLD}curl -fsSL https://browserbox.io/install.sh | bash${NC}\n"
+      printf "  ${BOLD}curl --proto '=https' --tlsv1.2 -fsSLO https://browserbox.io/install.sh && bash install.sh${NC}\n"
       exit 0
       ;;
     uninstall) shift 1; uninstall "$@";;
@@ -11229,6 +11756,14 @@ case "$1" in
     run|start) shift 1; run "$@";;
     restart) shift 1; restart "$@";;
     stop) shift 1; stop "$@";;
+    flipbook-deploy)
+      shift
+      if [[ $# -ne 1 || -z "$1" ]]; then
+        printf '%s\n' 'Usage: bbx flipbook-deploy <dir>' >&2
+        exit 2
+      fi
+      BBX_FLIPBOOK_DIR="$1" flipbook_deploy_cf_pages
+      ;;
     stop-user) shift 1; stop_user "$@";;
     logs) shift 1; logs "$@";;
     update) shift 1; update "$@"; _bbx_finish_after_self_replace;;

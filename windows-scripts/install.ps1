@@ -160,12 +160,11 @@ function Get-ReleaseByTag {
 
 function Download-Binary {
     param(
-        [string]$Tag
+        [string]$Tag,
+        [string]$Destination
     )
 
     Ensure-BinaryDir
-
-    $tempFile = "$BinaryPath.tmp"
     Write-Host "Downloading BrowserBox $Tag for Windows..." -ForegroundColor Cyan
 
     $headers = @{}
@@ -188,7 +187,7 @@ function Download-Binary {
                 Write-Error "Preseeded release assets do not contain $RemoteAssetName or $BinaryName."
                 exit 1
             }
-            Copy-Item -Path $preseededBinary -Destination $tempFile -Force
+            Copy-Item -Path $preseededBinary -Destination $Destination -Force
         } elseif ($useAssetApi) {
             if ($Tag) {
                 $release = Get-ReleaseByTag -Repo $ReleaseRepo -Tag $Tag -Headers $headers
@@ -208,23 +207,17 @@ function Download-Binary {
                 exit 1
             }
             $assetUrl = "https://api.github.com/repos/$ReleaseRepo/releases/assets/$($asset.id)"
-            Invoke-WebRequest -Uri $assetUrl -Headers @{ Authorization = "Bearer $Token"; Accept = "application/octet-stream" } -OutFile $tempFile -ErrorAction Stop
+            Invoke-WebRequest -Uri $assetUrl -Headers @{ Authorization = "Bearer $Token"; Accept = "application/octet-stream" } -OutFile $Destination -ErrorAction Stop
         } else {
             $downloadUrl = if ($Tag) {
                 "https://github.com/$ReleaseRepo/releases/download/$Tag/$RemoteAssetName"
             } else {
                 "https://github.com/$ReleaseRepo/releases/latest/download/$RemoteAssetName"
             }
-            Invoke-WebRequest -Uri $downloadUrl -OutFile $tempFile -ErrorAction Stop
+            Invoke-WebRequest -Uri $downloadUrl -OutFile $Destination -ErrorAction Stop
         }
-
-        if (Test-Path $BinaryPath) {
-            Remove-Item $BinaryPath -Force
-        }
-        Move-Item $tempFile $BinaryPath -Force
     } catch {
-        Write-Error "Failed to download binary: $_"
-        exit 1
+        throw "Failed to download binary: $_"
     }
 }
 
@@ -356,8 +349,6 @@ if (-not $tag) {
     exit 1
 }
 
-Download-Binary -Tag $tag
-
 # Try global location first (C:\ProgramData), fallback to user dir
 $globalDir = Join-Path $env:PROGRAMDATA "dosaygo\bbpro"
 $userConfigDir = "$env:USERPROFILE\.config\dosaygo\bbpro"
@@ -381,13 +372,16 @@ $locationDesc = if ($useGlobal) { "global location" } else { "user config" }
 
 $tempBase = $env:TEMP
 if (-not $tempBase) { $tempBase = "C:\Windows\Temp" }
-$tempDir = Join-Path $tempBase "bbx-installer"
+$installId = [guid]::NewGuid().ToString("N")
+$tempDir = Join-Path $tempBase "bbx-installer-$installId"
+$pendingBinary = "$BinaryPath.$installId.tmp"
 New-Item -ItemType Directory -Path $tempDir -Force | Out-Null
 $manifestPath = Join-Path $tempDir "release.manifest.json"
 $sigPath = Join-Path $tempDir "release.manifest.json.sig"
 
 Write-Host "Downloading release manifest to $locationDesc..." -ForegroundColor Yellow
 try {
+    Download-Binary -Tag $tag -Destination $pendingBinary
     $publicRepo = if ($PublicRepo) { $PublicRepo } else { "BrowserBox/BrowserBox" }
     if ($PreseededReleaseAssetDir) {
         $preseededManifest = Join-Path $PreseededReleaseAssetDir "release.manifest.json"
@@ -420,16 +414,26 @@ try {
     if (-not $entry) { throw "Manifest missing entry for $artifactKey." }
     if (-not $entry.sha256) { throw "Manifest missing sha256 for $artifactKey." }
 
-    $actualSha = Get-FileSha256 -Path $BinaryPath
+    $actualSha = Get-FileSha256 -Path $pendingBinary
     if ($actualSha -ne $entry.sha256.ToLowerInvariant()) {
         throw "SHA-256 mismatch for downloaded binary."
     }
 
     Copy-Item $manifestPath (Join-Path $targetDir "release.manifest.json") -Force
     Copy-Item $sigPath (Join-Path $targetDir "release.manifest.json.sig") -Force
+    if (Test-Path -LiteralPath $BinaryPath) {
+        [System.IO.File]::Replace($pendingBinary, $BinaryPath, $null)
+    } else {
+        [System.IO.File]::Move($pendingBinary, $BinaryPath)
+    }
 } catch {
-    Write-Error "Failed to download or verify release manifest: $_"
+    Write-Error "Failed to stage or verify the BrowserBox release: $_"
     exit 1
+} finally {
+    if (Test-Path -LiteralPath $pendingBinary) {
+        Remove-Item -LiteralPath $pendingBinary -Force
+    }
+    Remove-Item -LiteralPath $tempDir -Recurse -Force
 }
 
 # Ensure cp_commands_only.ps1 copies the binary we just downloaded.
