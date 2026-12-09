@@ -239,7 +239,7 @@ Use the native installer for your platform. To activate BrowserBox, [start an ev
 ### Linux & macOS
 
 ```bash
-curl -fsSL https://browserbox.io/install.sh | bash
+curl --proto '=https' --tlsv1.2 -fsSLO https://browserbox.io/install.sh && bash install.sh
 ```
 
 **Firewall:** BrowserBox preserves active `ufw` state on Linux during installation, startup, and `bbx stop` (v21.1.0+; prior v21.0.3 `bbx stop` disabled `ufw`).
