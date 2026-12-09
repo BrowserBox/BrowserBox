@@ -3431,9 +3431,26 @@ _bbx_adopt_config() {
 }
 
 _bbx_tor_print_login() {
-  local login_link="$1"
+  local login_link="$1" anonymize="$2" onion="$3"
   printf "${GREEN}BrowserBox with Tor started.${NC}\n"
   draw_box "Login Link: $login_link"
+  # Being reached as an onion site and loading pages through Tor are
+  # independent; say which of the two this session has.
+  {
+    if [[ "$onion" == true ]]; then
+      printf "${PURPLE}Onion site:${NC}   on  - this BrowserBox is reachable at its .onion login link\n"
+    else
+      printf "${PURPLE}Onion site:${NC}   off - this BrowserBox is reached at its ordinary address (--no-onion)\n"
+    fi
+    if [[ "$anonymize" == true ]]; then
+      printf "${PURPLE}Tor browsing:${NC} on  - pages you open load through Tor, including .onion sites\n"
+      if [[ -n "${BBX_ADOPT_CDP_PORT:-}" ]]; then
+        printf "${YELLOW}The browser on port %s (BBX_ADOPT_CDP_PORT) is not used: it was not started with Tor routing. BrowserBox started its own browser.${NC}\n" "$BBX_ADOPT_CDP_PORT"
+      fi
+    else
+      printf "${PURPLE}Tor browsing:${NC} off - pages you open load directly, not through Tor (--no-darkweb)\n"
+    fi
+  } >&2
   {
     printf '%b' "$PURPLE"
     draw_box "Tor Browser + local mkcert certificates
@@ -3681,13 +3698,13 @@ tor_run() {
       }
       _bbx_progress onion-verified
     fi
-    _bbx_tor_print_login "$login_link"
+    _bbx_tor_print_login "$login_link" "$anonymize" "$onion"
     save_config
     return 0
   fi
 
   # Preserve the existing status flow on other platforms.
-  _bbx_tor_print_login "$login_link"
+  _bbx_tor_print_login "$login_link" "$anonymize" "$onion"
   save_config
 
   # Tor status display functions
