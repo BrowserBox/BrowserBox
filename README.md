@@ -214,7 +214,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.0.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.0.3`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate): free for 14 days for validated organizations, $5 for 14 days with an eligible company domain, or $20 per seat for 7 days with any email. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
+BrowserBox v21.1.1 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.1`. A valid license is required. [Choose an evaluation](https://browserbox.io/go/gh-browserbox-readme?to=evaluate): free for 14 days for validated organizations, $5 for 14 days with an eligible company domain, or $20 per seat for 7 days with any email. Commercial licenses are $119 per seat per year; qualifying non-commercial organizations pay $49 per seat per year with a 25-seat minimum ($1,225 per year).
 
 
 ### Install on your platform
@@ -223,12 +223,14 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 
 | Platform | How to install | Evaluation |
 | :--- | :--- | :--- |
-| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.0.3` | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.1` | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
 | Umbrel | Add the community store `https://github.com/BrowserBox/umbrel-app-store` | [Evaluate](https://browserbox.io/go/cat-umbrel?to=evaluate) |
 | Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
+| TrueNAS SCALE | Apps (Community train), pick BrowserBox ([catalog](https://apps.truenas.com/catalog/browserbox_community/), [app source](https://github.com/truenas/apps/tree/master/trains/community/browserbox)) | [Evaluate](https://browserbox.io/go/cat-truenas?to=evaluate) |
+| Windows (PowerShell Gallery) | `Install-Module BrowserBox-Installer` ([PowerShell Gallery](https://www.powershellgallery.com/packages/BrowserBox-Installer)) | [Evaluate](https://browserbox.io/go/pkg-psgallery?to=evaluate) |
 
 On 2026-12-07 the Runtipi, Portainer and CasaOS entries were installed on real instances of those platforms, and the Umbrel entry was checked against Umbrel's own compose handling (not on umbrelOS itself). Those tests used a placeholder key, so no session with a real licence key was part of them. The Runtipi and Portainer stacks need four HTTPS hostnames behind a reverse proxy that forwards WebSockets.
 
