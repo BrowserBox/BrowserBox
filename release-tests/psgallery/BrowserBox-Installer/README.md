@@ -1,6 +1,6 @@
 # BrowserBox Installer for Windows
 
-BrowserBox runs a browser on Windows infrastructure you control and streams an interactive session to users in their browsers.
+BrowserBox runs a full Chromium browser on Windows infrastructure you control and streams an interactive session to users in their browsers, keeping web content off endpoint devices.
 
 ## Install
 
@@ -17,6 +17,12 @@ If PowerShell Gallery cannot download or extract the module, use the [official W
 
 ## Get a license and run BrowserBox
 
-BrowserBox requires a valid license, including for evaluations. See [pricing and purchase options](https://browserbox.io/pricing), [request a free 14-day organization evaluation](https://browserbox.io/evaluate#free) for up to two concurrent sessions, or [start a paid 7-day evaluation](https://browserbox.io/evaluate#paid). Organization requests are subject to review.
+BrowserBox is commercial software and requires a valid product key for all use, including evaluation. Commercial licenses start at US$119 per seat per year (1 seat = 1 concurrent session; non-commercial US$49 per seat per year, 25-seat / US$1,225 per year minimum).
+
+Choose an evaluation at [browserbox.io/go/pkg-psgallery?to=evaluate](https://browserbox.io/go/pkg-psgallery?to=evaluate):
+
+- **Free 14-day organization evaluation:** US$0, up to 2 concurrent sessions, work email on an organization domain with a website, subject to review (no payment details).
+- **US$5 instant 14-day work-domain evaluation:** US$5 one-time by card for 2 concurrent sessions on eligible company domains, plus a single-use US$5 discount code for a commercial license (valid for 90 days).
+- **US$20 per seat 7-day paid evaluation:** up to 10 seats, any email address, card payment via Stripe, no ID or selfie check; the evaluation fee is refunded after a commercial license payment succeeds (otherwise all sales are final).
 
 Follow the [first-run guide](https://docs.browserbox.io/installation/#suggested-first-run) to activate your key, configure BrowserBox, and start your first session.

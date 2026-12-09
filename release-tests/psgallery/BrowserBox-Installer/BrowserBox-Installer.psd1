@@ -12,7 +12,7 @@
 RootModule = 'BrowserBox-Installer.psm1'
 
 # Version number of this module.
-ModuleVersion = '16.9.6'
+ModuleVersion = '21.1.0'
 
 # ID used to uniquely identify this module
 GUID = '9242b39a-deff-465a-90ee-3a075c858690'
@@ -27,7 +27,7 @@ CompanyName = 'DOSAYGO'
 Copyright = '(c) DOSAYGO. All rights reserved.'
 
 # Description of the functionality provided by this module
-Description = 'Official installer for BrowserBox Remote Browser Isolation on Windows. Secure 60 FPS streaming of isolated browser sessions. Requires a License Key from https://browserbox.io'
+Description = 'Official installer for BrowserBox Remote Browser Isolation on Windows. Secure 60 FPS streaming of isolated browser sessions. Requires a License Key from https://browserbox.io/go/pkg-psgallery?to=evaluate'
 
 # Minimum version of the PowerShell engine required by this module
 PowerShellVersion = '5.1'
@@ -43,8 +43,8 @@ PrivateData = @{
   PSData = @{
     Tags = @('web-browser', 'remote-browser', 'BrowserBox', 'cybersecurity', 'RBI', 'isolation', 'secure-browsing')
     LicenseUri = 'https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md'
-    ProjectUri = 'https://browserbox.io'
-    IconUri = 'https://raw.githubusercontent.com/BrowserBox/BrowserBox/main/docs/icon.svg'
+    ProjectUri = 'https://browserbox.io/go/pkg-psgallery?to=evaluate'
+    IconUri = 'https://browserbox.io/logo.svg'
     RequireLicenseAcceptance = $true
   }
 }

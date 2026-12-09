@@ -216,7 +216,6 @@ function Download-Binary {
             }
             Invoke-WebRequest -Uri $downloadUrl -OutFile $Destination -ErrorAction Stop
         }
-
     } catch {
         throw "Failed to download binary: $_"
     }
