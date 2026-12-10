@@ -229,6 +229,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 | Umbrel | Add the community store `https://github.com/BrowserBox/umbrel-app-store` | [Evaluate](https://browserbox.io/go/cat-umbrel?to=evaluate) |
 | Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
+| Sealos | Deploy the [BrowserBox template](https://github.com/labring-actions/templates/tree/kb-0.9/template/browserbox) on Sealos Cloud | [Evaluate](https://browserbox.io/evaluate) |
 | TrueNAS SCALE | Apps (Community train), pick BrowserBox ([catalog](https://apps.truenas.com/catalog/browserbox_community/), [app source](https://github.com/truenas/apps/tree/master/trains/community/browserbox)) | [Evaluate](https://browserbox.io/go/cat-truenas?to=evaluate) |
 | Windows (PowerShell Gallery) | `Install-Module BrowserBox-Installer` ([PowerShell Gallery](https://www.powershellgallery.com/packages/BrowserBox-Installer)) | [Evaluate](https://browserbox.io/go/pkg-psgallery?to=evaluate) |
 
