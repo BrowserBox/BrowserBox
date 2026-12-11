@@ -27,7 +27,7 @@ CompanyName = 'DOSAYGO'
 Copyright = '(c) DOSAYGO. All rights reserved.'
 
 # Description of the functionality provided by this module
-Description = 'Official installer for BrowserBox Remote Browser Isolation on Windows. Secure 60 FPS streaming of isolated browser sessions. Requires a License Key from https://browserbox.io/go/cat-psgallery?to=truenas'
+Description = 'Official Windows installer for BrowserBox remote browser isolation. Requires a license key from https://browserbox.io/go/cat-psgallery?to=truenas'
 
 # Minimum version of the PowerShell engine required by this module
 PowerShellVersion = '5.1'
