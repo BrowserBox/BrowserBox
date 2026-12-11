@@ -12,13 +12,13 @@
 RootModule = 'BrowserBox-Installer.psm1'
 
 # Version number of this module.
-ModuleVersion = '21.1.2'
+ModuleVersion = '21.1.2.1'
 
 # ID used to uniquely identify this module
 GUID = '9242b39a-deff-465a-90ee-3a075c858690'
 
 # Author of this module
-Author = 'browserbox@dosaygo.com'
+Author = 'DOSAYGO'
 
 # Company or vendor of this module
 CompanyName = 'DOSAYGO'
