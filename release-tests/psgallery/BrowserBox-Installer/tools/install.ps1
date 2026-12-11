@@ -465,5 +465,5 @@ if ($installExit -ne 0) {
     exit $installExit
 }
 
-Write-Host "Installation complete. Type 'bbx' to get started. Get a license key at https://browserbox.io and install your license key with bbx certify." -ForegroundColor Green
+Write-Host "Installation complete. Type 'bbx' to get started. Get a license key at https://browserbox.io/go/cat-psgallery?to=truenas and install your license key with bbx certify." -ForegroundColor Green
 exit 0
