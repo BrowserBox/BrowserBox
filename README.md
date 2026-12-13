@@ -230,6 +230,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
 | Sealos | Deploy the [BrowserBox template](https://github.com/labring-actions/templates/tree/kb-0.9/template/browserbox) on Sealos Cloud | [Evaluate](https://browserbox.io/go/cat-sealos?to=evaluate) |
 | TrueNAS SCALE | Apps (Community train), pick BrowserBox ([catalog](https://apps.truenas.com/catalog/browserbox_community/), [app source](https://github.com/truenas/apps/tree/master/trains/community/browserbox)) | [Evaluate](https://browserbox.io/go/cat-truenas?to=evaluate) |
+| Unraid | Community Applications, pick BrowserBox ([template](https://github.com/BrowserBox/unraid-templates)) | [Evaluate](https://browserbox.io/go/cat-unraid?to=evaluate) |
 | Windows (PowerShell Gallery) | `Install-Module BrowserBox-Installer` ([PowerShell Gallery](https://www.powershellgallery.com/packages/BrowserBox-Installer)) | [Evaluate](https://browserbox.io/go/pkg-psgallery?to=evaluate) |
 
 On 2026-12-07 the Runtipi, Portainer and CasaOS entries were installed on real instances of those platforms, and the Umbrel entry was checked against Umbrel's own compose handling (not on umbrelOS itself). Those tests used a placeholder key, so no session with a real licence key was part of them. The Runtipi and Portainer stacks need four HTTPS hostnames behind a reverse proxy that forwards WebSockets.
