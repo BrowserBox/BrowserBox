@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <strong>Installed from a catalog or a release and need a key?</strong> BrowserBox will not start without one. A commercial license is $119 per seat per year. To try it first: $20 per seat for 7 days with any email (refunded when you buy), or $5 for 14 days with a company domain.
+  <strong>Installed from a catalog or a release and need a key?</strong> BrowserBox will not start without one. A commercial license is $149 per seat per year. To try it first: $29 per seat for 7 days with any email (refunded when you buy), or $5 for 14 days with a company domain.
   <a href="https://browserbox.io/go/gh-browserbox-readme-key?to=truenas"><strong>Get your product key</strong></a>
 </p>
 
@@ -587,7 +587,7 @@ For standard web access, users open a login link in a modern browser. Optional w
 
 **Can I evaluate it before purchasing an annual license?**
 
-Yes. Validated organizations can apply for a free 14-day evaluation with a work email (reviewed). Eligible company domains can start a [$5 instant 14-day evaluation](https://browserbox.io/go/gh-browserbox-readme-faq?to=evaluate) with 2 concurrent sessions and a $5 discount code toward a commercial license. With any email you can buy a 7-day evaluation at $20 per seat, up to 10 seats. There is no ID or selfie check. The evaluation fee is refunded after a commercial license payment succeeds; otherwise all sales are final. You can also explore the [hosted demo](https://win9-5.com/demo).
+Yes. Validated organizations can apply for a free 14-day evaluation with a work email (reviewed). Eligible company domains can start a [$5 instant 14-day evaluation](https://browserbox.io/go/gh-browserbox-readme-faq?to=evaluate) with 2 concurrent sessions and a $5 discount code toward a commercial license. With any email you can buy a 7-day evaluation at $29 per seat, up to 10 seats. There is no ID or selfie check. The evaluation fee is refunded after a commercial license payment succeeds; otherwise all sales are final. You can also explore the [hosted demo](https://win9-5.com/demo).
 
 **What do I receive when I purchase?**
 
@@ -609,8 +609,8 @@ Choose an evaluation for a deployment test, a commercial license for production,
 | :--- | :--- | :--- |
 | **Free 14-day evaluation** | Validated organizations (reviewed; apply with a work email), up to 2 sessions. | [Apply](https://browserbox.io/evaluate) |
 | **$5 instant 14-day evaluation** | Eligible company domains, 2 concurrent sessions, with a $5 license discount code. | [Start](https://browserbox.io/go/gh-browserbox-readme-licensing?to=evaluate) |
-| **7-day paid evaluation** | $20 per seat with any email, up to 10 seats. Fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/go/gh-browserbox-readme-licensing?to=evaluate) |
-| **Commercial license** | $119 per seat per year for production deployments with updates and support. Volume options are available. | [View current pricing and buy](https://browserbox.io/go/gh-browserbox-readme-licensing?to=pricing) |
+| **7-day paid evaluation** | $29 per seat with any email, up to 10 seats. Fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/go/gh-browserbox-readme-licensing?to=evaluate) |
+| **Commercial license** | $149 per seat per year for production deployments with updates and support. Volume options are available. | [View current pricing and buy](https://browserbox.io/go/gh-browserbox-readme-licensing?to=pricing) |
 | **Non-commercial license** | $49 per seat per year for eligible non-profits, NGOs and government; 25-seat minimum ($1,225 per year). | [View eligibility and pricing](https://browserbox.io/go/gh-browserbox-readme-licensing?to=pricing) |
 | **Enterprise** | Larger seat pools, tailored terms, and qualifying source-access requests. | [Talk to sales](mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Licensing) |
 | **Hosted browser minutes** | On-demand Cloud API sessions without self-hosting. | [Buy minutes](https://win9-5.com/pricing/) |
