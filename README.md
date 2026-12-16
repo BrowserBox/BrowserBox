@@ -183,6 +183,8 @@ Choose the connection mode that fits your deployment. BrowserBox includes comman
 | KRNL add-on | Interact with BrowserBox through an SSH terminal interface. | Browsing from a terminal without a graphical client. |
 | Legacy HTTP | `bbx win9x-run` provides a compatible endpoint for older browsers. | Windows 9x-era clients on trusted networks. |
 
+**Cloudflare fault, checked 2026-12-16:** new quick tunnels (`bbx cf-run`, `bbx cf-start`) can start normally and still give you an address that does not open for several minutes, or at all. Reports began on 2026-12-15 and Cloudflare's [issue 1835](https://github.com/cloudflare/cloudflared/issues/1835) is still open. Reinstalling BrowserBox will not fix this. If you have a domain name, you can use [your own nginx and certificate](https://docs.browserbox.io/setup/#reverse-proxy-and-http-backend) instead.
+
 ZeroTier requires its client on the accessing device. KRNL terminal access is a separate add-on; SSH port forwarding carries the regular browser connection. Legacy HTTP traffic is unencrypted, so use a trusted network or an encrypted tunnel. For ports, certificates, and reverse proxies, see the [Customer Guide](./docs/CUSTOMER-GUIDE.pdf).
 
 ## 9. Platform Compatibility
