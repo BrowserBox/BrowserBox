@@ -202,7 +202,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
   <img src="readme-files/browserbox-running-in-windows-98-ie-5.jpg" alt="BrowserBox remote browser running in Internet Explorer 5 on a Windows 98 client" width="800">
 </p>
 
-[Download the latest release](https://github.com/BrowserBox/BrowserBox/releases/latest) or run `bbx update` to update an existing installation.
+[Download the latest release](https://github.com/BrowserBox/BrowserBox/releases/latest) or run `bbx update` to update an existing installation. If BrowserBox is running, run `bbx restart` afterwards: it stays on the old version until you do.
 
 ---
 
