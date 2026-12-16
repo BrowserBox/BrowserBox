@@ -217,7 +217,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 
 | Platform | How to install | Evaluation |
 | :--- | :--- | :--- |
-| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.2` | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.2`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the key is accepted but no page opens (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
 | Homebrew | `brew install do-say-go/tap/browserbox` (macOS Apple Silicon and Linux) | [Evaluate](https://browserbox.io/go/cat-brew?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
