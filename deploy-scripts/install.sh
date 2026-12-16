@@ -439,25 +439,25 @@ extract_tag_name() {
     return 0
   fi
   if command -v python3 >/dev/null 2>&1; then
-    python3 - <<'PY'
+    python3 -c '
 import json,sys
 try:
   data=json.load(sys.stdin)
-  print(data.get('tag_name') or '')
+  print(data.get("tag_name") or "")
 except:
   pass
-PY
+'
     return 0
   fi
   if command -v python >/dev/null 2>&1; then
-    python - <<'PY'
+    python -c '
 import json,sys
 try:
   data=json.load(sys.stdin)
-  print(data.get('tag_name') or '')
+  print(data.get("tag_name") or "")
 except:
   pass
-PY
+'
     return 0
   fi
 }
@@ -525,7 +525,7 @@ extract_release_json_by_tag() {
   fi
 
   if command -v python3 >/dev/null 2>&1; then
-    python3 - "$tag" <<'PY'
+    python3 -c '
 import json,sys
 tag=sys.argv[1]
 try:
@@ -534,17 +534,17 @@ except Exception:
   sys.exit(0)
 if isinstance(data, list):
   for release in data:
-    if isinstance(release, dict) and release.get('tag_name') == tag:
-      print(json.dumps(release, separators=(',', ':')))
+    if isinstance(release, dict) and release.get("tag_name") == tag:
+      print(json.dumps(release, separators=(",", ":")))
       break
-elif isinstance(data, dict) and data.get('tag_name') == tag:
-  print(json.dumps(data, separators=(',', ':')))
-PY
+elif isinstance(data, dict) and data.get("tag_name") == tag:
+  print(json.dumps(data, separators=(",", ":")))
+' "$tag"
     return 0
   fi
 
   if command -v python >/dev/null 2>&1; then
-    python - "$tag" <<'PY'
+    python -c '
 import json,sys
 tag=sys.argv[1]
 try:
@@ -553,12 +553,12 @@ except Exception:
   sys.exit(0)
 if isinstance(data, list):
   for release in data:
-    if isinstance(release, dict) and release.get('tag_name') == tag:
-      print(json.dumps(release, separators=(',', ':')))
+    if isinstance(release, dict) and release.get("tag_name") == tag:
+      print(json.dumps(release, separators=(",", ":")))
       break
-elif isinstance(data, dict) and data.get('tag_name') == tag:
-  print(json.dumps(data, separators=(',', ':')))
-PY
+elif isinstance(data, dict) and data.get("tag_name") == tag:
+  print(json.dumps(data, separators=(",", ":")))
+' "$tag"
     return 0
   fi
 }
@@ -571,38 +571,38 @@ extract_asset_id() {
   fi
 
   if command -v python3 >/dev/null 2>&1; then
-    python3 - "$asset_name" <<'PY'
+    python3 -c '
 import json,sys
 name=sys.argv[1]
 try:
   data=json.load(sys.stdin)
 except Exception:
-  print('')
+  print("")
   sys.exit(0)
-assets=data.get('assets',[])
+assets=data.get("assets",[])
 for asset in assets:
-  if asset.get('name')==name:
-    print(asset.get('id',''))
+  if asset.get("name")==name:
+    print(asset.get("id",""))
     break
-PY
+' "$asset_name"
     return 0
   fi
 
   if command -v python >/dev/null 2>&1; then
-    python - "$asset_name" <<'PY'
+    python -c '
 import json,sys
 name=sys.argv[1]
 try:
   data=json.load(sys.stdin)
 except Exception:
-  print('')
+  print("")
   sys.exit(0)
-assets=data.get('assets',[])
+assets=data.get("assets",[])
 for asset in assets:
-  if asset.get('name')==name:
-    print(asset.get('id',''))
+  if asset.get("name")==name:
+    print(asset.get("id",""))
     break
-PY
+' "$asset_name"
     return 0
   fi
 

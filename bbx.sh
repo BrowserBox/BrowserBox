@@ -1087,8 +1087,12 @@ _bbx_admin_delegate_if_needed() {
       # process is still the operator; bbxdo subsequently validates the fixed
       # receipt before it admits the administrative transition.
       if [[ "$fleet_sub" == init ]]; then
-        check_agreement || return 1
-        _bbx_persist_fleet_init_operator_config || return 1
+        # When invoked through sudo, bbxdo validates SUDO_USER's receipt at
+        # the privilege boundary. Do not prompt or write under root's HOME.
+        if [[ "$EUID" -ne 0 || -z "${SUDO_USER:-}" || "$SUDO_USER" == root ]]; then
+          check_agreement || return 1
+          _bbx_persist_fleet_init_operator_config || return 1
+        fi
       fi
       shift 2
       _bbx_bbxdo "admin.fleet.${fleet_sub}" "$@"
@@ -2973,12 +2977,11 @@ setup() {
 
   # Append flipbook recording env vars to test.env if requested
   if [[ -n "$flipbook_record_dir" ]]; then
-    # Resolve to absolute path
-    flipbook_record_dir="$(cd "$(dirname "$flipbook_record_dir")" 2>/dev/null && pwd)/$(basename "$flipbook_record_dir")"
-    mkdir -p "$flipbook_record_dir" || { printf "${RED}Cannot create flipbook directory: $flipbook_record_dir${NC}\n"; exit 1; }
-    printf '\nexport BBX_FLIPBOOK_DIR="%s"\n' "$flipbook_record_dir" >> "${BB_CONFIG_DIR}/test.env"
+    mkdir -p "$flipbook_record_dir" || { printf "${RED}Cannot create flipbook directory: %s${NC}\n" "$flipbook_record_dir"; exit 1; }
+    flipbook_record_dir="$(cd "$flipbook_record_dir" && pwd)"
+    printf '\nexport BBX_FLIPBOOK_DIR=%q\n' "$flipbook_record_dir" >> "${BB_CONFIG_DIR}/test.env"
     if [[ -n "$flipbook_description" ]]; then
-      printf 'export BBX_FLIPBOOK_DESCRIPTION="%s"\n' "$flipbook_description" >> "${BB_CONFIG_DIR}/test.env"
+      printf 'export BBX_FLIPBOOK_DESCRIPTION=%q\n' "$flipbook_description" >> "${BB_CONFIG_DIR}/test.env"
     fi
     printf "${GREEN}Flipbook recording enabled → %s${NC}\n" "$flipbook_record_dir"
   fi
@@ -8052,6 +8055,10 @@ _fleet_seat_labels() {
 
 # ── Certificate helpers ─────────────────────────────────────────────
 
+_fleet_is_ipv4() {
+  [[ "$1" =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]]
+}
+
 _fleet_cert_dns_names() {
   local cert="$1" san
   san="$(sudo -n openssl x509 -in "$cert" -noout -ext subjectAltName 2>/dev/null)" || san=""
@@ -8059,6 +8066,15 @@ _fleet_cert_dns_names() {
     san="$(sudo -n openssl x509 -in "$cert" -noout -text 2>/dev/null | awk '/Subject Alternative Name/ { getline; print; exit }')"
   fi
   printf '%s\n' "$san" | tr ',' '\n' | sed -n 's/^[[:space:]]*DNS:[[:space:]]*//p' | tr '[:upper:]' '[:lower:]'
+}
+
+_fleet_cert_ip_addrs() {
+  local cert="$1" san
+  san="$(sudo -n openssl x509 -in "$cert" -noout -ext subjectAltName 2>/dev/null)" || san=""
+  if ! printf '%s' "$san" | grep -q 'IP Address:'; then
+    san="$(sudo -n openssl x509 -in "$cert" -noout -text 2>/dev/null | awk '/Subject Alternative Name/ { getline; print; exit }')"
+  fi
+  printf '%s\n' "$san" | tr ',' '\n' | sed -n 's/^[[:space:]]*IP Address:[[:space:]]*//p' | tr -d '[:space:]'
 }
 
 _fleet_dns_name_covers() {
@@ -8078,7 +8094,14 @@ _fleet_dns_name_covers() {
 }
 
 _fleet_cert_covers() {
-  local cert="$1" host="$2" name
+  local cert="$1" host="$2" name ip
+  if _fleet_is_ipv4 "$host"; then
+    while IFS= read -r ip; do
+      [[ -n "$ip" ]] || continue
+      [[ "$ip" == "$host" ]] && return 0
+    done < <(_fleet_cert_ip_addrs "$cert")
+    return 1
+  fi
   while IFS= read -r name; do
     [[ -n "$name" ]] || continue
     _fleet_dns_name_covers "$name" "$host" && return 0
@@ -8155,27 +8178,51 @@ _fleet_store_cert_pair() {
   FLEET_KEY_FILE="${pair}/privkey.pem"
 }
 
-# Generate a local (mkcert if available, else self-signed) wildcard
-# cert into ${FLEET_DIR}/nginx/local-certs for local/test domains.
+# Generate a local (mkcert if available, else self-signed) cert into
+# ${FLEET_DIR}/nginx/local-certs. cert_kind is "wildcard" (subdomain mode)
+# or "host" (direct-port mode; no wildcard SAN required).
 _fleet_local_cert_generate() {
-  local domain="$1"
+  local domain="$1" cert_kind="${2:-wildcard}"
   local dir="${FLEET_DIR}/nginx/local-certs"
+  local cover_target="$domain"
+  [[ "$cert_kind" == "wildcard" ]] && cover_target="bbxfleetcheck.${domain}"
   mkdir -p "$dir"; chmod 700 "$dir"
   if [[ -s "${dir}/fullchain.pem" && -s "${dir}/privkey.pem" ]] \
-     && _fleet_cert_covers "${dir}/fullchain.pem" "bbxfleetcheck.${domain}" \
+     && _fleet_cert_covers "${dir}/fullchain.pem" "$cover_target" \
      && sudo -n openssl x509 -in "${dir}/fullchain.pem" -noout -checkend 86400 >/dev/null 2>&1; then
     FLEET_CERT_FILE="${dir}/fullchain.pem"
     FLEET_KEY_FILE="${dir}/privkey.pem"
     return 0
   fi
   if command -v mkcert >/dev/null 2>&1; then
-    _fleet_info "Generating locally trusted wildcard certificate via mkcert."
+    local -a mkcert_hosts=("$domain")
+    if [[ "$cert_kind" == "wildcard" ]]; then
+      _fleet_info "Generating locally trusted wildcard certificate via mkcert."
+      mkcert_hosts+=("*.${domain}")
+    else
+      _fleet_info "Generating locally trusted certificate for ${domain} via mkcert."
+    fi
+    [[ "$domain" != "localhost" ]] && mkcert_hosts+=("localhost")
+    [[ "$domain" != "127.0.0.1" ]] && mkcert_hosts+=("127.0.0.1")
     mkcert -install >/dev/null 2>&1 || true
     mkcert -cert-file "${dir}/fullchain.pem" -key-file "${dir}/privkey.pem" \
-      "$domain" "*.${domain}" "localhost" "127.0.0.1" >/dev/null 2>&1 \
+      "${mkcert_hosts[@]}" >/dev/null 2>&1 \
       || _fleet_fail fleet_certificate_invalid "mkcert failed to generate a local certificate."
   else
-    _fleet_info "mkcert not found; generating a self-signed wildcard certificate (curl -k / test use)."
+    local san=""
+    if _fleet_is_ipv4 "$domain"; then
+      san="IP:${domain}"
+    else
+      san="DNS:${domain}"
+    fi
+    if [[ "$cert_kind" == "wildcard" ]]; then
+      _fleet_info "mkcert not found; generating a self-signed wildcard certificate (curl -k / test use)."
+      san+=", DNS:*.${domain}"
+    else
+      _fleet_info "mkcert not found; generating a self-signed certificate for ${domain} (curl -k / test use)."
+    fi
+    [[ "$domain" != "localhost" ]] && san+=", DNS:localhost"
+    [[ "$domain" != "127.0.0.1" ]] && san+=", IP:127.0.0.1"
     local cnf="${dir}/openssl.cnf"
     cat > "$cnf" <<EOF
 [req]
@@ -8185,7 +8232,7 @@ prompt = no
 [dn]
 CN = ${domain}
 [v3_req]
-subjectAltName = DNS:${domain}, DNS:*.${domain}, DNS:localhost, IP:127.0.0.1
+subjectAltName = ${san}
 EOF
     openssl req -x509 -newkey rsa:2048 -nodes -days 30 -sha256 \
       -keyout "${dir}/privkey.pem" -out "${dir}/fullchain.pem" \
@@ -8572,23 +8619,61 @@ _fleet_assign_seat_port() {
   return 1
 }
 
-# Create/refresh the record for a seat, assigning stable port and
-# routing hostnames on first creation only.
+# Create/refresh the record for a seat, assigning a stable port on first
+# creation and refreshing routing hostnames on re-init when safe.
 _fleet_ensure_seat_record() {
-  local seat="$1" idx="$2" eligible="$3"
-  local rec main_port host_m2 host_m1 host_main host_p1 host_p2 now
+  local seat="$1" idx="$2" eligible="$3" refresh_routing="${4:-0}"
+  local prev_routing="${5:-}" prev_submode="${6:-}" prev_domain="${7:-}"
+  local rec main_port="" host_m2="" host_m1="" host_main="" host_p1="" host_p2=""
+  local now created_at=""
   local l0 l1 l2 l3 l4
   rec="$(_fleet_seat_record_path "$seat")"
   now="$(_fleet_now)"
   if [[ -f "$rec" ]]; then
-    _fleet_record_update "$rec" "ELIGIBLE=${eligible}" "UPDATED_AT=${now}" "SEAT_INDEX=${idx}"
-    return 0
+    if (( ! refresh_routing )); then
+      _fleet_record_update "$rec" "ELIGIBLE=${eligible}" "UPDATED_AT=${now}" "SEAT_INDEX=${idx}"
+      return 0
+    fi
+    main_port="$(_fleet_record_get "$rec" MAIN_PORT 2>/dev/null || true)"
+    created_at="$(_fleet_record_get "$rec" CREATED_AT 2>/dev/null || true)"
+    local old_public_host old_host_main
+    old_public_host="$(_fleet_record_get "$rec" PUBLIC_HOSTNAME 2>/dev/null || true)"
+    old_host_main="$(_fleet_record_get "$rec" HOST_MAIN 2>/dev/null || true)"
+    if [[ "$FLEET_ROUTING_MODE" == "direct-port" ]]; then
+      host_main="${FLEET_DOMAIN:-$(get_system_hostname)}"
+      if [[ "$old_public_host" == "$host_main" && -z "$old_host_main" ]] && _fleet_valid_port "$main_port"; then
+        _fleet_record_update "$rec" "ELIGIBLE=${eligible}" "UPDATED_AT=${now}" "SEAT_INDEX=${idx}"
+        return 0
+      fi
+    elif [[ "$prev_routing" == "subdomain" && "$prev_submode" == "$FLEET_SUBDOMAIN_MODE" \
+            && "$prev_domain" == "$FLEET_DOMAIN" && -n "$old_host_main" \
+            && "$old_public_host" == "$old_host_main" ]] && _fleet_valid_port "$main_port"; then
+      _fleet_record_update "$rec" "ELIGIBLE=${eligible}" "UPDATED_AT=${now}" "SEAT_INDEX=${idx}"
+      return 0
+    fi
   fi
-  main_port="$(_fleet_assign_seat_port)" \
-    || _fleet_fail fleet_port_exhausted "No non-overlapping port set available in ${FLEET_PORT_START}-${FLEET_PORT_END} for seat ${seat}."
-  host_m2=""; host_m1=""; host_main=""; host_p1=""; host_p2=""
+
+  if ! _fleet_valid_port "$main_port"; then
+    main_port="$(_fleet_assign_seat_port)" \
+      || _fleet_fail fleet_port_exhausted "No non-overlapping port set available in ${FLEET_PORT_START}-${FLEET_PORT_END} for seat ${seat}."
+  fi
+  [[ -n "$created_at" ]] || created_at="$now"
+
   if [[ "$FLEET_ROUTING_MODE" == "subdomain" ]]; then
-    read -r l0 l1 l2 l3 l4 <<< "$(_fleet_seat_labels "$seat" "$main_port")"
+    local old_h0 old_h1 old_h2 old_h3 old_h4
+    if [[ -f "$rec" && "$FLEET_SUBDOMAIN_MODE" == "random" \
+          && "$prev_routing" == "subdomain" && "$prev_submode" == "random" ]]; then
+      old_h0="$(_fleet_record_get "$rec" HOST_M2 2>/dev/null || true)"
+      old_h1="$(_fleet_record_get "$rec" HOST_M1 2>/dev/null || true)"
+      old_h2="$(_fleet_record_get "$rec" HOST_MAIN 2>/dev/null || true)"
+      old_h3="$(_fleet_record_get "$rec" HOST_P1 2>/dev/null || true)"
+      old_h4="$(_fleet_record_get "$rec" HOST_P2 2>/dev/null || true)"
+    fi
+    if [[ -n "${old_h0:-}" && -n "${old_h1:-}" && -n "${old_h2:-}" && -n "${old_h3:-}" && -n "${old_h4:-}" ]]; then
+      l0="${old_h0%%.*}"; l1="${old_h1%%.*}"; l2="${old_h2%%.*}"; l3="${old_h3%%.*}"; l4="${old_h4%%.*}"
+    else
+      read -r l0 l1 l2 l3 l4 <<< "$(_fleet_seat_labels "$seat" "$main_port")"
+    fi
     host_m2="${l0}.${FLEET_DOMAIN}"
     host_m1="${l1}.${FLEET_DOMAIN}"
     host_main="${l2}.${FLEET_DOMAIN}"
@@ -8604,7 +8689,7 @@ _fleet_ensure_seat_record() {
     "MAIN_PORT=${main_port}"
     "PUBLIC_HOSTNAME=${host_main}"
     "ELIGIBLE=${eligible}"
-    "CREATED_AT=${now}"
+    "CREATED_AT=${created_at}"
     "UPDATED_AT=${now}"
   )
   if [[ "$FLEET_ROUTING_MODE" == "subdomain" ]]; then
@@ -8978,6 +9063,8 @@ fleet_init() {
   _fleet_config_write
 
   # ── Seat users and records ──
+  local refresh_routing=0
+  (( active_count == 0 )) && refresh_routing=1
   local created=0 existing=0 idx seat
   for (( idx=0; idx < FLEET_SIZE; idx++ )); do
     seat="$(_fleet_seat_name "$idx")"
@@ -8987,7 +9074,7 @@ fleet_init() {
     else
       existing=$((existing + 1))
     fi
-    _fleet_ensure_seat_record "$seat" "$idx" "true"
+    _fleet_ensure_seat_record "$seat" "$idx" "true" "$refresh_routing" "$prev_routing" "$prev_submode" "$prev_domain"
   done
   # Seats beyond the configured size stay (never deleted) but become
   # ineligible for new allocations.
@@ -9021,8 +9108,10 @@ fleet_init() {
       FLEET_CERT_FILE="$opt_cert"
       FLEET_KEY_FILE="$opt_key"
       retain_cert_input=true
+    elif [[ "$FLEET_ROUTING_MODE" == "direct-port" ]]; then
+      _fleet_local_cert_generate "$eff_domain" "host"
     elif (( is_local )); then
-      _fleet_local_cert_generate "$eff_domain"
+      _fleet_local_cert_generate "$eff_domain" "wildcard"
     else
       # No safe automated wildcard issuance path exists in this repo
       # (certbot DNS-01 here is manual/interactive). Ask the operator
@@ -11391,33 +11480,116 @@ _bbx_finish_after_self_replace() {
   exit $rc
 }
 
+_policy_footer_parse() {
+    local policy_output
+    policy_output=$(cat)
+    local flat
+    flat=$(printf '%s' "$policy_output" | tr '\n\r\t' '   ')
+    if [[ -z "${flat//[[:space:]]/}" || ! "$flat" =~ ^[[:space:]]*\{ ]]; then
+      return 1
+    fi
+
+    if command -v jq >/dev/null 2>&1; then
+      printf '%s' "$policy_output" | jq -r '
+        def clean: if . == null or . == "" then "-" else tostring end;
+        (
+          .status // (if (.policy != null or .baselineId != null or .featureControls != null) then "ready" else "unknown" end)
+        ) as $st |
+        (.policy // .) as $p |
+        (($p.baselineId // .baselineId // "") | clean) as $bl |
+        ([($p.featureControls // {}) | to_entries[] | select(.key != "browserChrome" and .value == "deny") | .key] | sort | join(",") | clean) as $dn |
+        (([((.resolution.navigationSources // []) | map(.policy.mode // empty)), [($p.navigation.mode // empty)]] | add | unique | map(select(. != "" and . != "open")) | sort | join(",")) | clean) as $nm |
+        (($p.featureControls.browserChrome // "") | clean) as $bc |
+        (([(.resolution.activeScopes // [])[]] | join("+")) | clean) as $sc |
+        ($st | clean), $bl, $dn, $nm, $bc, $sc
+      ' 2>/dev/null
+      return $?
+    fi
+
+    local st="unknown"
+    if [[ "$flat" =~ \"policy\"[[:space:]]*:[[:space:]]*\{ ]]; then
+      st="ready"
+    elif [[ "$flat" =~ \"status\"[[:space:]]*:[[:space:]]*\"invalid\" ]]; then
+      st="invalid"
+    elif [[ "$flat" =~ \"status\"[[:space:]]*:[[:space:]]*\"absent\" ]]; then
+      st="absent"
+    elif [[ "$flat" =~ \"baselineId\"[[:space:]]*:[[:space:]]*\"[^\"]+\" ]]; then
+      st="ready"
+    fi
+
+    local bl
+    bl=$(printf '%s' "$flat" | grep -o '"baselineId"[[:space:]]*:[[:space:]]*"[^"]*"' 2>/dev/null | head -n1 | sed 's/.*"\([^"]*\)"$/\1/')
+    [[ -n "$bl" ]] || bl="-"
+
+    local dn="" k
+    for k in audio automation contextMenu copy devtools downloads paste uploads; do
+      if [[ "$flat" =~ \"$k\"[[:space:]]*:[[:space:]]*\"deny\" ]]; then
+        dn="${dn:+${dn},}$k"
+      fi
+    done
+    [[ -n "$dn" ]] || dn="-"
+
+    local nav_flat nm=""
+    nav_flat=$(printf '%s' "$flat" | sed 's/"privateNetwork"[[:space:]]*:[[:space:]]*{[^}]*}//g')
+    if [[ "$nav_flat" =~ \"mode\"[[:space:]]*:[[:space:]]*\"allowlist\" ]]; then
+      nm="allowlist"
+    fi
+    if [[ "$nav_flat" =~ \"mode\"[[:space:]]*:[[:space:]]*\"blocklist\" ]]; then
+      nm="${nm:+${nm},}blocklist"
+    fi
+    [[ -n "$nm" ]] || nm="-"
+
+    local bc
+    bc=$(printf '%s' "$flat" | grep -o '"browserChrome"[[:space:]]*:[[:space:]]*"[^"]*"' 2>/dev/null | head -n1 | sed 's/.*"\([^"]*\)"$/\1/')
+    [[ -n "$bc" ]] || bc="-"
+
+    local scopes_raw sc=""
+    scopes_raw=$(printf '%s' "$flat" | grep -o '"activeScopes"[[:space:]]*:[[:space:]]*\[[^]]*\]' 2>/dev/null | head -n1)
+    if [[ "$scopes_raw" == *'"global"'* ]]; then
+      sc="global"
+    fi
+    if [[ "$scopes_raw" == *'"user"'* ]]; then
+      sc="${sc:+${sc}+}user"
+    fi
+    [[ -n "$sc" ]] || sc="-"
+
+    printf '%s\n%s\n%s\n%s\n%s\n%s\n' "$st" "$bl" "$dn" "$nm" "$bc" "$sc"
+}
+
 show_policy_footer() {
     # Single place that decides whether the advisory footer prints. Callers
     # just call it; they do not re-test the flag.
     if [[ -n "${BBX_SKIP_POLICY_FOOTER:-}" ]]; then
       return 0
     fi
+    local status="unknown"
     local baseline=""
+    local denied=""
+    local nav_modes=""
+    local browser_chrome=""
+    local scopes=""
     local color=""
     local label=""
     local desc=""
     
     # Check if browserbox supports policy command
     if command -v bbpolicy >/dev/null 2>&1 || command -v browserbox >/dev/null 2>&1; then
-      local policy_output
+      local policy_output=""
+      local policy_rc=0
       if _bbx_for_active; then
         if command -v bbpolicy >/dev/null 2>&1; then
-          policy_output=$(_tu_run bbpolicy show 2>&1)
+          policy_output=$(_tu_run bbpolicy show 2>&1) || policy_rc=$?
         else
-          policy_output=$(_tu_run browserbox policy show 2>&1)
+          policy_output=$(_tu_run browserbox policy show 2>&1) || policy_rc=$?
         fi
       elif command -v bbpolicy >/dev/null 2>&1; then
-        policy_output=$(bbpolicy show 2>&1)
+        policy_output=$(bbpolicy show 2>&1) || policy_rc=$?
       else
-        policy_output=$(browserbox policy show 2>&1)
+        policy_output=$(browserbox policy show 2>&1) || policy_rc=$?
       fi
       
-      if echo "$policy_output" | grep -q "Unknown command\|not found\|unavailable"; then
+      if [[ $policy_rc -ne 0 || ! "$policy_output" =~ ^[[:space:]]*\{ ]] && \
+         printf '%s' "$policy_output" | grep -q "Unknown command\|not found\|unavailable"; then
         # Policy not supported in this version
         color="${RED}"
         label="unsupported"
@@ -11428,8 +11600,25 @@ show_policy_footer() {
         return
       fi
       
-      # Extract baseline from policy output
-      baseline=$(echo "$policy_output" | grep -o '"baselineId"[[:space:]]*:[[:space:]]*"[^"]*"' 2>/dev/null | sed 's/.*"\([^"]*\)"$/\1/' | head -1)
+      local parsed_footer=""
+      if [[ $policy_rc -eq 0 ]]; then
+        parsed_footer=$(printf '%s' "$policy_output" | _policy_footer_parse) || policy_rc=$?
+      fi
+      if [[ $policy_rc -eq 0 && -n "$parsed_footer" ]]; then
+        {
+          IFS= read -r status
+          IFS= read -r baseline
+          IFS= read -r denied
+          IFS= read -r nav_modes
+          IFS= read -r browser_chrome
+          IFS= read -r scopes
+        } <<< "$parsed_footer"
+        [[ "$baseline" == "-" ]] && baseline=""
+        [[ "$denied" == "-" ]] && denied=""
+        [[ "$nav_modes" == "-" ]] && nav_modes=""
+        [[ "$browser_chrome" == "-" ]] && browser_chrome=""
+        [[ "$scopes" == "-" ]] && scopes=""
+      fi
     else
       # browserbox not installed
       color="${YELLOW}"
@@ -11438,23 +11627,72 @@ show_policy_footer() {
       return
     fi
     
-    # Determine color and label based on baseline
-    if [[ "$baseline" == *"regulated"* ]]; then
-      color="${PURPLE}"
-      label="regulated"
-      desc="navigation restricted, features locked"
-    elif [[ "$baseline" == *"compat"* ]]; then
-      color="${GREEN}"
-      label="compat"
-      desc="open navigation, all features enabled"
-    elif [[ -n "$baseline" ]]; then
-      color="${BLUE}"
-      label="custom"
-      desc="custom policy active"
-    else
+    # Determine color and label from the resolved policy state, not baselineId alone
+    if [[ "$status" == "absent" ]]; then
       color="${YELLOW}"
       label="no policy"
       desc="default allow-all"
+    elif [[ "$status" == "invalid" ]]; then
+      color="${RED}"
+      label="invalid"
+      desc="policy invalid; enforcing fail-closed"
+    elif [[ "$status" == "ready" ]]; then
+      local denied_count=0
+      if [[ -n "$denied" ]]; then
+        local _d_rest="$denied"
+        denied_count=1
+        while [[ "$_d_rest" == *,* ]]; do
+          denied_count=$((denied_count + 1))
+          _d_rest="${_d_rest#*,}"
+        done
+      fi
+
+      local restrictions_desc=""
+      if [[ -n "$nav_modes" ]]; then
+        restrictions_desc="navigation ${nav_modes//,/\/}"
+      fi
+      if [[ $denied_count -gt 0 ]]; then
+        local denied_part
+        if [[ $denied_count -le 3 ]]; then
+          denied_part="${denied//,/, } denied"
+        else
+          denied_part="${denied_count} features denied"
+        fi
+        restrictions_desc="${restrictions_desc:+${restrictions_desc}, }${denied_part}"
+      fi
+      if [[ "$browser_chrome" == "always-hide" ]]; then
+        restrictions_desc="${restrictions_desc:+${restrictions_desc}, }chrome hidden"
+      fi
+
+      if [[ "$baseline" == *"regulated"* && "$nav_modes" == "allowlist" && $denied_count -ge 8 && "$browser_chrome" != "always-hide" ]]; then
+        color="${PURPLE}"
+        label="regulated"
+        desc="navigation restricted, features locked"
+      elif [[ "$baseline" == *"regulated"* && -n "$restrictions_desc" ]]; then
+        color="${PURPLE}"
+        label="regulated"
+        desc="$restrictions_desc"
+      elif [[ "$baseline" == *"compat"* && -z "$restrictions_desc" ]]; then
+        color="${GREEN}"
+        label="compat"
+        desc="open navigation, all features enabled"
+      elif [[ -n "$restrictions_desc" ]]; then
+        color="${BLUE}"
+        label="custom"
+        desc="$restrictions_desc"
+      else
+        color="${BLUE}"
+        label="custom"
+        desc="custom policy active"
+      fi
+
+      if [[ "$scopes" == *global* ]]; then
+        desc="${desc} (${scopes})"
+      fi
+    else
+      color="${YELLOW}"
+      label="unknown"
+      desc="could not read policy state"
     fi
     
     printf "\n"
