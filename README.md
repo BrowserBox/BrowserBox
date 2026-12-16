@@ -241,6 +241,25 @@ curl --proto '=https' --tlsv1.2 -fsSLO https://browserbox.io/install.sh && bash 
 
 **Firewall:** BrowserBox preserves active `ufw` state on Linux during installation, startup, and `bbx stop` (v21.1.0+; prior v21.0.3 `bbx stop` disabled `ufw`).
 
+#### Ubuntu 24.04
+
+This note applies to BrowserBox 21.1.2 and will not be needed after the next release. Ubuntu 24.04 has no installable `chromium` apt package, so the 21.1.2 installer stops during browser dependency setup.
+
+On Ubuntu 24.04 (x86-64), run these commands as a normal user with `sudo` before running the install command above to install Google Chrome and two stand-in packages:
+
+```bash
+sudo apt-get update
+sudo apt-get install -y build-essential curl git procps file equivs jq wget gnupg
+wget -q -O - https://dl.google.com/linux/linux_signing_key.pub | sudo gpg --batch --yes --dearmor -o /usr/share/keyrings/google-chrome.gpg
+echo "deb [arch=amd64 signed-by=/usr/share/keyrings/google-chrome.gpg] https://dl.google.com/linux/chrome/deb/ stable main" | sudo tee /etc/apt/sources.list.d/google-chrome.list
+sudo apt-get update && sudo apt-get install -y google-chrome-stable
+cd /tmp
+for p in chromium chromium-sandbox; do
+  printf "Section: misc\nPriority: optional\nStandards-Version: 3.9.2\nPackage: $p\nVersion: 1.0\nDepends: google-chrome-stable\nDescription: stand-in for google-chrome-stable\n" > $p.ctl
+  equivs-build $p.ctl && sudo dpkg -i ${p}_*_all.deb
+done
+```
+
 ### Windows
 
 ```powershell
