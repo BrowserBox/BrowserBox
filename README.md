@@ -164,11 +164,7 @@ On macOS, the signed and notarized BrowserBox Passkeys helper enables website pa
 </div>
 
 
-Try the [live browser demo](https://win9-5.com/demo), explore the [Hyper-Frame console](https://www.hyper-frame.art/console), or use the optional [KRNL terminal browser](https://win9-5.com/krnl) over SSH:
-
-```bash
-ssh krnl.duetbrowser.com
-```
+Try the [live browser demo](https://win9-5.com/demo) or explore the [Hyper-Frame console](https://www.hyper-frame.art/console).
 
 ---
 
@@ -184,7 +180,7 @@ Choose the connection mode that fits your deployment. BrowserBox includes comman
 | ZeroTier | `bbx zt-run --network-id <id>` serves BrowserBox on a private overlay network. | Private team and home-lab access. |
 | nginx | `bbx ng-start` places an nginx front end on port 443. | A standard HTTPS entry point in front of BrowserBox. |
 | SSH port forwarding | Forward BrowserBox's service ports through an SSH connection. | Private administration and bastion access. |
-| [KRNL add-on](https://win9-5.com/krnl) | Interact with BrowserBox through an SSH terminal interface. | Browsing from a terminal without a graphical client. |
+| KRNL add-on | Interact with BrowserBox through an SSH terminal interface. | Browsing from a terminal without a graphical client. |
 | Legacy HTTP | `bbx win9x-run` provides a compatible endpoint for older browsers. | Windows 9x-era clients on trusted networks. |
 
 ZeroTier requires its client on the accessing device. KRNL terminal access is a separate add-on; SSH port forwarding carries the regular browser connection. Legacy HTTP traffic is unencrypted, so use a trusted network or an encrypted tunnel. For ports, certificates, and reverse proxies, see the [Customer Guide](./docs/CUSTOMER-GUIDE.pdf).
