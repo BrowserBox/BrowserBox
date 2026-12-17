@@ -2552,7 +2552,13 @@ install_bbx() {
         return 1
     }
 
+    local pending_note="${HOME}/.config/dosaygo/bbpro/.full-install-pending"
     needs_full_install() {
+        # A full install that did not finish leaves a note: do it again.
+        # Installs from older versions have no note and take the update path.
+        if [[ -f "$pending_note" && ! -L "$pending_note" ]]; then
+            return 0
+        fi
         # If browserbox binary missing, or core deps missing, we must do full install.
         if ! command -v browserbox >/dev/null 2>&1; then
             return 0
@@ -2712,6 +2718,7 @@ install_bbx() {
         "$exe_to_run" --install
     else
         printf "${YELLOW}BrowserBox not found in PATH. Running full setup (--full-install)...${NC}\n"
+        mkdir -p "${pending_note%/*}" && : > "$pending_note" || true
         yes yes 2>/dev/null | BBX_INSTALL_HOSTNAME="$install_hostname" BBX_HOSTNAME="$install_hostname" BBX_INSTALL_EMAIL="$install_email" BBX_EMAIL="$install_email" EMAIL="$install_email" "$exe_to_run" --full-install "$install_hostname" "$install_email"
     fi
     local install_exit=$?
@@ -2722,6 +2729,7 @@ install_bbx() {
     fi
 
     [ $install_exit -eq 0 ] || { printf "${RED}Installation failed${NC}\n"; exit 1; }
+    rm -f "$pending_note"
 
     if [[ -z "$BBX_TEST_AGREEMENT" && ! -x "$BBX_BIN" ]]; then
       printf "${RED}Verified native installation did not publish the global bbx command at %s.${NC}\n" "$BBX_BIN" >&2
@@ -6481,6 +6489,117 @@ _bbx_audio_startup_warning() {
   fi
 }
 
+_bbx_cert_parse_epoch() {
+  local raw="${1:-}"
+  [[ -n "$raw" ]] || return 1
+  LC_ALL=C date -u -d "$raw" +%s 2>/dev/null ||
+    LC_ALL=C date -u -j -f '%b %e %T %Y %Z' "$raw" +%s 2>/dev/null
+}
+
+_bbx_cert_format_date() {
+  local ep="${1:-}"
+  [[ "$ep" =~ ^[0-9]+$ ]] || return 1
+  LC_ALL=C date -u -d "@$ep" +%Y-%m-%d 2>/dev/null ||
+    LC_ALL=C date -u -r "$ep" +%Y-%m-%d 2>/dev/null
+}
+
+_bbx_cert_file_epoch() {
+  local path="$1" raw=""
+  [[ -f "$path" && -r "$path" ]] || return 1
+  raw="$(openssl x509 -in "$path" -noout -enddate 2>/dev/null | sed 's/^notAfter=//')" || return 1
+  _bbx_cert_parse_epoch "$raw"
+}
+
+_bbx_cert_served_epoch() {
+  local host="$1" port="$2" pem="" raw=""
+  local -a s_args=(s_client -connect "127.0.0.1:${port}")
+  if [[ -n "$host" ]] && ! is_ip_literal "$host"; then
+    s_args+=(-servername "$host")
+  fi
+  if command -v timeout >/dev/null 2>&1; then
+    pem="$(timeout -s KILL 1 openssl "${s_args[@]}" </dev/null 2>/dev/null || true)"
+  elif command -v gtimeout >/dev/null 2>&1; then
+    pem="$(gtimeout -s KILL 1 openssl "${s_args[@]}" </dev/null 2>/dev/null || true)"
+  elif command -v perl >/dev/null 2>&1; then
+    pem="$(perl -e 'alarm shift; exec @ARGV' 1 openssl "${s_args[@]}" </dev/null 2>/dev/null || true)"
+  else
+    return 1
+  fi
+  [[ "$pem" == *"-----BEGIN CERTIFICATE-----"* ]] || return 1
+  raw="$(printf '%s\n' "$pem" | openssl x509 -noout -enddate 2>/dev/null | sed 's/^notAfter=//')" || return 1
+  _bbx_cert_parse_epoch "$raw"
+}
+
+# Compare the certificate served on the local port with disk / renewal store.
+# Never fails status; skips HTTP-only, external TLS, and onion setups.
+_bbx_cert_status() {
+  local is_running="$1" scheme="$2"
+  [[ "$is_running" == true ]] || return 0
+  [[ "$scheme" == https && "${BBX_HTTP_ONLY:-}" != "true" ]] || return 0
+  [[ "${BBX_EXTERNAL_TLS:-}" != "true" ]] || return 0
+  if [[ "$(_bbx_profile_value "${BB_CONFIG_DIR}/test.env" '# bbx-launch-onion')" == "true" ]] ||
+     [[ "${BBX_HOSTNAME:-}" == *.onion ]] ||
+     [[ "${SSLCERTS_DIR:-}" == */tor-sslcerts ]] ||
+     [[ "$(_bbx_profile_value "${BB_CONFIG_DIR}/test.env" SSLCERTS_DIR)" == */tor-sslcerts ]]; then
+    return 0
+  fi
+  [[ -n "${PORT:-}" && "$PORT" =~ ^[0-9]+$ ]] || return 0
+  command -v openssl >/dev/null 2>&1 || return 0
+
+  local served_epoch="" disk_epoch=0 ep="" now_epoch=""
+  local store_user_dir="" digest="" store_entry=""
+  served_epoch="$(_bbx_cert_served_epoch "${BBX_HOSTNAME:-}" "$PORT" 2>/dev/null)" || return 0
+  [[ "$served_epoch" =~ ^[0-9]+$ ]] || return 0
+  cert_served_expires="$(_bbx_cert_format_date "$served_epoch" 2>/dev/null)" || return 0
+
+  if [[ -n "${SSLCERTS_DIR:-}" ]]; then
+    ep="$(_bbx_cert_file_epoch "${SSLCERTS_DIR}/fullchain.pem" 2>/dev/null)" || ep=""
+    if [[ "$ep" =~ ^[0-9]+$ ]] && (( ep > disk_epoch )); then
+      disk_epoch="$ep"
+    fi
+  fi
+
+  if [[ "${BBX_TLS_MODE:-}" != "provided" && -n "${BBX_HOSTNAME:-}" ]]; then
+    store_user_dir="${BBX_TLS_STORE_ROOT:-/var/lib/browserbox/tls}/users/$(id -u)"
+    if [[ -d "$store_user_dir" && ! -L "$store_user_dir" ]]; then
+      digest="$(printf '%s' "$BBX_HOSTNAME" | openssl dgst -sha256 2>/dev/null | awk '{print $NF}')" || digest=""
+      if [[ "$digest" =~ ^[0-9a-f]{64}$ ]]; then
+        store_entry="${store_user_dir}/${digest}"
+        if [[ -d "$store_entry" && ! -L "$store_entry" &&
+              -f "$store_entry/fullchain.pem" && ! -L "$store_entry/fullchain.pem" &&
+              -f "$store_entry/privkey.pem" && ! -L "$store_entry/privkey.pem" ]]; then
+          ep="$(_bbx_cert_file_epoch "$store_entry/fullchain.pem" 2>/dev/null)" || ep=""
+          if [[ "$ep" =~ ^[0-9]+$ ]] && (( ep > disk_epoch )); then
+            disk_epoch="$ep"
+          fi
+        fi
+      fi
+    fi
+  fi
+
+  if (( disk_epoch > 0 )); then
+    cert_disk_expires="$(_bbx_cert_format_date "$disk_epoch" 2>/dev/null || true)"
+  fi
+
+  now_epoch="$(date -u +%s 2>/dev/null)" || return 0
+  [[ "$now_epoch" =~ ^[0-9]+$ ]] || return 0
+  if (( disk_epoch > served_epoch && disk_epoch > now_epoch )); then
+    cert_state="renewal_ready"
+    cert_notice="A renewed certificate is ready; run bbx restart to load it."
+  elif (( served_epoch <= now_epoch + 1209600 )); then
+    cert_state="expiring"
+    if (( served_epoch <= now_epoch )); then
+      cert_notice="The served certificate expired on ${cert_served_expires}."
+    else
+      cert_notice="The served certificate ends on ${cert_served_expires}."
+    fi
+  else
+    cert_state="ok"
+    cert_notice=""
+  fi
+  return 0
+}
+
 status() {
     # Observation must never save a stale snapshot over a concurrent setup.
     trap - EXIT
@@ -6539,6 +6658,9 @@ status() {
       audio_detail="$(sed -n 's/^detail=//p' "$audio_state_file" | tail -n1)"
     fi
 
+    local cert_state="" cert_served_expires="" cert_disk_expires="" cert_notice=""
+    _bbx_cert_status "$running" "$status_scheme" || true
+
     if (( json_mode )); then
       local port_json="${PORT:-0}"
       [[ "$port_json" =~ ^[0-9]+$ ]] || port_json=0
@@ -6546,7 +6668,9 @@ status() {
       doc="{\"ok\":true,\"running\":${running},$(_status_json_string detection "$detection"),"
       doc+="$(_status_json_string hostname "${BBX_HOSTNAME:-}"),$(_status_json_string scheme "$status_scheme"),"
       doc+="\"main_port\":${port_json},$(_status_json_string version "${VERSION:-}"),"
-      doc+="\"audio\":{$(_status_json_string state "$audio_state"),$(_status_json_string detail "$audio_detail")},\"connections\":$(_bbx_connections_json)}"
+      doc+="\"audio\":{$(_status_json_string state "$audio_state"),$(_status_json_string detail "$audio_detail")},"
+      doc+="\"certificate\":{$(_status_json_string state "$cert_state"),$(_status_json_string served_expires "$cert_served_expires"),$(_status_json_string disk_expires "$cert_disk_expires"),$(_status_json_string notice "$cert_notice")},"
+      doc+="\"connections\":$(_bbx_connections_json)}"
       if [[ -n "$out_file" ]]; then
         # Write through a temp file in the same directory so a reader never
         # observes a half-written document.
@@ -6570,6 +6694,9 @@ status() {
         draw_box "Status: Not Running"
     fi
     _bbx_audio_report "$audio_state" "$audio_detail"
+    if [[ -n "$cert_notice" ]]; then
+      printf '%s\n' "$cert_notice"
+    fi
 }
 
 _bbx_license_request() {

@@ -865,7 +865,15 @@ fi
 
 # --- NEW LOCATION: Full Install Logic & Validation ---
 full_install=false
+config_dir="${HOME}/.config/dosaygo/bbpro"
+# A full install that did not finish leaves this note; the next run does the
+# full install again. Installs from older versions have no note and update.
+pending_note="$config_dir/.full-install-pending"
 if ! command -v browserbox >/dev/null 2>&1; then
+  full_install=true
+fi
+if [[ -f "$pending_note" && ! -L "$pending_note" ]]; then
+  echo "The last full install did not finish; running the full install again." >&2
   full_install=true
 fi
 if is_truthy "${BBX_FULL_INSTALL:-}"; then
@@ -878,7 +886,6 @@ if [[ "$manifest_full" == "true" || "$legacy_full" == "true" ]]; then
   full_install=true
 fi
 
-config_dir="${HOME}/.config/dosaygo/bbpro"
 if [[ -z "${BBX_INSTALL_HOSTNAME:-${BBX_HOSTNAME:-}}" && -f "$config_dir/test.env" ]]; then
   BBX_INSTALL_HOSTNAME="$(sed -n 's/^DOMAIN=//p' "$config_dir/test.env" | tail -n1)"
 fi
@@ -1008,12 +1015,14 @@ if [[ "$full_install" == "true" ]]; then
   # BBX_TEST_AGREEMENT environment variable is used instead of --yes
   full_install_hostname="$BBX_INSTALL_HOSTNAME"
   full_install_email="$email_value"
+  mkdir -p "$config_dir" && : > "$pending_note" || true
   BBX_INSTALL_HOSTNAME="$full_install_hostname" \
   BBX_HOSTNAME="$full_install_hostname" \
   BBX_INSTALL_EMAIL="$full_install_email" \
   BBX_EMAIL="$full_install_email" \
   EMAIL="$full_install_email" \
   "$temp_binary" --full-install "$full_install_hostname" "$full_install_email"
+  rm -f "$pending_note"
 else
   echo "Running update install..." >&2
   "$temp_binary" --install
