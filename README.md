@@ -176,7 +176,7 @@ Choose the connection mode that fits your deployment. BrowserBox includes comman
 | :--- | :--- | :--- |
 | Direct HTTPS / WSS / WebRTC | Serve BrowserBox on your hostname with encrypted browser access. | Self-hosted production deployments. |
 | Cloudflare Tunnel | `bbx cf-run` creates an HTTPS entry point through a Cloudflare tunnel. | Evaluations and access behind NAT. |
-| Tor | `bbx tor-run` provides an onion service and routes browsing through Tor. | Workflows that require Tor connectivity. |
+| Tor | `bbx tor-run` provides an onion service and routes browsing through Tor. Known limit: In BrowserBox 21.1.4 on Ubuntu 24.04, plain `bbx tor-run` fails after three attempts with "Failed to read Tor control cookie". | Workflows that require Tor connectivity. |
 | ZeroTier | `bbx zt-run --network-id <id>` serves BrowserBox on a private overlay network. | Private team and home-lab access. |
 | nginx | `bbx ng-start` places an nginx front end on port 443. | A standard HTTPS entry point in front of BrowserBox. |
 | SSH port forwarding | Forward BrowserBox's service ports through an SSH connection. | Private administration and bastion access. |
@@ -486,7 +486,7 @@ The API also exposes tabs, capture, augmentation, selection, and policy-gated ca
 
 - **Secure document viewing:** view supported documents in the remote environment without transferring the original file to the client (Linux only).
 - **Remote DevTools:** inspect the remote page with Chrome DevTools, subject to your browsing policy.
-- **Tor and SSH tunneling:** use `bbx tor-run` for Tor connectivity or SSH forwarding for a private route to BrowserBox.
+- **Tor and SSH tunneling:** use `bbx tor-run` for Tor connectivity or SSH forwarding for a private route to BrowserBox. Known limit: In BrowserBox 21.1.4 on Ubuntu 24.04, plain `bbx tor-run` fails after three attempts with "Failed to read Tor control cookie".
 - **Managed browsing policy:** configure allowed sites and browser capabilities for your workflow; consult the Customer Guide for policy profiles and enforcement details.
 
 ---
