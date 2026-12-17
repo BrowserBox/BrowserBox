@@ -2473,7 +2473,12 @@ ensure_setup_tor() {
         macos_tor_ensure_version
         return $?
     else
-        systemctl is-active tor >/dev/null 2>&1 && tor_is_running=true
+        # Ubuntu's tor.service stays "active" once the package has started Tor, so a
+        # Tor that never opened the control port is not "running" for our purposes.
+        if systemctl is-active tor >/dev/null 2>&1 &&
+           (exec 3<>/dev/tcp/127.0.0.1/"${TOR_CONTROL_PORT:-9051}") 2>/dev/null; then
+            tor_is_running=true
+        fi
     fi
     if ! $tor_is_running || ! command -v tor >/dev/null 2>&1; then
         printf "${YELLOW}Setting up Tor for user $user...${NC}\n"
@@ -7925,7 +7930,7 @@ _fleet_config_validate() {
   _fleet_valid_bool "$FLEET_CLEAN_SLATE" \
     || _fleet_fail fleet_invalid_config "Clean slate must be 'true' or 'false'."
   if [[ "$FLEET_ROUTING_MODE" == "subdomain" && -z "$FLEET_DOMAIN" ]]; then
-    _fleet_fail fleet_invalid_config "Subdomain routing requires --domain <hostname>."
+    _fleet_fail fleet_invalid_config "Subdomain routing requires --domain <hostname>, or choose --routing direct-port."
   fi
 }
 
