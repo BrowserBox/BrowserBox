@@ -210,7 +210,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.1.6 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.6`. A valid license is required; see the product key note at the top of this page. View Securely for downloaded documents is not available in the image; the download dialog offers Direct Download only.
+BrowserBox v21.1.7 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.7`. A valid license is required; see the product key note at the top of this page. View Securely for downloaded documents is not available in the image; the download dialog offers Direct Download only.
 
 
 ### Install on your platform
@@ -219,13 +219,14 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 
 | Platform | How to install | Evaluation |
 | :--- | :--- | :--- |
-| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.6`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.7`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
 | Homebrew | `brew install do-say-go/tap/browserbox` (macOS Apple Silicon and Linux) | [Evaluate](https://browserbox.io/go/cat-brew?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
 | Umbrel | Add the community store `https://github.com/BrowserBox/umbrel-app-store` | [Evaluate](https://browserbox.io/go/cat-umbrel?to=evaluate) |
 | Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
+| Arcane | In Arcane, Projects, Templates, Manage Registries, add `https://registry.getarcane.app/registry.json`; then pick BrowserBox in Browse Templates and Create Project ([template](https://github.com/getarcaneapp/templates/tree/main/templates/browserbox)). Before the first start, add a file named `chrome-seccomp.json` to the project in Arcane's file editor (contents of [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json)), because Docker Compose reads it on the machine that creates the container and the start fails without it. Put your key in `LICENSE_KEY` in the project's `.env`, then press Up | [Evaluate](https://browserbox.io/go/arcane?to=evaluate) |
 | Sealos | Deploy the [BrowserBox template](https://github.com/labring-actions/templates/tree/kb-0.9/template/browserbox) on Sealos Cloud | [Evaluate](https://browserbox.io/go/cat-sealos?to=evaluate) |
 | TrueNAS SCALE | Apps (Community train), pick BrowserBox ([catalog](https://apps.truenas.com/catalog/browserbox_community/), [app source](https://github.com/truenas/apps/tree/master/trains/community/browserbox)) | [Evaluate](https://browserbox.io/go/cat-truenas?to=evaluate) |
 | Unraid | Community Applications, pick BrowserBox ([template](https://github.com/BrowserBox/unraid-templates)) | [Evaluate](https://browserbox.io/go/cat-unraid?to=evaluate) |
