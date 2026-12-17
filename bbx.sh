@@ -56,6 +56,7 @@ _bbx_help_json() {
 {"path":["fleet","init"],"name":"fleet init","group":"Fleet","description":"Initialize the seat pool and routing.","fields":[{"name":"size","flag":"--size","type":"integer","required":false,"choices":[],"description":""},{"name":"user-width","flag":"--user-width","type":"integer","required":false,"choices":[],"description":""},{"name":"port-start","flag":"--port-start","type":"integer","required":false,"choices":[],"description":""},{"name":"port-end","flag":"--port-end","type":"integer","required":false,"choices":[],"description":""},{"name":"user-prefix","flag":"--user-prefix","type":"text","required":false,"choices":[],"description":""},{"name":"domain","flag":"--domain","type":"text","required":false,"choices":[],"description":""},{"name":"routing","flag":"--routing","type":"text","required":false,"choices":["subdomain","direct-port"],"description":""},{"name":"subdomain-mode","flag":"--subdomain-mode","type":"text","required":false,"choices":["port","seat","random"],"description":""},{"name":"backend","flag":"--backend","type":"text","required":false,"choices":["http","https"],"description":""},{"name":"cert-file","flag":"--cert-file","type":"text","required":false,"choices":[],"description":""},{"name":"key-file","flag":"--key-file","type":"text","required":false,"choices":[],"description":""},{"name":"allow-proxied-domain","flag":"--allow-proxied-domain","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or a sudo-authorized operator. Allocation output may contain secret login links."},
 {"path":["fleet","acquire"],"name":"fleet acquire","group":"Fleet","description":"Allocate a clean-slate BrowserBox session.","fields":[{"name":"timeout","flag":"--timeout","type":"integer","required":false,"choices":[],"description":""},{"name":"seat","flag":"--seat","type":"text","required":false,"choices":[],"description":""},{"name":"port","flag":"--port","type":"integer","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":false,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
 {"path":["fleet","release"],"name":"fleet release","group":"Fleet","description":"Release a session and clean its browser profile.","fields":[{"name":"allocation_id","flag":"","type":"text","required":true,"choices":[],"description":""},{"name":"force","flag":"--force","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
+{"path":["fleet","restart"],"name":"fleet restart","group":"Fleet","description":"Restart active seats one at a time, keeping user, ports, login link and browser profile.","fields":[{"name":"seat","flag":"","type":"text","required":false,"choices":[],"description":"Seat name; omit with --all."},{"name":"all","flag":"--all","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
 {"path":["fleet","list"],"name":"fleet list","group":"Fleet","description":"List active or all allocations.","fields":[{"name":"all","flag":"--all","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":false,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
 {"path":["fleet","status"],"name":"fleet status","group":"Fleet","description":"Show a fleet summary or one allocation.","fields":[{"name":"allocation_id","flag":"","type":"text","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":false,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
 {"path":["fleet","reconcile"],"name":"fleet reconcile","group":"Fleet","description":"Inspect or repair state drift.","fields":[{"name":"fix","flag":"--fix","type":"flag","required":false,"choices":[],"description":""},{"name":"json","flag":"--json","type":"flag","required":false,"choices":[],"description":""},{"name":"json-schema","flag":"--json-schema","type":"text","required":false,"choices":["1","2"],"description":""}],"aliases":[],"confirm":true,"platform":"linux","note":"Requires Linux and root or passwordless sudo. Allocation output may contain secret login links."},
@@ -1080,7 +1081,7 @@ _bbx_admin_delegate_if_needed() {
       exit $? ;;
     fleet)
       case "$fleet_sub" in help|--help|-h) return 0 ;; esac
-      case "$fleet_sub" in init|acquire|release|list|status|reconcile|reap|monitor|doctor|config|routing) ;;
+      case "$fleet_sub" in init|acquire|release|restart|list|status|reconcile|reap|monitor|doctor|config|routing) ;;
         *) printf "${RED}Error: unknown fleet subcommand '%s'. See: bbx fleet help${NC}\n" "$fleet_sub" >&2; return 1 ;;
       esac
       # `fleet init` owns first-run terms acceptance.  Complete it while the
@@ -6094,6 +6095,7 @@ check_prepare_and_install() {
 
         printf "${GREEN}Update to $repo_tag complete.${NC}\n" >> "$LOG_FILE"
         printf "${GREEN}Update to $repo_tag complete.${NC}\n"
+        printf "If BrowserBox is running, it stays on the old version until you run: ${BOLD}bbx restart${NC}\n"
         return 0
       else
         printf "${YELLOW}Prepared version ($new_tag) does not match latest ($repo_tag). Cleaning up and retrying...${NC}\n" >> "$LOG_FILE"
@@ -6138,6 +6140,17 @@ update() {
   if [[ "$repo_tag" == unknown* ]] || [[ -z "$repo_tag" ]]; then
     printf "${RED}Could not determine version to update to.${NC}\n"
     return 1
+  fi
+
+  # A plain `bbx update` on the latest release has nothing to do. Naming the
+  # version still reinstalls it, which is how a damaged install is repaired.
+  if [[ -z "$arg" ]]; then
+    local current_version
+    current_version="$(get_canonical_bbx_version)"
+    if [[ "v${current_version#v}" == "$repo_tag" ]]; then
+      printf "${GREEN}Already on the latest version (${repo_tag}).${NC}\n"
+      return 0
+    fi
   fi
 
   local platform
@@ -6206,6 +6219,7 @@ update() {
 
   if [ $install_exit -eq 0 ]; then
     printf "${GREEN}BrowserBox updated to ${repo_tag}${NC}\n"
+    printf "If BrowserBox is running, it stays on the old version until you run: ${BOLD}bbx restart${NC}\n"
     return 0
   else
     printf "${RED}Post-update installation failed${NC}\n"
@@ -8873,7 +8887,8 @@ _fleet_user_runtime_alive() {
 
 _fleet_stop_seat_runtime() {
   local user="$BBX_FOR_USER" waited=0
-  sudo -n rm -f "$(_tu_config_dir)/login.link" 2>/dev/null || true
+  # "keep-link" (fleet restart): the seat stays allocated, so its login link stays.
+  [[ "${1:-}" == "keep-link" ]] || sudo -n rm -f "$(_tu_config_dir)/login.link" 2>/dev/null || true
   if sudo -n pgrep -u "$user" >/dev/null 2>&1; then
     ( _tu_run stop_bbpro ) >/dev/null 2>&1 || true
   fi
@@ -9603,6 +9618,119 @@ fleet_acquire() {
     draw_box "Login Link: ${login_url}" >&2
     printf '  Allocation ID: %s\n  Seat: %s (port %s)\n' "$alloc_id" "$chosen" "$main_port" >&2
     printf '  Release with: bbx fleet release %s\n' "$alloc_id" >&2
+  fi
+}
+
+# ── fleet restart ───────────────────────────────────────────────────
+# Restart active seats one at a time after an upgrade. Keeps the seat user,
+# hostname, ports, login token, login link and browser profile. The operator
+# supplies the licence through the environment exactly as acquire does, so no
+# licence file is left in the seat home. BBX_CLEAN_SLATE is switched off in the
+# seat's test.env for this start only; the stored bytes are put back afterwards.
+_fleet_restart_seat() {
+  local alloc_id="$1" seat rec port host login_url scheme te link
+  rec="$(_fleet_alloc_path "$alloc_id")"
+  seat="$(_fleet_record_get "$rec" SEAT_NAME 2>/dev/null || true)"
+  port="$(_fleet_record_get "$rec" MAIN_PORT 2>/dev/null || true)"
+  host="$(_fleet_record_get "$rec" PUBLIC_HOSTNAME 2>/dev/null || true)"
+  login_url="$(_fleet_record_get "$rec" LOGIN_URL 2>/dev/null || true)"
+  scheme="https"; [[ "$FLEET_BACKEND" == "http" ]] && scheme="http"
+  _fleet_enter_target "$seat"
+  _fleet_apply_defaults_env
+  te="$(_tu_config_dir)/test.env"
+  link="$(_tu_config_dir)/login.link"
+  local te_saved link_saved="" fail=""
+  te_saved="$(sudo -n cat "$te" 2>/dev/null; printf x)"; te_saved="${te_saved%x}"
+  [[ -n "$te_saved" ]] || fail="settings file test.env is missing"
+  link_saved="$(sudo -n cat "$link" 2>/dev/null || true)"
+  if [[ -z "$fail" ]]; then
+    _fleet_info "[${seat}] Restarting (port ${port})..."
+    _fleet_stop_seat_runtime keep-link
+    # Clean slate off for this start only; restored below.
+    printf '%s' "$te_saved" | sed 's/^export BBX_CLEAN_SLATE="true"$/export BBX_CLEAN_SLATE="false"/' \
+      | sudo -n -u "$seat" tee "$te" >/dev/null || fail="could not prepare settings"
+  fi
+  local run_rc=0 run_detail=""
+  if [[ -z "$fail" ]]; then
+    local seat_hostname="$host"
+    [[ "$FLEET_ROUTING_MODE" == "subdomain" ]] && seat_hostname="$FLEET_DOMAIN"
+    BBX_HOSTNAME="$seat_hostname" BBX_NONINTERACTIVE=true _fleet_delegated_run run_detail || run_rc=$?
+    if (( run_rc != 0 )); then
+      fail="start failed. ${run_detail}"
+    elif ! wait_for_local_ready "$port" "$scheme" 90 >/dev/null 2>&1; then
+      fail="it did not answer on port ${port} within 90 seconds"
+    fi
+  fi
+  # Put the stored settings and the login link back exactly as they were.
+  if [[ -n "$te_saved" ]]; then
+    printf '%s' "$te_saved" | sudo -n -u "$seat" tee "$te" >/dev/null 2>&1 || _fleet_warn "[${seat}] could not restore test.env"
+  fi
+  if [[ -n "$link_saved" ]]; then
+    printf '%s\n' "$link_saved" | sudo -n -u "$seat" tee "$link" >/dev/null 2>&1 || true
+  elif [[ -n "$login_url" ]]; then
+    printf '%s\n' "$login_url" | sudo -n -u "$seat" tee "$link" >/dev/null 2>&1 || true
+  fi
+  if [[ -z "$fail" && -n "$login_url" ]] && ! _fleet_probe_public_url "$login_url" "$host" "$FLEET_ROUTING_MODE" "$port"; then
+    fail="its login URL did not respond"
+  fi
+  _fleet_exit_target
+  if [[ -n "$fail" ]]; then
+    _fleet_fail fleet_restart_failed "Seat ${seat} did not come back: ${fail}. Seats after it were not restarted."
+  fi
+  _fleet_info "[${seat}] Back and answering."
+}
+
+fleet_restart() {
+  local target="" all=0
+  while (( $# )); do
+    case "$1" in
+      --json) shift ;;
+      --all) all=1; shift ;;
+      -*) _fleet_fail fleet_invalid_config "Unknown fleet restart option: $1" ;;
+      *) [[ -z "$target" ]] && target="$1" || _fleet_fail fleet_invalid_config "Unexpected extra argument: $1"; shift ;;
+    esac
+  done
+  if (( all )) && [[ -n "$target" ]]; then
+    _fleet_fail fleet_invalid_config "Give a seat name or --all, not both."
+  fi
+  if (( ! all )) && [[ -z "$target" ]]; then
+    _fleet_fail fleet_invalid_config "Usage: bbx fleet restart [SEAT|--all]"
+  fi
+  _fleet_require_ready
+  _fleet_config_validate
+  if [[ -z "${LICENSE_KEY:-}" ]]; then
+    _fleet_fail fleet_license_unavailable "Fleet operator license key is not configured. Run 'bbx certify' interactively once as the operator."
+  fi
+  local -a ids=()
+  local id seat state restarted=0
+  if [[ -n "$target" ]]; then
+    _fleet_valid_username "$target" || _fleet_fail fleet_invalid_config "Invalid seat name."
+    [[ -f "$(_fleet_seat_record_path "$target")" ]] || _fleet_fail fleet_invalid_config "Unknown seat '${target}'."
+    if id="$(_fleet_alloc_for_seat "$target")"; then ids+=("$id"); else
+      _fleet_info "Seat ${target} is not in use; left alone."
+    fi
+  else
+    # Seat-name order, so a run is predictable and a stop names the seat it stopped at.
+    while IFS= read -r id; do
+      [[ -n "$id" ]] && ids+=("$id")
+    done < <(for id in $(_fleet_alloc_list); do
+      printf '%s %s\n' "$(_fleet_record_get "$(_fleet_alloc_path "$id")" SEAT_NAME 2>/dev/null || true)" "$id"
+    done | sort | awk '{print $2}')
+  fi
+  for id in "${ids[@]}"; do
+    state="$(_fleet_record_get "$(_fleet_alloc_path "$id")" STATE 2>/dev/null || true)"
+    seat="$(_fleet_record_get "$(_fleet_alloc_path "$id")" SEAT_NAME 2>/dev/null || true)"
+    if [[ "$state" != "running" ]]; then
+      _fleet_info "Seat ${seat:-?} is ${state:-unknown}, not running; left alone."
+      continue
+    fi
+    _fleet_restart_seat "$id"
+    restarted=$((restarted + 1))
+  done
+  if (( FLEET_JSON )); then
+    _fleet_json_ok "\"restarted\":${restarted}"
+  else
+    printf '%b\n' "${GREEN}Restarted ${restarted} seat(s).${NC}" >&2
   fi
 }
 
@@ -10778,6 +10906,8 @@ fleet_help() {
     printf '  fleet init [options]        Initialize/expand the seat pool and routing.\n'
     printf '  fleet acquire [--json]      Allocate a seat; returns allocation details + login URL.\n'
     printf '  fleet release <id> [--force] Return a seat to the pool (clean-slate).\n'
+    printf '  fleet restart [SEAT|--all]  Restart active seats one at a time; same user, ports,\n'
+    printf '                              login link and browser profile (use after an upgrade).\n'
     printf '  fleet list [--json] [--all] List active allocations.\n'
     printf '  fleet status [<id>]         Fleet summary or one allocation in depth.\n'
     printf '  fleet reconcile [--fix]     Report (and optionally repair) state drift.\n'
@@ -10885,6 +11015,7 @@ fleet_main() {
     init) fleet_init "$@" ;;
     acquire) fleet_acquire "$@" ;;
     release) fleet_release "$@" ;;
+    restart) fleet_restart "$@" ;;
     list) fleet_list "$@" ;;
     status) fleet_status "$@" ;;
     reconcile) fleet_reconcile "$@" ;;
