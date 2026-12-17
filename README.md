@@ -210,7 +210,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.1.3 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.3`. A valid license is required; see the product key note at the top of this page.
+BrowserBox v21.1.4 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.4`. A valid license is required; see the product key note at the top of this page.
 
 
 ### Install on your platform
@@ -219,7 +219,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 
 | Platform | How to install | Evaluation |
 | :--- | :--- | :--- |
-| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.3`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.4`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
 | Homebrew | `brew install do-say-go/tap/browserbox` (macOS Apple Silicon and Linux) | [Evaluate](https://browserbox.io/go/cat-brew?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
