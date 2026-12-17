@@ -176,7 +176,7 @@ Choose the connection mode that fits your deployment. BrowserBox includes comman
 | :--- | :--- | :--- |
 | Direct HTTPS / WSS / WebRTC | Serve BrowserBox on your hostname with encrypted browser access. | Self-hosted production deployments. |
 | Cloudflare Tunnel | `bbx cf-run` creates an HTTPS entry point through a Cloudflare tunnel. | Evaluations and access behind NAT. |
-| Tor | `bbx tor-run` provides an onion service and routes browsing through Tor. Known limit: In BrowserBox 21.1.4 on Ubuntu 24.04, plain `bbx tor-run` fails after three attempts with "Failed to read Tor control cookie". | Workflows that require Tor connectivity. |
+| Tor | `bbx tor-run` provides an onion service and routes browsing through Tor. | Workflows that require Tor connectivity. |
 | ZeroTier | `bbx zt-run --network-id <id>` serves BrowserBox on a private overlay network. | Private team and home-lab access. |
 | nginx | `bbx ng-start` places an nginx front end on port 443. | A standard HTTPS entry point in front of BrowserBox. |
 | SSH port forwarding | Forward BrowserBox's service ports through an SSH connection. | Private administration and bastion access. |
@@ -210,7 +210,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.1.4 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.4`. A valid license is required; see the product key note at the top of this page.
+BrowserBox v21.1.5 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.5`. A valid license is required; see the product key note at the top of this page.
 
 
 ### Install on your platform
@@ -219,7 +219,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 
 | Platform | How to install | Evaluation |
 | :--- | :--- | :--- |
-| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.4`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.5`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
 | Homebrew | `brew install do-say-go/tap/browserbox` (macOS Apple Silicon and Linux) | [Evaluate](https://browserbox.io/go/cat-brew?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
@@ -486,7 +486,7 @@ The API also exposes tabs, capture, augmentation, selection, and policy-gated ca
 
 - **Secure document viewing:** view supported documents in the remote environment without transferring the original file to the client (Linux only).
 - **Remote DevTools:** inspect the remote page with Chrome DevTools, subject to your browsing policy.
-- **Tor and SSH tunneling:** use `bbx tor-run` for Tor connectivity or SSH forwarding for a private route to BrowserBox. Known limit: In BrowserBox 21.1.4 on Ubuntu 24.04, plain `bbx tor-run` fails after three attempts with "Failed to read Tor control cookie".
+- **Tor and SSH tunneling:** use `bbx tor-run` for Tor connectivity or SSH forwarding for a private route to BrowserBox.
 - **Managed browsing policy:** configure allowed sites and browser capabilities for your workflow; consult the Customer Guide for policy profiles and enforcement details.
 
 ---
