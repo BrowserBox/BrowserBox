@@ -114,7 +114,7 @@ Run BrowserBox on a supported home server or virtual machine to reach router con
 - **Hyper-Frame embedding:** control tabs, pages, capture, and policy-gated capabilities from your application.
 - **Cloud browser API:** create and end ephemeral sessions using purchased minutes.
 - **Session recording:** save browsing sessions as self-contained [flipbook sites](#17-flipbook-recording).
-- **Remote audio:** supported on macOS and Linux.
+- **Remote audio:** supported on macOS and Linux. On Linux, `bbx start` runs its own PulseAudio; `bbx status` shows `Audio: Capture source available` when it is ready.
 - **Flexible networking:** direct HTTPS, Cloudflare Tunnel, Tor, ZeroTier, and nginx.
 - **Remote DevTools and document viewing:** inspect pages and view supported documents within the remote environment.
 
