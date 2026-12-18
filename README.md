@@ -250,6 +250,8 @@ curl --proto '=https' --tlsv1.2 -fsSLO https://browserbox.io/install.sh && bash 
 irm https://browserbox.io/install.ps1 | iex
 ```
 
+For a non-interactive install (no terminal to answer the terms prompt), also set `BBX_TEST_AGREEMENT=true`. It tells the installer that you accept the terms at https://dosaygo.com/terms.txt, so set it only if you do.
+
 For non-interactive full installs, set `BBX_INSTALL_HOSTNAME` and `BBX_INSTALL_EMAIL`. Legacy install aliases `BBX_HOSTNAME`, `BBX_EMAIL`, and `EMAIL` remain supported for compatibility.
 
 ### Updates and Mirrors
