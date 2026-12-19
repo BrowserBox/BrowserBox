@@ -23,6 +23,6 @@ Choose an evaluation at [browserbox.io](https://browserbox.io/go/cat-psgallery?t
 
 - **Free 14-day organization evaluation:** US$0, up to 2 concurrent sessions, work email on an organization domain with a website, subject to review (no payment details).
 - **US$5 instant 14-day work-domain evaluation:** US$5 one-time by card for 2 concurrent sessions on eligible company domains, plus a single-use US$5 discount code for a commercial license (valid for 90 days).
-- **US$29 per seat 7-day paid evaluation:** up to 10 seats, any email address, card payment via Stripe, no ID or selfie check; the evaluation fee is refunded after a commercial license payment succeeds (otherwise all sales are final).
+- **US$29 per seat 7-day paid evaluation:** up to 10 seats, any email address, card payment via Stripe, no routine ID check (some orders need a Stripe identity check or manual review before the key is sent); the evaluation fee is refunded after a commercial license payment succeeds (otherwise all sales are final).
 
 Follow the [first-run guide](https://docs.browserbox.io/installation/#suggested-first-run) to activate your key, configure BrowserBox, and start your first session.
