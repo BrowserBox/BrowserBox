@@ -216,7 +216,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 ### Container image
 
-BrowserBox v21.1.9 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.9`. A valid license is required; see the product key note at the top of this page. View Securely for downloaded documents is not available in the image; the download dialog offers Direct Download only.
+BrowserBox v21.1.10 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.1.10`. A valid license is required; see the product key note at the top of this page. View Securely for downloaded documents is not available in the image; the download dialog offers Direct Download only.
 
 Update every BrowserBox host to v21.1.9 or later before 25 December 2026 at 07:52:13 UTC; after that time, older versions cannot start a session.
 
@@ -227,11 +227,11 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 
 | Platform | How to install | Evaluation |
 | :--- | :--- | :--- |
-| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.9`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
+| Docker (GHCR) | `docker pull ghcr.io/browserbox/browserbox:21.1.10`. A direct `docker run` also needs `--security-opt seccomp=<file>` with [chrome-seccomp.json](https://browserbox.io/docker/chrome-seccomp.json), because Docker's default profile blocks the two system calls Chromium's sandbox needs; without it the container exits with a message before reading the product key or using a licence seat (`bbx docker` applies it for you; [full steps](https://browserbox.io/guides/run-browserbox-in-docker)) | [Evaluate](https://browserbox.io/go/cat-ghcr?to=evaluate) |
 | Homebrew | `brew install do-say-go/tap/browserbox` (macOS Apple Silicon and Linux) | [Evaluate](https://browserbox.io/go/cat-brew?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
-| DockSTARTer | Add the BrowserBox app ([template](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/browserbox)). The template pins 21.1.2, so set `BROWSERBOX__TAG='21.1.9'` before starting. In `.env.app.browserbox` set `LICENSE_KEY`, `BBX_TEST_AGREEMENT='true'` (after reading the terms) and four HTTPS hostnames in `BBX_SERVICE_HOSTS` | [Evaluate](https://browserbox.io/go/cat-dockstarter?to=evaluate) |
+| DockSTARTer | Add the BrowserBox app ([template](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/browserbox)). The template pins 21.1.2, so set `BROWSERBOX__TAG='21.1.10'` before starting. In `.env.app.browserbox` set `LICENSE_KEY`, `BBX_TEST_AGREEMENT='true'` (after reading the terms) and four HTTPS hostnames in `BBX_SERVICE_HOSTS` | [Evaluate](https://browserbox.io/go/cat-dockstarter?to=evaluate) |
 | Umbrel | Add the community store `https://github.com/BrowserBox/umbrel-app-store` | [Evaluate](https://browserbox.io/go/cat-umbrel?to=evaluate) |
 | Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
