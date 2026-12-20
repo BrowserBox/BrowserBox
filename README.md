@@ -11,12 +11,18 @@
 </p>
 
 <p align="center">
-  <strong>Installed from a catalog or a release and need a key?</strong> BrowserBox will not start without one. A commercial license is $149 per seat per year. To try it first: $29 per seat for 7 days with any email (refunded when you buy), or $5 for 14 days with a company domain.
-  <a href="https://browserbox.io/go/gh-browserbox-readme-key?to=truenas"><strong>Get your product key</strong></a>
+  <strong>BrowserBox needs a product key to start.</strong> A commercial license is US$149 per seat per year. Three ways to evaluate first:<br>
+  <strong>Free, 14 days:</strong> validated organizations, up to 2 concurrent sessions, subject to review.<br>
+  <strong>US$5, 14 days, instant:</strong> company email domain, 2 concurrent sessions, plus a single-use US$5 discount code valid for 90 days. Some orders need manual review.<br>
+  <strong>US$29 per seat, 7 days:</strong> any email. Refunded after your commercial license payment succeeds; otherwise all sales are final.<br>
+  <a href="https://browserbox.io/go/gh-browserbox-readme-top?to=evaluate"><strong>Start an evaluation</strong></a> ·
+  <a href="https://browserbox.io/go/gh-browserbox-readme-top?to=pricing"><strong>See pricing</strong></a><br>
+  <sub>Installed from a catalog such as TrueNAS? <a href="https://browserbox.io/go/gh-browserbox-readme-key?to=truenas">Get your product key</a>.</sub>
 </p>
 
 <p align="center">
-  <a href="https://browserbox.io">Website</a> ·
+  <a href="https://browserbox.io/go/gh-browserbox-readme-nav?to=evaluate">Start Evaluation</a> ·
+  <a href="https://browserbox.io/go/gh-browserbox-readme-nav?to=pricing">Pricing</a> ·
   <a href="https://win9-5.com/demo">Live Demo</a> ·
   <a href="https://docs.browserbox.io/">Documentation</a> ·
   <a href="https://github.com/BrowserBox/BrowserBox/releases/latest">Latest Release</a>
@@ -26,7 +32,7 @@
 
 [![The same page reports macOS on the laptop and Linux in BrowserBox](readme-files/script-runs-demo.webp)](https://browserbox.io/go/gh-browserbox-readme-demo?to=evaluate)
 
-Watch it run: live demo, then pick an evaluation.
+Watch the 54-second recorded demo, then pick an evaluation.
 
 The same page runs its JavaScript on the BrowserBox host instead of the laptop.
 
@@ -67,7 +73,7 @@ Move web browsing into infrastructure you control. With BrowserBox, remote websi
 
 Deploy a **self-hosted remote browser** inside your network for access to internal applications, run isolated sessions for security work, or use the **Cloud API** when you want on-demand capacity without managing servers. The same browsing experience can also be embedded in your own application with [Hyper-Frame](https://www.hyper-frame.art).
 
-[Evaluate BrowserBox on your infrastructure](https://browserbox.io/evaluate) or [discuss an enterprise deployment](mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Deployment).
+[Evaluate BrowserBox on your infrastructure](https://browserbox.io/go/gh-browserbox-readme-why?to=evaluate) or [discuss an enterprise deployment](mailto:sales@dosaygo.com?subject=BrowserBox%20Enterprise%20Deployment).
 
 ## 2. Key Benefits
 
@@ -225,6 +231,7 @@ BrowserBox needs a licence key on every route below. Organisations can request a
 | Homebrew | `brew install do-say-go/tap/browserbox` (macOS Apple Silicon and Linux) | [Evaluate](https://browserbox.io/go/cat-brew?to=evaluate) |
 | Kubernetes (Helm) | `helm repo add browserbox https://browserbox.github.io/helm-charts` ([Artifact Hub](https://artifacthub.io/packages/helm/browserbox/browserbox), [chart source](https://github.com/BrowserBox/helm-charts)) | [Evaluate](https://browserbox.io/go/cat-helm?to=evaluate) |
 | CapRover | One-Click Apps, pick BrowserBox ([app file](https://github.com/caprover/one-click-apps/blob/master/public/v5/apps/browserbox.yml)) | [Evaluate](https://browserbox.io/go/cat-caprover?to=evaluate) |
+| DockSTARTer | Add the BrowserBox app ([template](https://github.com/GhostWriters/DockSTARTer-Templates/tree/main/.apps/browserbox)). The template pins 21.1.2, so set `BROWSERBOX__TAG='21.1.9'` before starting. In `.env.app.browserbox` set `LICENSE_KEY`, `BBX_TEST_AGREEMENT='true'` (after reading the terms) and four HTTPS hostnames in `BBX_SERVICE_HOSTS` | [Evaluate](https://browserbox.io/go/cat-dockstarter?to=evaluate) |
 | Umbrel | Add the community store `https://github.com/BrowserBox/umbrel-app-store` | [Evaluate](https://browserbox.io/go/cat-umbrel?to=evaluate) |
 | Runtipi | Add the app store `https://github.com/BrowserBox/runtipi-appstore` | [Evaluate](https://browserbox.io/go/cat-runtipi?to=evaluate) |
 | Portainer | Set the App Templates URL to `https://raw.githubusercontent.com/BrowserBox/portainer-templates/main/templates.json` | [Evaluate](https://browserbox.io/go/cat-portainer?to=evaluate) |
@@ -590,7 +597,7 @@ For standard web access, users open a login link in a modern browser. Optional w
 
 **Can I evaluate it before purchasing an annual license?**
 
-Yes. Validated organizations can apply for a free 14-day evaluation with a work email (reviewed). Eligible company domains can start a [$5 instant 14-day evaluation](https://browserbox.io/go/gh-browserbox-readme-faq?to=evaluate) with 2 concurrent sessions and a $5 discount code toward a commercial license. With any email you can buy a 7-day evaluation at $29 per seat, up to 10 seats. There is no ID or selfie check. The evaluation fee is refunded after a commercial license payment succeeds; otherwise all sales are final. You can also explore the [hosted demo](https://win9-5.com/demo).
+Yes. Validated organizations can apply for a free 14-day evaluation with a work email (reviewed). Eligible company domains can start a [$5 instant 14-day evaluation](https://browserbox.io/go/gh-browserbox-readme-faq?to=evaluate) with 2 concurrent sessions and a $5 discount code toward a commercial license. With any email you can buy a 7-day evaluation at $29 per seat, up to 10 seats. For some orders, a photo ID check through Stripe or manual review is required before the key is issued. The evaluation fee is refunded after a commercial license payment succeeds; otherwise all sales are final. You can also explore the [hosted demo](https://win9-5.com/demo).
 
 **What do I receive when I purchase?**
 
@@ -610,7 +617,7 @@ Choose an evaluation for a deployment test, a commercial license for production,
 
 | Option | Best for | Next step |
 | :--- | :--- | :--- |
-| **Free 14-day evaluation** | Validated organizations (reviewed; apply with a work email), up to 2 sessions. | [Apply](https://browserbox.io/evaluate) |
+| **Free 14-day evaluation** | Validated organizations (reviewed; apply with a work email), up to 2 sessions. | [Apply](https://browserbox.io/go/gh-browserbox-readme-licensing?to=evaluate) |
 | **$5 instant 14-day evaluation** | Eligible company domains, 2 concurrent sessions, with a $5 license discount code. | [Start](https://browserbox.io/go/gh-browserbox-readme-licensing?to=evaluate) |
 | **7-day paid evaluation** | $29 per seat with any email, up to 10 seats. Fee refunded after commercial license payment succeeds. | [Start an evaluation](https://browserbox.io/go/gh-browserbox-readme-licensing?to=evaluate) |
 | **Commercial license** | $149 per seat per year for production deployments with updates and support. Volume options are available. | [View current pricing and buy](https://browserbox.io/go/gh-browserbox-readme-licensing?to=pricing) |
