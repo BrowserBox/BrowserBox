@@ -12,7 +12,7 @@
 RootModule = 'BrowserBox-Installer.psm1'
 
 # Version number of this module.
-ModuleVersion = '21.1.2.1'
+ModuleVersion = '21.1.10'
 
 # ID used to uniquely identify this module
 GUID = '9242b39a-deff-465a-90ee-3a075c858690'
@@ -27,7 +27,7 @@ CompanyName = 'DOSAYGO'
 Copyright = '(c) DOSAYGO. All rights reserved.'
 
 # Description of the functionality provided by this module
-Description = 'Official Windows installer for BrowserBox remote browser isolation. Requires a license key from https://browserbox.io/go/cat-psgallery?to=truenas'
+Description = 'Official Windows installer for BrowserBox remote browser isolation. Requires a license key from https://browserbox.io/go/pkg-psgallery?to=evaluate'
 
 # Minimum version of the PowerShell engine required by this module
 PowerShellVersion = '5.1'
@@ -43,8 +43,9 @@ PrivateData = @{
   PSData = @{
     Tags = @('web-browser', 'remote-browser', 'BrowserBox', 'cybersecurity', 'RBI', 'isolation', 'secure-browsing')
     LicenseUri = 'https://github.com/BrowserBox/BrowserBox/blob/main/LICENSE.md'
-    ProjectUri = 'https://browserbox.io/go/cat-psgallery?to=truenas'
+    ProjectUri = 'https://browserbox.io/go/pkg-psgallery?to=evaluate'
     IconUri = 'https://browserbox.io/logo.svg'
+    ReleaseNotes = 'BrowserBox v21.1.10: more resilient TLS certificate renewal, blocked SVG and favicon focus fix, improved CDP handling for background tabs, and evaluation link update. Update hosts to v21.1.9 or later before 2026-12-25 07:52:13 UTC (https://github.com/BrowserBox/BrowserBox/releases/tag/v21.1.10).'
     RequireLicenseAcceptance = $true
   }
 }
