@@ -1218,6 +1218,7 @@ export BBX_CALLER_DOMAIN
 # explicit `bbx setup` saves exactly what the caller gave.
 BBX_CALLER_USER_DATA_DIR="${BBX_USER_DATA_DIR:-}"
 BBX_CALLER_ADOPT_CDP_PORT="${BBX_ADOPT_CDP_PORT:-}"
+BBX_CALLER_TOR_PROXY="${TOR_PROXY:-}"
 
 # Default paths
 BBX_HOME="${HOME}/.bbx"
@@ -1931,6 +1932,10 @@ load_config() {
     # Adopt-by-port reads the same in the environment or in the saved config.
     [[ -z "${BBX_CALLER_ADOPT_CDP_PORT:-}" ]] || BBX_ADOPT_CDP_PORT="$BBX_CALLER_ADOPT_CDP_PORT"
     [[ -z "${BBX_ADOPT_CDP_PORT:-}" ]] || export BBX_ADOPT_CDP_PORT
+    # A caller-owned SOCKS endpoint (including the container destination guard)
+    # must survive loading the saved setup/user configuration.
+    [[ -z "${BBX_CALLER_TOR_PROXY:-}" ]] || TOR_PROXY="$BBX_CALLER_TOR_PROXY"
+    export TOR_PROXY
 
     # Explicit overrides are authoritative, but ambient localhost does not 
     # downgrade a saved non-localhost hostname or route domain.
@@ -6763,14 +6768,24 @@ vacancy() {
     fi
 
     if response="$(_bbx_license_request '/v1/occupancy' GET)"; then
-        if printf '%s' "$response" | jq empty >/dev/null 2>&1; then
+        if printf '%s' "$response" | jq -e '
+            .occupancy.totals | [.seatsTotal, .reservedActive, .leasedActive, .freeNow]
+            | all(.[]; type == "number" and . >= 0 and . <= 2147483647 and . == floor)
+          ' >/dev/null 2>&1; then
             source_mode="occupancy-summary"
             detail_level=$(printf '%s' "$response" | jq -r '.detailLevel // "summary"')
-            seats_total=$(printf '%s' "$response" | jq -r '.occupancy.totals.seatsTotal // 0')
-            reserved_active=$(printf '%s' "$response" | jq -r '.occupancy.totals.reservedActive // 0')
-            leased_active=$(printf '%s' "$response" | jq -r '.occupancy.totals.leasedActive // 0')
-            free_now=$(printf '%s' "$response" | jq -r '.occupancy.totals.freeNow // 0')
+            seats_total=$(printf '%s' "$response" | jq -r '.occupancy.totals.seatsTotal')
+            reserved_active=$(printf '%s' "$response" | jq -r '.occupancy.totals.reservedActive')
+            leased_active=$(printf '%s' "$response" | jq -r '.occupancy.totals.leasedActive')
+            free_now=$(printf '%s' "$response" | jq -r '.occupancy.totals.freeNow')
             occupied_now=$((reserved_active + leased_active))
+
+            printf 'License seats: %s available of %s total (%s leased, %s reserved).\n' \
+                "$free_now" "$seats_total" "$leased_active" "$reserved_active" >&2
+            if (( free_now == 0 )); then
+                printf '%s\n' 'No seat is currently available. Stop an unneeded session with bbx stop on its host and user account, or ask its administrator to release it normally.' >&2
+            fi
+            printf '%s\n' 'Availability is a snapshot, not a seat reservation.' >&2
 
             jq -n \
                 --arg apiServer "$api_server" \
@@ -6809,21 +6824,29 @@ vacancy() {
         fi
     fi
 
+    printf '%s\n' 'Occupancy totals are unavailable. Checking the vacancy snapshot instead.' >&2
     response="$(_bbx_license_request '/v1/vacant-seat?reserve=0' GET)" || request_rc=$?
 
     if [[ "$request_rc" -ne 0 ]]; then
-        printf '%b\n' "${RED}Failed to query license server occupancy or vacancy snapshot.${NC}"
+        printf '%s\n' 'Seat availability could not be confirmed. Review the licensing request error and check connectivity or contact the license administrator; this does not establish that all seats are in use.' >&2
         exit "$request_rc"
     fi
 
-    if ! printf '%s' "$response" | jq empty >/dev/null 2>&1; then
-        printf '%b\n' "${RED}License server returned non-JSON vacancy data.${NC}"
-        printf "%s\n" "$response"
+    if ! printf '%s' "$response" | jq -e '
+        type == "object" and has("vacantSeat") and
+        (.vacantSeat == null or (.vacantSeat | type == "string" and length > 0 and length <= 100))
+      ' >/dev/null 2>&1; then
+        printf '%s\n' 'The license server returned an incomplete vacancy snapshot. Seat availability is unknown.' >&2
         exit 1
     fi
 
     source_mode="vacancy-snapshot-fallback"
     vacant_seat=$(printf '%s' "$response" | jq -r '.vacantSeat // empty')
+    if [[ -n "$vacant_seat" ]]; then
+        printf '%s\n' 'A seat is available in this snapshot; total capacity and current holders are unknown.' >&2
+    else
+        printf '%s\n' 'This snapshot reports no vacant seat; total capacity and current holders are unknown.' >&2
+    fi
 
     jq -n \
         --arg apiServer "$api_server" \
@@ -12075,7 +12098,7 @@ faq() {
 
     printf "${BOLD}2) How do I see whether a license seat is currently available?${NC}\n"
     printf '%b\n' "   Run ${BOLD}bbx vacancy${NC}. It queries the current license-server vacancy snapshot and prints any local reservation metadata."
-    printf "   For full occupancy totals and current lease inventories, the license backend needs an explicit Amulet-side endpoint.\n\n"
+    printf "   It reports occupancy totals when supplied by the authority; a vacancy-only fallback cannot identify current holders or lease expiry.\n\n"
 
     # Add more FAQs here as needed
     # printf "${BOLD}2) Another question?${NC}\n"
