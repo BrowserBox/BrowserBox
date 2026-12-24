@@ -218,7 +218,7 @@ End users connect from modern desktop or mobile browsers. Legacy clients on Wind
 
 BrowserBox v21.2.1 is available for Linux AMD64 and ARM64 as `ghcr.io/browserbox/browserbox:21.2.1`. A valid license is required; see the product key note at the top of this page. View Securely for downloaded documents is not available in the image; the download dialog offers Direct Download only.
 
-Update every BrowserBox host to v21.1.9 or later before 25 December 2026 at 07:52:13 UTC; after that time, older versions cannot start a session.
+BrowserBox versions older than 21.1.9 can no longer start a session, unless your organisation has an agreed extension.
 
 
 ### Install on your platform
