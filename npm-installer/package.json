@@ -1,0 +1,45 @@
+{
+  "name": "@browserbox/browserbox",
+  "version": "19.0.0",
+  "description": "BrowserBox remote browser isolation: installs and runs the bbx CLI",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BrowserBox/BrowserBox.git",
+    "directory": "npm-installer"
+  },
+  "homepage": "https://browserbox.io/go/pkg-npm-bbx?to=evaluate",
+  "bugs": {
+    "url": "https://github.com/BrowserBox/BrowserBox/issues"
+  },
+  "bin": {
+    "bbx": "bin/bbx.cjs"
+  },
+  "files": [
+    "bin/bbx.cjs",
+    "install.sh",
+    "install.ps1",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "browserbox",
+    "rbi",
+    "remote-browser-isolation",
+    "browser",
+    "security",
+    "cli",
+    "remote-browser",
+    "zero-trust",
+    "cobrowsing"
+  ],
+  "scripts": {
+    "prepublishOnly": "node -e \"if(!process.env.BBX_NPM_STAGED){console.error(\\\"Publish with admin-tools/publish-npm-wrapper.sh so the license is included\\\");process.exit(1)}\""
+  }
+}

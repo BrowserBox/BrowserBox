@@ -1,0 +1,142 @@
+name: Publish npm wrapper
+run-name: Publish @browserbox/browserbox ${{ inputs.version }} (dry_run=${{ inputs.dry_run }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "bbx release version to publish, no v (e.g. 21.2.1); tag v<version> must be a published release"
+        required: true
+        type: string
+      wrapper_ref:
+        description: "Ref holding npm-installer/ (package.json, bin/bbx.cjs, README, LICENSE.md)"
+        required: false
+        default: main
+        type: string
+      dry_run:
+        description: "Stage and run npm publish --dry-run only"
+        required: false
+        default: true
+        type: boolean
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    name: Publish to npm with provenance
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write   # OIDC for npm trusted publishing and provenance
+    env:
+      PKG: "@browserbox/browserbox"
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Validate the version and the release
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Bad version: $VERSION" >&2; exit 1; }
+          state="$(gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json isDraft,isPrerelease -q '.isDraft or .isPrerelease')"
+          [[ "$state" == false ]] || { echo "v$VERSION is missing, a draft or a prerelease" >&2; exit 1; }
+
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ inputs.wrapper_ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+
+      - name: Check npm and Node versions
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e '
+            const v = s => s.split(".").map(Number);
+            const ge = (a, b) => { for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]; return true; };
+            const node = v(process.versions.node);
+            const npm = v(require("child_process").execSync("npm -v").toString().trim());
+            if (!ge(node, [22, 14, 0])) throw new Error("Node >= 22.14.0 required");
+            if (!ge(npm, [11, 5, 1])) throw new Error("npm >= 11.5.1 required for trusted publishing");
+          '
+
+      - name: Stage the package from the tagged release's own files
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ -f npm-installer/package.json && -f npm-installer/bin/bbx.cjs && -f npm-installer/LICENSE.md ]] \
+            || { echo "npm-installer/ is incomplete at ${{ inputs.wrapper_ref }}" >&2; exit 1; }
+          rel="$RUNNER_TEMP/release"; stage="$RUNNER_TEMP/stage"
+          mkdir -p "$rel" "$stage"
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --dir "$rel" \
+            --pattern install.sh --pattern install.ps1 --pattern release.manifest.json
+          node -e '
+            const fs = require("fs"), crypto = require("crypto");
+            const dir = process.argv[1];
+            const m = JSON.parse(fs.readFileSync(dir + "/release.manifest.json", "utf8"));
+            for (const [key, file] of [["installer-sh", "install.sh"], ["installer-ps1", "install.ps1"]]) {
+              const want = m.artifacts[key] && m.artifacts[key].sha256;
+              const got = crypto.createHash("sha256").update(fs.readFileSync(dir + "/" + file)).digest("hex");
+              if (!want || want !== got) throw new Error(file + " does not match release.manifest.json");
+            }
+          ' "$rel"
+          cp -R npm-installer/. "$stage/"
+          cp "$rel/install.sh" "$rel/install.ps1" "$stage/"
+          chmod 0755 "$stage/install.sh"
+          (cd "$stage" && npm pkg set "version=$VERSION" >/dev/null)
+          echo "STAGE=$stage" >> "$GITHUB_ENV"
+
+      - name: Refuse a version that is not newer than npm latest
+        shell: bash
+        run: |
+          set -euo pipefail
+          latest="$(npm view "$PKG" version 2>/dev/null || true)"
+          echo "npm latest: ${latest:-none}"
+          [[ -z "$latest" ]] || [[ "$(printf '%s\n%s\n' "$latest" "$VERSION" | sort -V | tail -1)" == "$VERSION" && "$latest" != "$VERSION" ]] \
+            || { echo "$VERSION is not newer than $latest" >&2; exit 1; }
+
+      - name: Dry run (checks the file list and that package.json is not rewritten)
+        working-directory: ${{ env.STAGE }}
+        env:
+          BBX_NPM_STAGED: "1"
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$(npm publish --dry-run --access public 2>&1)" || { printf '%s\n' "$out"; exit 1; }
+          printf '%s\n' "$out"
+          if grep -q "auto-corrected" <<< "$out"; then echo "npm wants to rewrite package.json" >&2; exit 1; fi
+          grep -q "install.sh" <<< "$out" && grep -q "bin/bbx.cjs" <<< "$out" || { echo "package file list incomplete" >&2; exit 1; }
+
+      - name: Publish (OIDC, no token) with provenance
+        if: ${{ !inputs.dry_run }}
+        working-directory: ${{ env.STAGE }}
+        env:
+          BBX_NPM_STAGED: "1"
+        shell: bash
+        run: npm publish --access public --provenance
+
+      - name: Verify on the registry
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for _ in $(seq 1 36); do
+            seen="$(npm view "$PKG@$VERSION" version 2>/dev/null || true)"
+            [[ "$seen" == "$VERSION" ]] && break
+            sleep 5
+          done
+          [[ "$seen" == "$VERSION" ]] || { echo "$PKG@$VERSION not visible" >&2; exit 1; }
+          [[ -n "$(npm view "$PKG@$VERSION" bin.bbx)" ]] || { echo "no bbx bin entry" >&2; exit 1; }
+          [[ -n "$(npm view "$PKG@$VERSION" dist.attestations.url)" ]] || { echo "no provenance attestation" >&2; exit 1; }
+          echo "https://www.npmjs.com/package/$PKG/v/$VERSION"
