@@ -45,7 +45,7 @@ Run `bbx` with no arguments to see every command.
 
 ## Product key
 
-A product key is required for all BrowserBox usage. You can buy one, or choose an evaluation (free 14 days for validated organizations, $5 for 14 days on an eligible company domain, or $20 per seat for 7 days with any email), at [browserbox.io/evaluate](https://browserbox.io/evaluate).
+A product key is required for all BrowserBox usage. [Choose an evaluation](https://browserbox.io/go/pkg-npm-bbx?to=evaluate) or buy a license.
 
 ## License
 
@@ -53,7 +53,7 @@ BrowserBox is commercial software. Use is governed by the BrowserBox License & S
 
 ## Links
 
-- Website: https://browserbox.io
+- Website & evaluation: https://browserbox.io/go/pkg-npm-bbx?to=evaluate
 - Source and releases: https://github.com/BrowserBox/BrowserBox
 - Support: support@dosaygo.com
 
